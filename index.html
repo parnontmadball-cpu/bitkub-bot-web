@@ -97,7 +97,7 @@ section.cur{display:block}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-bottom:16px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);display:grid;gap:4px}
 .kpi span{font-size:13px;color:var(--mute)}
-.kpi strong{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.kpi strong{font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
 .kpi em{font-style:normal;font-size:13px;font-weight:600}
 .kpi svg{height:34px;width:100%}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -189,7 +189,32 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:600;padding:10px 16px;border-radius:10px;display:none;z-index:40}
 .toast.show{display:block}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.donut{grid-template-columns:minmax(0,1fr)}.donut svg{max-width:160px;margin:auto}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* signs of life */
+.pulse{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--up);flex:none}
+.pulse::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(2.8);opacity:0}}
+.pulse.warn{background:var(--warn)}.pulse.off{background:var(--down)}.pulse.off::after{animation:none}
+.pill .pulse{width:8px;height:8px}
+.live{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.live>div{display:flex;gap:10px;align-items:center}
+.live .small{display:block}
+.live b{font-size:17px}
+.live button{margin-left:auto}
+.beat{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:2px;margin-top:14px}
+.beat i{height:22px;border-radius:3px;background:var(--panel2)}
+.beat i.ok{background:var(--up);opacity:.85}.beat i.bad{background:var(--down)}
+.beat-x{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.runs .item{align-items:center;padding:10px 12px}
+.runs .item b{font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:40px;border-radius:99px;font-size:14px}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs .dot{width:7px;height:7px;border-radius:50%;background:var(--warn);display:none}
+.tabs button.chg .dot{display:inline-block}
+fieldset.off{display:none}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){.top{gap:8px}.top h1{font-size:18px;width:100%}.pill{font-size:12px;padding:3px 8px}#killBtn{min-height:40px;padding:0 12px}.live button{margin-left:0;width:100%}.beat{gap:1px}.beat i{border-radius:2px}.card{padding:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px 14px}.kpi strong{font-size:19px}.kpi em,.kpi span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -243,7 +268,7 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
     <div class="top">
       <h1 id="pageTitle">ภาพรวม</h1>
       <span class="pill paper" id="modePill"><i></i>โหมดจำลอง</span>
-      <span class="pill on" id="runPill"><i></i>กำลังทำงาน</span>
+      <span class="pill on" id="runPill"><span class="pulse"></span><span id="runTxt">กำลังทำงาน</span></span>
       <div class="bellw">
         <button type="button" class="icon ghost" id="bellBtn" aria-label="การแจ้งเตือน" aria-expanded="false" data-icon="bell"></button>
         <span class="badge" id="bellN"></span>
@@ -267,11 +292,21 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 
 <section id="overview">
   <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>หน้านี้คือภาพรวมในหน้าเดียว ดูได้ว่าตอนนี้เงินรวมเท่าไร วันนี้ได้หรือเสีย และบอทยังทำงานอยู่ไหม ถ้ามีอะไรผิดปกติ แถบในกล่องด่านความเสี่ยงจะเปลี่ยนเป็นสีส้มหรือแดง ชี้เมาส์บนกราฟเพื่อดูยอดของแต่ละวันได้</p></details>
+  <div class="card" id="liveCard" style="margin-bottom:16px">
+    <div class="live">
+      <div><span class="pulse" id="lvPulse"></span><div><span class="small">บอทรอบล่าสุด</span><b id="lvTick">—</b></div></div>
+      <div><div><span class="small" id="lvPriceL">ราคาล่าสุด</span><b id="lvPrice">—</b> <span class="small" id="lvPriceAgo"></span></div></div>
+      <div><div><span class="small">หน้านี้โหลดข้อมูลใหม่ใน</span><b id="lvNext">—</b></div></div>
+      <button type="button" id="lvRefresh">โหลดใหม่ตอนนี้</button>
+    </div>
+    <div class="beat" id="beat" role="img" aria-label="การทำงานของบอท 60 นาทีล่าสุด"></div>
+    <div class="beat-x"><span id="beatL">60 นาทีก่อน</span><span id="beatSum"></span><span>ตอนนี้</span></div>
+  </div>
   <div class="kpis" id="kpis"></div>
   <div class="g2">
     <div class="card">
-      <header><h3>มูลค่าพอร์ต</h3><div class="seg" id="eqRange"><button type="button" data-r="7">7 วัน</button><button type="button" data-r="30" class="on">30 วัน</button></div></header>
-      <div class="chart"><svg class="c" id="eq" height="260" role="img" aria-label="กราฟมูลค่าพอร์ต"></svg><div class="tip" id="eqTip"></div></div>
+      <header><h3>มูลค่าพอร์ต</h3><div class="seg" id="eqRange"><button type="button" data-r="h24">24 ชม.</button><button type="button" data-r="h72">3 วัน</button><button type="button" data-r="7">7 วัน</button><button type="button" data-r="30" class="on">30 วัน</button><button type="button" data-r="90">90 วัน</button></div></header>
+      <div class="chart"><svg class="c" id="eq" height="260" role="img" aria-label="กราฟมูลค่าพอร์ต"></svg><div class="tip" id="eqTip"></div></div><p class="small" id="eqNote" style="margin:6px 0 0"></p>
     </div>
     <div class="card"><header><h3>ด่านความเสี่ยง</h3></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>คิดว่าเป็นเบรกของบอท มี 3 ตัว ถ้าขาดทุนวันนี้ถึงที่ตั้งไว้ บอทหยุดซื้อจนถึงเที่ยงคืน ถ้าเงินใน grid ใช้เต็มเพดาน บอทไม่ซื้อเพิ่ม และถ้าขาดทุนจากจุดสูงสุดถึงเพดาน บอทหยุดทั้งหมดจนกว่าคุณจะกดเปิดเอง สีเขียวคือสบาย ส้มคือเกินครึ่ง แดงคือใกล้ถึงเบรก</p></details><div id="risk"></div></div>
   </div>
@@ -279,6 +314,10 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
     <div class="card"><header><h3>กำไรขาดทุนรายวัน</h3><span class="small">14 วัน</span></header><div class="bars" id="pnlBars" role="img" aria-label="กำไรขาดทุนรายวัน"></div><div class="small mt" id="pnlLeg"></div></div>
     <div class="card"><header><h3>เงินอยู่ตรงไหน</h3></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>เงินของบอทแบ่งเป็น 3 กอง คือเงินสดที่รอซื้อ เหรียญที่ grid ซื้อไว้รอขาย และเหรียญที่ DCA เก็บสะสมระยะยาว</p></details><div class="donut"><svg viewBox="0 0 120 120" id="donut" role="img" aria-label="สัดส่วนเงิน"></svg><div class="legend" id="allocLeg"></div></div></div>
     <div class="card"><header><h3>สถานะบอท</h3></header><div class="kv" id="status"></div></div>
+  </div>
+  <div class="g2 mt">
+    <div class="card"><header><h3>ซื้อขายรายชั่วโมง</h3><span class="small">24 ชั่วโมงล่าสุด</span></header><div class="chart"><svg class="c" id="hourly" height="190" role="img" aria-label="จำนวนคำสั่งที่ได้ของในแต่ละชั่วโมง"></svg><div class="tip" id="hourlyTip"></div></div><div class="small" id="hourlyLeg"></div></div>
+    <div class="card"><header><h3>งานที่บอททำล่าสุด</h3></header><div class="list runs" id="runs"></div></div>
   </div>
   <div class="card mt"><header><h3>ไม้ล่าสุด</h3><a href="#orders">ดูทั้งหมด</a></header><div class="list" id="recent"></div></div>
 </section>
@@ -290,11 +329,13 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
   <p class="why" id="gridNote"></p>
   <div class="kpis" id="gridKpis"></div>
   <div class="card">
-    <header><h3 id="gridTitle">ADA ราคา 72 ชั่วโมงล่าสุด</h3><div class="small"><span class="up">●</span> ซื้อได้ <span class="warn">●</span> ขายได้ <span class="down">- -</span> ตัดขาดทุน</div></header>
-    <div class="chart"><svg class="c" id="price" height="340" role="img" aria-label="กราฟราคาพร้อมเส้น grid"></svg></div>
+    <header><h3 id="gridTitle">ADA ราคา 72 ชั่วโมงล่าสุด</h3><div class="ctl"><div class="seg" id="gRange"><button type="button" data-h="6">6 ชม.</button><button type="button" data-h="24">24 ชม.</button><button type="button" data-h="72" class="on">72 ชม.</button></div><div class="seg" id="gZoom"><button type="button" data-z="1" class="on">ซูมที่ราคา</button><button type="button" data-z="0">ทั้งกรอบ</button></div></div></header>
+    <div class="small" style="margin:-4px 0 8px"><span class="up">●</span> ซื้อได้ <span class="warn">●</span> ขายได้ <span class="down">- -</span> ตัดขาดทุน · ชี้หรือแตะกราฟเพื่อดูราคาแต่ละช่วง</div>
+    <div class="chart"><svg class="c" id="price" height="340" role="img" aria-label="กราฟราคาพร้อมเส้น grid"></svg><div class="tip" id="priceTip"></div></div>
+    <p class="small" id="priceNote" style="margin:8px 0 0"></p>
   </div>
   <div class="card mt"><header><h3>ขั้นราคาทั้งหมด</h3></header>
-    <table class="stack"><thead><tr><th>ขั้น</th><th class="n">ราคา</th><th>สถานะ</th><th class="n">เงินต่อขั้น</th></tr></thead><tbody id="levels"></tbody></table>
+    <table><thead><tr><th>ขั้น</th><th class="n">ราคา</th><th>สถานะ</th><th class="n">เงินต่อขั้น</th></tr></thead><tbody id="levels"></tbody></table>
   </div>
   <div class="card mt"><header><h3>ผลแยกตามเหรียญ</h3><span class="small">ทุกเหรียญที่ grid เคยใช้</span></header>
     <table class="stack"><thead><tr><th>เหรียญ</th><th>สถานะ</th><th class="n">ใช้มา</th><th class="n">ซื้อได้</th><th class="n">ขายครบรอบ</th><th class="n">กำไรขาดทุน</th></tr></thead><tbody id="gstats"></tbody></table>
@@ -316,7 +357,7 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 
 <section id="scan">
   <h2>สแกนเหรียญ</h2><p class="sub" id="scanNote"></p>
-  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ทุกเช้าบอทไล่ดูเหรียญคู่บาททุกตัวบน Bitkub ซึ่งมีราว 200 คู่ ตัดตัวที่ซื้อขายน้อย ส่วนต่างราคากว้าง เพิ่งเข้าตลาด หรือวิ่งทางเดียวแรงๆ ออกก่อน ที่เหลือให้คะแนนว่าแกว่งในกรอบดีแค่ไหน ตัวที่ได้คะแนนสูงสุดคือตัวที่ grid จะใช้ ตารางนี้โชว์แค่บางตัวเป็นตัวอย่าง</p></details>
+  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ทุกเช้าบอทไล่ดูเหรียญคู่บาททุกตัวบน Bitkub ซึ่งมีราว 200 คู่ ตัดตัวที่ซื้อขายน้อย ส่วนต่างราคากว้าง เพิ่งเข้าตลาด หรือวิ่งทางเดียวแรงๆ ออกก่อน ถ้าเปิดตัวกรองแนวโน้มไว้ เหรียญที่ราคาอยู่ใต้ค่าเฉลี่ยระยะยาว หรือวันที่ BTC กำลังลง จะไม่ได้เปิด grid ใหม่ ที่เหลือให้คะแนนว่าแกว่งในกรอบดีแค่ไหน ตัวที่ได้คะแนนสูงสุดคือตัวที่ grid จะใช้ ตารางนี้โชว์แค่บางตัวเป็นตัวอย่าง</p></details>
   <div class="card scroll">
     <table class="stack"><thead><tr><th>เหรียญ</th><th class="n">มูลค่าซื้อขาย 24 ชม.</th><th class="n">ส่วนต่างราคา</th><th class="n">กรอบ 30 วัน</th><th class="n">เทรนด์ 30 วัน</th><th class="n">ข้ามกลางกรอบ</th><th class="n">คะแนน</th><th>ผล</th></tr></thead><tbody id="scanRows"></tbody></table>
   </div>
@@ -356,9 +397,7 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 
 <section id="config">
   <h2>ตั้งค่า</h2><p class="sub">ทุกค่าที่บอทใช้ปรับได้ที่นี่ กดบันทึกแล้วจึงมีผล</p>
-  <div class="snav" id="snav">
-    <button type="button" data-go="s-look">หน้าตา</button><button type="button" data-go="s-quota">โควตาฟรี</button><button type="button" data-go="s-mode">โหมด</button><button type="button" data-go="s-money">เงินทุน</button><button type="button" data-go="s-grid">Grid</button><button type="button" data-go="s-dca">DCA</button><button type="button" data-go="s-scan">คัดเหรียญ</button><button type="button" data-go="s-ai">AI</button><button type="button" data-go="s-notify">แจ้งเตือน</button>
-  </div>
+  <div class="tabs" id="snav" role="tablist" aria-label="หมวดการตั้งค่า"></div>
   <form id="cfgForm" novalidate>
     <fieldset id="s-look">
       <legend>หน้าตาและการแสดงผล</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>เปลี่ยนแค่หน้าตาและหน่วยเงินที่แสดง ไม่มีผลกับการเทรด</p></details>
@@ -419,6 +458,14 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
         <label>พักเหรียญหลังตัดขาดทุน (ชั่วโมง)<input id="c-cool" type="number" min="0" step="1"></label>
       </div>
       <div class="calc" id="gridCalc"></div>
+    </fieldset>
+    <fieldset id="s-trend">
+      <legend>ตัวกรองแนวโน้มตลาด</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>Grid ได้กำไรตอนราคาแกว่งขึ้นลงในกรอบ แต่ตอนราคาร่วงยาว grid จะซื้อทุกขั้นที่ลงแล้วไปโดนตัดขาดทุน ตัวกรองนี้ห้ามเปิด grid ใหม่ตอนที่ราคาเหรียญอยู่ใต้ค่าเฉลี่ยระยะยาว หรือตอนที่ BTC กำลังลง เงินจะถือเป็นบาทรอจนตลาดกลับขึ้นมา grid ที่เปิดอยู่แล้วไม่ถูกปิด ยังมีเส้นตัดขาดทุนคุมเหมือนเดิม สูตรคัดเหรียญเช็กเงื่อนไขนี้ทุกเช้า</p></details>
+      <label class="chk"><input id="c-trendOn" type="checkbox"> ไม่เปิด grid ใหม่เมื่อราคาเหรียญอยู่ใต้ค่าเฉลี่ย</label>
+      <div class="fields"><label>ค่าเฉลี่ยของเหรียญ (วัน)<input id="c-trendMa" type="number" min="20" max="400" step="1"></label></div>
+      <label class="chk" style="margin-top:8px"><input id="c-btcOn" type="checkbox"> ไม่เปิด grid ใหม่เมื่อ BTC อยู่ใต้ค่าเฉลี่ย</label>
+      <div class="fields"><label>ค่าเฉลี่ยของ BTC (วัน)<input id="c-btcMa" type="number" min="10" max="400" step="1"></label></div>
+      <p class="msg" id="trendSql" style="display:none">ฐานข้อมูลยังไม่มีช่องเก็บค่าชุดนี้ ต้องรันคำสั่ง SQL เพิ่มคอลัมน์ก่อน จึงจะบันทึกจากหน้านี้ได้ ระหว่างนี้บอทใช้ค่าเริ่มต้นที่เห็นอยู่</p>
     </fieldset>
     <fieldset id="s-dca">
       <legend>DCA</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>k คือความแรงของการปรับยอดซื้อ ตั้ง 0 บอทจะซื้อเท่ากันทุกครั้ง ยิ่งสูงยิ่งซื้อเยอะตอนราคาถูกและซื้อน้อยตอนราคาแพง</p></details>
@@ -493,7 +540,7 @@ $$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic
 let seed=11;
 const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
 const F=0.0025;
-const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:15,N:10,slots:1,rangeDays:30,minStep:1,s:5,gridLoss:8,cool:24,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,minVol:5,maxSpread:0.3,minAge:90,wMin:10,wMax:40,trendMax:10,aiOn:true,aiTime:'07:00',aiMax:20,nFill:true,nRisk:true,nAi:true,nScan:false,nQuota:true,quotaWarn:80,cur:'THB',rate:34};
+const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:15,N:10,slots:1,rangeDays:30,minStep:1,s:5,gridLoss:8,cool:24,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,minVol:5,maxSpread:0.3,minAge:90,wMin:10,wMax:40,trendMax:10,aiOn:true,aiTime:'07:00',aiMax:20,trendOn:true,trendMa:200,btcOn:true,btcMa:50,nFill:true,nRisk:true,nAi:true,nScan:false,nQuota:true,quotaWarn:80,cur:'THB',rate:34};
 const KEY='bitkub-bot-demo-cfg';
 let cfg={...DEF};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)cfg={...DEF,...s}}catch(e){}
@@ -504,8 +551,9 @@ const money=(v,d=2)=>{const x=conv(v);const s=Math.abs(x).toLocaleString('th-TH'
 const signed=v=>v>=0?'+'+money(v):money(v);
 const cls=v=>v>=0?'up':'down';
 const price=v=>v.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pshort=v=>Math.abs(v)>=1000?v.toLocaleString('th-TH',{maximumFractionDigits:0}):Math.abs(v)>=1?price(v):v.toLocaleString('th-TH',{maximumSignificantDigits:4});
 const num=(v,d=0)=>v.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
-const now=new Date();
+let now=new Date();
 const dayLabel=off=>new Date(now.getFullYear(),now.getMonth(),now.getDate()-off).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
 const hoursAgo=h=>new Date(now.getTime()-h*3600e3).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const COIN={ADA:'#2a6df5',BTC:'#f7931a',ETH:'#627eea',DOGE:'#c2a633',XRP:'#3b4252',SOL:'#9945ff',KUB:'#1fb36b',NEWX:'#6b7280'};
@@ -514,11 +562,13 @@ const coin=c=>`<span class="coin"><i style="background:${COIN[c]||'#6b7280'}">${
 /* sample data */
 const eq=[1000];
 for(let i=1;i<30;i++)eq.push(eq[i-1]+(rnd()-0.42)*7);
-const pr=[];
-for(let i=0;i<72;i++)pr.push(24.95+0.95*Math.sin(i/6.5)+(rnd()-0.5)*0.35);
+const pr=[],prT=[];
+for(let i=0;i<72*12;i++){pr.push(24.95+0.95*Math.sin(i/78)+0.12*Math.sin(i/7)+(rnd()-0.5)*0.08);prT.push(now.getTime()-(72*12-1-i)*300e3)}
+/* demo: portfolio value every 5 minutes for 3 days, and bot runs every minute */
+const eqI=[];{let v=1000;for(let i=0;i<72*12;i++){v+=(rnd()-0.49)*0.35;eqI.push({t:now.getTime()-(72*12-1-i)*300e3,v})}}
 const L=23,U=27.6;
-const prD=[];for(let i=0;i<72;i++)prD.push(4.32-i*0.0095+0.06*Math.sin(i/4)+(rnd()-0.5)*0.03);
-const GC={ADA:{L:23,U:27.6,pr,live:true,pnl:3.12,rounds:6,buys:9,days:4,note:'กำลังใช้'},DOGE:{L:3.95,U:4.74,pr:prD,live:false,pnl:-6.57,rounds:2,buys:7,days:7,note:'ตัดขาดทุนแล้วเมื่อ 4 วันก่อน'}};
+const prD=[],prDT=[];for(let i=0;i<72;i++){prD.push(4.32-i*0.0095+0.06*Math.sin(i/4)+(rnd()-0.5)*0.03);prDT.push(now.getTime()-(4*24+71-i)*3600e3)}
+const GC={ADA:{L:23,U:27.6,pr,prT,live:true,pnl:3.12,rounds:6,buys:9,days:4,note:'กำลังใช้'},DOGE:{L:3.95,U:4.74,pr:prD,prT:prDT,live:false,pnl:-6.57,rounds:2,buys:7,days:7,note:'ตัดขาดทุนแล้วเมื่อ 4 วันก่อน'}};
 let gsel='ADA';
 const dcaHold=[{c:'BTC',cost:84,val:86.4},{c:'ETH',cost:36,val:34.7}];
 const dcaBuys=[
@@ -554,7 +604,7 @@ const props=[
 const quota={
  supa:[{n:'ขนาดฐานข้อมูล',u:38.4,l:500,unit:'MB',d:1},{n:'เรียก Edge Function เดือนนี้',u:6912,l:500000,unit:'ครั้ง',d:0,p:8710},{n:'ข้อมูลส่งออก (egress)',u:0.21,l:5,unit:'GB',d:2},{n:'โปรเจกต์ที่ใช้งาน',u:1,l:2,unit:'โปรเจกต์',d:0}],
  gh:[{n:'GitHub Actions เดือนนี้',u:46,l:2000,unit:'นาที',d:0,note:'ราว $0.28 จากเครดิตฟรี $12 ต่อเดือน'},{n:'พื้นที่ artifact และ packages',u:12,l:500,unit:'MB',d:0}]};
-let pstate={},killed=false,loggedIn=false,user='',eqDays=30;
+let pstate={},killed=false,loggedIn=false,user='',eqR='30',gH=72,gZoom=true,stab='money';
 
 const gridCalc=(c,g=GC[gsel])=>{const r=Math.pow(g.U/g.L,1/c.N);const q=c.gridCap/(c.slots||1)/c.N;return{r,q,step:(r-1)*100,profit:q*(r*(1-F)**2-1),S:g.L*(1-c.s/100)}};
 const levels=(g=GC[gsel])=>{if(g&&g.lv)return g.lv;const {r,q}=gridCalc(cfg,g);const cur=g.pr.at(-1);const P=[];for(let i=0;i<=cfg.N;i++)P.push(g.L*r**i);let hi=-1;P.forEach((p,i)=>{if(p<cur)hi=i});return P.map((p,i)=>({i,p,q,st:!g.live?'idle':i<hi?'buy':i===hi?'hold':i===hi+1?'sell':'idle'}))};
@@ -575,42 +625,80 @@ function kpis(){
  const k=[['มูลค่าพอร์ต',money(e),`<em class="${cls(d)}">${esc(signed(d))} วันนี้</em>`,spark(eq,'var(--acc)')],['กำไรสะสม',signed(tot),`<em class="${cls(tot)}">${(tot/eq[0]*100).toFixed(2)}% จากทุน</em>`,spark(eq.map(v=>v-eq[0]),tot>=0?'var(--up)':'var(--down)')],['ไม้ที่ขายครบรอบ','6',`<em class="mute">ใน 7 วันล่าสุด</em>`,spark([1,0,2,1,0,1,1],'var(--warn)')],['ค่าธรรมเนียมที่จ่าย',money(4.9),`<em class="mute">0.25% ต่อไม้</em>`,spark([.3,.6,1.1,1.9,2.6,3.8,4.9],'var(--mute)')]];
  $('#kpis').innerHTML=k.map(([a,b,c,s])=>`<div class="kpi"><span>${a}</span><strong>${esc(b)}</strong>${c}${s}</div>`).join('');
 }
+const mctx=(()=>{try{return document.createElement('canvas').getContext('2d')}catch(e){return null}})();
+const tw=t=>{if(!mctx)return String(t).length*7.4;mctx.font="12px Inter,'IBM Plex Sans Thai',system-ui,sans-serif";return mctx.measureText(String(t)).width};
+/* time labels under a chart: ts = times in ms, about n labels */
+function timeTicks(ts,n=5){if(!ts||ts.length<2)return null;const span=ts.at(-1)-ts[0];const f=span<=26*3600e3?{hour:'2-digit',minute:'2-digit'}:span<=4*864e5?{weekday:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short'};
+ const out=[];for(let k=0;k<n;k++){const i=Math.round(k*(ts.length-1)/(n-1));out.push([i,k===n-1&&Date.now()-ts[i]<15*60e3?'ตอนนี้':new Date(ts[i]).toLocaleString('th-TH',f)])}return out}
 function drawLine(svg,vals,opt){
- const W=svg.clientWidth||600,H=+svg.getAttribute('height'),pl=64,pr_=14,pt=14,pb=30;
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const W=svg.clientWidth||600,H=+svg.getAttribute('height'),pr_=14,pt=14,pb=30;
  let lo=Math.min(...vals,...(opt.extra||[])),hi=Math.max(...vals,...(opt.extra||[]));
- const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
- const X=i=>pl+i*(W-pl-pr_)/(vals.length-1),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
- let g=`<defs><linearGradient id="${svg.id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>`;
- for(let t=0;t<=4;t++){const v=lo+(hi-lo)*t/4;g+=`<line x1="${pl}" x2="${W-pr_}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${esc(opt.fmt(v))}</text>`}
- g+=(opt.under||(()=>''))(X,Y,W,pl,pr_);
+ const pad=(hi-lo)*0.08||Math.abs(hi)*0.005||1;lo-=pad;hi+=pad;
+ const ticks=[0,1,2,3,4].map(t=>lo+(hi-lo)*t/4),labs=ticks.map(v=>opt.fmt(v));
+ const pl=Math.ceil(Math.max(...labs.map(tw)))+16;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const n=Math.max(2,vals.length);
+ const X=i=>pl+i*(W-pl-pr_)/(n-1),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ let g=`<defs><linearGradient id="${svg.id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient><clipPath id="${svg.id}c"><rect x="${pl}" y="${pt}" width="${W-pl-pr_}" height="${H-pt-pb}"/></clipPath></defs>`;
+ ticks.forEach((v,t)=>{g+=`<line x1="${pl}" x2="${W-pr_}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${esc(labs[t])}</text>`});
+ g+=`<g clip-path="url(#${svg.id}c)">`+(opt.under||(()=>''))(X,Y,W,pl,pr_)+`</g>`;
  const pts=vals.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
  if(opt.area)g+=`<polygon points="${X(0)},${H-pb} ${pts} ${X(vals.length-1)},${H-pb}" fill="url(#${svg.id}g)"/>`;
  g+=`<polyline points="${pts}" fill="none" stroke="${opt.color||'var(--acc)'}" stroke-width="2.2" stroke-linejoin="round"/>`;
  g+=(opt.over||(()=>''))(X,Y);
  g+=`<circle cx="${X(vals.length-1)}" cy="${Y(vals.at(-1))}" r="4.5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/>`;
- g+=`<text x="${pl}" y="${H-8}">${esc(opt.x0)}</text><text x="${W-pr_}" y="${H-8}" text-anchor="end">${esc(opt.x1)}</text>`;
- g+=`<g id="${svg.id}x" style="display:none"><line y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="3 4"/><circle r="5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/></g>`;
+ const xt=opt.xt||[[0,opt.x0],[vals.length-1,opt.x1]];
+ // skip a middle label when it would touch its neighbours
+ let lastEnd=-1e9;const lastW=xt.length?tw(xt.at(-1)[1]):0;
+ xt.forEach(([i,l],k)=>{const x=X(i),w=tw(l),a=k===0?'start':k===xt.length-1?'end':'middle';
+  if(a==='middle'&&(x-w/2<lastEnd+10||x+w/2>W-pr_-lastW-10))return;lastEnd=a==='start'?pl+w:x+w/2;
+  g+=`<text x="${a==='start'?pl:a==='end'?W-pr_:x}" y="${H-8}" text-anchor="${a}">${esc(l)}</text>`});
+ g+=`<g class="xh" style="display:none"><line y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="3 4"/><circle r="5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/></g>`;
  svg.innerHTML=g;
- return{X,Y,W,pl,pr_};
+ svg._geo={X,Y,W,pl,pr_,vals,tip:opt.tip};
+ return svg._geo;
 }
-let eqGeo=null;
-function drawEq(){const s=$('#eq');const v=eq.slice(-eqDays).map(conv);eqGeo={...drawLine(s,v,{area:true,fmt:x=>money(cfg.cur==='USD'?x*cfg.rate:x,0),x0:dayLabel(eqDays-1),x1:'วันนี้'}),v}}
-$('#eq').addEventListener('pointermove',e=>{
- if(!eqGeo)return;const s=$('#eq'),r=s.getBoundingClientRect();const x=(e.clientX-r.left)*(eqGeo.W/r.width);
- const n=eqGeo.v.length;const i=Math.max(0,Math.min(n-1,Math.round((x-eqGeo.pl)/(eqGeo.W-eqGeo.pl-eqGeo.pr_)*(n-1))));
- const g=$('#eqx');g.style.display='';const X=eqGeo.X(i),Y=eqGeo.Y(eqGeo.v[i]);g.querySelector('line').setAttribute('x1',X);g.querySelector('line').setAttribute('x2',X);const c=g.querySelector('circle');c.setAttribute('cx',X);c.setAttribute('cy',Y);
- const t=$('#eqTip');const real=cfg.cur==='USD'?eqGeo.v[i]*cfg.rate:eqGeo.v[i];t.textContent=`${i===n-1?'วันนี้':dayLabel(n-1-i)} · ${money(real)}`;t.style.display='block';
- const px=X*r.width/eqGeo.W;t.style.left=Math.min(r.width-t.offsetWidth,Math.max(0,px-t.offsetWidth/2))+'px';t.style.top=Math.max(0,Y*r.height/+s.getAttribute('height')-44)+'px';
-});
-$('#eq').addEventListener('pointerleave',()=>{const g=$('#eqx');if(g)g.style.display='none';$('#eqTip').style.display='none'});
-$('#eqRange').addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r)return;eqDays=+r;$$('#eqRange button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));drawEq()});
+/* hover or touch a chart to read one point */
+function hover(svgSel,tipSel){const s=$(svgSel),t=$(tipSel);if(!s||!t)return;
+ const show=e=>{const g=s._geo;if(!g||!g.tip)return;const r=s.getBoundingClientRect();const x=(e.clientX-r.left)*(g.W/r.width);const n=g.vals.length;
+  const i=Math.max(0,Math.min(n-1,Math.round((x-g.pl)/(g.W-g.pl-g.pr_)*(n-1))));const X=g.X(i),Y=g.Y(g.vals[i]);
+  const h=s.querySelector('.xh');if(h){h.style.display='';const l=h.querySelector('line');l.setAttribute('x1',X);l.setAttribute('x2',X);const c=h.querySelector('circle');c.setAttribute('cx',X);c.setAttribute('cy',Y)}
+  t.textContent=g.tip(i);t.style.display='block';const px=X*r.width/g.W;t.style.left=Math.min(r.width-t.offsetWidth,Math.max(0,px-t.offsetWidth/2))+'px';t.style.top=Math.max(0,Y*r.height/+s.getAttribute('height')-44)+'px'};
+ s.addEventListener('pointermove',show);s.addEventListener('pointerdown',show);
+ s.addEventListener('pointerleave',()=>{const h=s.querySelector('.xh');if(h)h.style.display='none';t.style.display='none'})}
+const tlabel=t=>new Date(t).toLocaleString('th-TH',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function drawEq(){const s=$('#eq');const note=$('#eqNote');
+ if(eqR[0]==='h'){const hrs=+eqR.slice(1);const src=(LIVE?(KX?.eqI||[]):eqI).filter(p=>p.t>=Date.now()-hrs*3600e3-300e3);
+  const step=hrs>24?3:1;const pts=src.filter((_,i)=>i%step===0||i===src.length-1);
+  if(pts.length<2){s.innerHTML='';note.textContent='ยังมีข้อมูลรายนาทีไม่พอ บอทเก็บราคาไว้ทุก 5 นาที รอสักครู่แล้วกราฟนี้จะขึ้น';return}
+  const v=pts.map(p=>conv(p.v));
+  drawLine(s,v,{area:true,fmt:x=>money(cfg.cur==='USD'?x*cfg.rate:x,v.some(y=>Math.abs(y-v[0])>=1)?0:2),xt:timeTicks(pts.map(p=>p.t)),tip:i=>`${tlabel(pts[i].t)} · ${money(pts[i].v)}`});
+  note.textContent=`จุดละ ${step*5} นาที คำนวณจากราคาที่บอทเก็บทุก 5 นาทีกับไม้ที่ได้ของ${LIVE?'':' (ข้อมูลจำลอง)'}`;return}
+ const d=+eqR;const pts=eq.slice(-d);const v=pts.map(conv);const n=pts.length;
+ drawLine(s,v,{area:true,fmt:x=>money(cfg.cur==='USD'?x*cfg.rate:x,0),x0:dayLabel(n-1),x1:'วันนี้',
+  xt:n>=5?[0,1,2,3,4].map(k=>{const i=Math.round(k*(n-1)/4);return[i,i===n-1?'วันนี้':dayLabel(n-1-i)]}):null,tip:i=>`${i===n-1?'วันนี้':dayLabel(n-1-i)} · ${money(pts[i])}`});
+ note.textContent=n<d?`มีข้อมูล ${n} วัน จุดละ 1 วัน (ยอดปลายวัน)`:'จุดละ 1 วัน (ยอดปลายวัน)';
+}
+hover('#eq','#eqTip');
+$('#eqRange').addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r)return;eqR=r;$$('#eqRange button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));drawEq()});
+function priceWin(g){const T=g.prT||g.pr.map((_,i)=>now.getTime()-(g.pr.length-1-i)*3600e3);const end=T.at(-1)||Date.now();const from=end-gH*3600e3;
+ let idx=T.map((t,i)=>t>=from?i:-1).filter(i=>i>=0);if(idx.length<2)idx=T.map((_,i)=>i);
+ const step=Math.max(1,Math.floor(idx.length/240));idx=idx.filter((_,k)=>k%step===0||k===idx.length-1);
+ return{v:idx.map(i=>g.pr[i]),t:idx.map(i=>T[i])}}
 function drawPrice(){
- const s=$('#price');const g=GC[gsel],P2=g.pr;const lv=levels(g);const {S}=gridCalc(cfg,g);
- drawLine(s,P2,{extra:[S,g.U],fmt:v=>price(v),x0:'72 ชม.ก่อน',x1:'ตอนนี้',color:'var(--ink)',
-  under:(X,Y,W,pl,pr_)=>lv.map(l=>`<line x1="${pl}" x2="${W-pr_}" y1="${Y(l.p)}" y2="${Y(l.p)}" stroke="${l.st==='hold'?'var(--up)':l.st==='sell'?'var(--warn)':l.st==='buy'?'var(--acc)':'var(--mute)'}" stroke-opacity="${l.st==='idle'?'.3':'.6'}" stroke-dasharray="${l.st==='idle'?'2 6':'none'}"/>`).join('')+`<rect x="${pl}" y="${Y(S)}" width="${W-pl-pr_}" height="${Math.max(0,Y(g.L*(1-cfg.s/100)*0.97)-Y(S))}" fill="var(--down)" fill-opacity=".06"/><line x1="${pl}" x2="${W-pr_}" y1="${Y(S)}" y2="${Y(S)}" stroke="var(--down)" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${W-pr_}" y="${Y(S)-6}" text-anchor="end" style="fill:var(--down)">ตัดขาดทุน ${esc(price(S))}</text>`,
+ const s=$('#price');const g=GC[gsel];if(!g)return;const {v:P2,t:T2}=priceWin(g);const lv=levels(g);const {S}=gridCalc(cfg,g);
+ const lo=Math.min(...P2),hi=Math.max(...P2),cur=P2.at(-1);
+ const vis=p=>!gZoom||(p>=lo-(hi-lo)*0.6&&p<=hi+(hi-lo)*0.6);
+ const extra=gZoom?lv.map(l=>l.p).filter(p=>p>=lo&&p<=hi):[S,g.U];
+ drawLine(s,P2,{extra,fmt:v=>pshort(v),xt:timeTicks(T2),color:'var(--ink)',tip:i=>`${tlabel(T2[i])} · ฿${price(P2[i])}`,
+  under:(X,Y,W,pl,pr_)=>lv.filter(l=>vis(l.p)).map(l=>`<line x1="${pl}" x2="${W-pr_}" y1="${Y(l.p)}" y2="${Y(l.p)}" stroke="${l.st==='hold'?'var(--up)':l.st==='sell'?'var(--warn)':l.st==='buy'?'var(--acc)':'var(--mute)'}" stroke-opacity="${l.st==='idle'?'.3':'.6'}" stroke-dasharray="${l.st==='idle'?'2 6':'none'}"/>`+(gZoom?`<text x="${W-pr_-4}" y="${Y(l.p)-4<26?Y(l.p)+14:Y(l.p)-4}" text-anchor="end" style="font-size:11px">ขั้น ${l.i} ฿${esc(pshort(l.p))}</text>`:'')).join('')+(vis(S)?`<rect x="${pl}" y="${Y(S)}" width="${W-pl-pr_}" height="${Math.max(0,Y(g.L*(1-cfg.s/100)*0.97)-Y(S))}" fill="var(--down)" fill-opacity=".06"/><line x1="${pl}" x2="${W-pr_}" y1="${Y(S)}" y2="${Y(S)}" stroke="var(--down)" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${W-pr_}" y="${Y(S)-6}" text-anchor="end" style="fill:var(--down)">ตัดขาดทุน ${esc(price(S))}</text>`:''),
   over:(X,Y)=>{let m='';const P=lv.map(l=>l.p);for(let i=1;i<P2.length;i++){P.forEach((p,j)=>{if(P2[i-1]>p&&P2[i]<=p)m+=`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="var(--up)" stroke="var(--panel)" stroke-width="1.5"/>`;else if(j>0&&P2[i-1]<p&&P2[i]>=p)m+=`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="var(--warn)" stroke="var(--panel)" stroke-width="1.5"/>`})}return m}});
+ const below=lv.filter(l=>l.p<cur).at(-1),above=lv.find(l=>l.p>cur);const pc=x=>((x/cur-1)*100).toFixed(1)+'%';
+ $('#priceNote').textContent=g.lv&&!g.lv.length?'':`ตอนนี้ ฿${price(cur)}`+(below?` · ขั้นล่างถัดไป ขั้น ${below.i} ฿${pshort(below.p)} (${pc(below.p)})`:'')+(above?` · ขั้นบนถัดไป ขั้น ${above.i} ฿${pshort(above.p)} (+${pc(above.p)})`:'')+` · เส้นตัดขาดทุน ฿${pshort(S)} (${pc(S)})`;
 }
+hover('#price','#priceTip');
+$('#gRange').addEventListener('click',e=>{const h=e.target.closest('button')?.dataset.h;if(!h)return;gH=+h;$$('#gRange button').forEach(b=>b.classList.toggle('on',b.dataset.h===h));gridView()});
+$('#gZoom').addEventListener('click',e=>{const z=e.target.closest('button')?.dataset.z;if(!z)return;gZoom=z==='1';$$('#gZoom button').forEach(b=>b.classList.toggle('on',b.dataset.z===z));drawPrice()});
 function pnlBars(){
  const d=[];for(let i=eq.length-14;i<eq.length;i++)d.push(eq[i]-eq[i-1]);
  const m=Math.max(...d.map(Math.abs))||1;
@@ -644,12 +732,12 @@ function recent(){$('#recent').innerHTML=orders.slice(0,4).map(o=>`<div class="i
 function gridView(){
  const g=GC[gsel],c=gridCalc(cfg,g),lv=levels(g);
  $('#gcoin').innerHTML=Object.keys(GC).map(k=>`<button type="button" data-c="${k}" class="${k===gsel?'on':''}">${esc(k)} <span class="small">${GC[k].live?'กำลังใช้':'หยุดแล้ว'}</span></button>`).join('');
- $('#gridTitle').textContent=`${gsel} ราคา 72 ชั่วโมง${g.live?'ล่าสุด':'ก่อนตัดขาดทุน'}`;
+ $('#gridTitle').textContent=`${gsel} ราคา ${gH} ชั่วโมง${g.live?'ล่าสุด':'ก่อนตัดขาดทุน'}`;
  $('#gridNote').textContent=g.live?'':`${gsel} ${g.note} ตอนนี้ไม่มีคำสั่งค้าง ตารางด้านล่างแสดงขั้นราคาที่เคยใช้`;
  $('#gstats').innerHTML=Object.entries(GC).map(([k,x])=>`<tr><td>${coin(k)}</td><td>${x.live?'<span class="tag buy">กำลังใช้</span>':'<span class="tag cut">'+esc(x.note)+'</span>'}</td><td class="n">${x.days} วัน</td><td class="n">${x.buys}</td><td class="n">${x.rounds}</td><td class="n ${cls(x.pnl)}">${esc(signed(x.pnl))}</td></tr>`).join('');
- const k=[['ราคา'+(g.live?'ตอนนี้':'ล่าสุด'),'฿'+price(g.pr.at(-1))],['กรอบราคา','฿'+price(g.L)+' – ฿'+price(g.U)],['ห่างกันขั้นละ',c.step.toFixed(2)+'%'],['กำไรขาดทุนของเหรียญนี้',signed(g.pnl)]];
+ const pt=g.prT?.at(-1);const k=[['ราคา'+(g.live?'ตอนนี้':'ล่าสุด'),'฿'+price(g.pr.at(-1)),pt?`<em class="mute">${esc(fmtAgo(new Date(pt).toISOString()))}</em>`:''],['กรอบราคา','฿'+pshort(g.L)+' – ฿'+pshort(g.U),`<em class="mute">${cfg.N} ช่อง</em>`],['ห่างกันขั้นละ',c.step.toFixed(2)+'%',`<em class="mute">เงินขั้นละ ${esc(money(c.q))}</em>`],['กำไรขาดทุนของเหรียญนี้',signed(g.pnl),`<em class="mute">ขายครบ ${g.rounds} รอบ</em>`]];
  $('#slotTxt').textContent=cfg.slots;
- $('#gridKpis').innerHTML=k.map(([a,b])=>`<div class="kpi"><span>${a}</span><strong>${esc(b)}</strong></div>`).join('');
+ $('#gridKpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><strong>${esc(b)}</strong>${c||''}</div>`).join('');
  const st={buy:'<span class="tag acc">รอซื้อ</span>',hold:'<span class="tag buy">ถืออยู่ รอขายขั้นถัดไป</span>',sell:'<span class="tag sell">รอขาย</span>',idle:'<span class="tag">ว่าง</span>'};
  $('#levels').innerHTML=lv.slice().reverse().map(l=>`<tr><td>${l.i}</td><td class="n">฿${esc(price(l.p))}</td><td>${st[l.st]}</td><td class="n">${l.st==='idle'?'':esc(money(l.q))}</td></tr>`).join('');
  drawPrice();
@@ -700,12 +788,67 @@ function quotaView(){
 function header(){
  {const dm=document.querySelector('.demo');if(dm)dm.style.display=LIVE?'none':''}
  const mp=$('#modePill');mp.lastChild.textContent=cfg.mode==='paper'?'โหมดจำลอง':'เงินจริง';
- const rp=$('#runPill');rp.lastChild.textContent=killed?'หยุดอยู่':'กำลังทำงาน';rp.className='pill '+(killed?'off':'on');
+ alive();
  const kb=$('#killBtn');kb.lastChild.textContent=killed?'เปิดบอทอีกครั้ง':'หยุดบอท';kb.className=killed?'pri':'bad';
  $('#avBtn').textContent=(user[0]||'P').toUpperCase();$('#avMail').textContent=user;
 }
-function drawAll(){if(!loggedIn)return;drawEq();drawPrice()}
-function render(){header();kpis();drawEq();risk();pnlBars();alloc();status();recent();gridView();dcaView();scanView();orderView();aiView();alertView();quotaView()}
+/* ===== signs of life: last run, live price, refresh countdown, 60-minute strip ===== */
+const FN={'bot-tick':'ตรวจราคาและคำสั่ง','coin-scan':'คัดเหรียญ','dca-run':'ซื้อ DCA','daily-review':'AI สรุปรายวัน','heartbeat':'ปลุกระบบกันโปรเจกต์พัก'};
+const FNWHEN={'bot-tick':'ทุก 1 นาที','coin-scan':'ทุกวัน 06:10 น.','dca-run':'ทุกวัน 09:00 น.','daily-review':'ทุกคืน 00:20 น.','heartbeat':'ทุก 15 นาที'};
+let demoRunsAt=0,demoRunsC=[];
+function demoRuns(){const m0=Math.floor(Date.now()/60e3);if(m0===demoRunsAt)return demoRunsC;demoRunsAt=m0;const r=[];
+ for(let m=0;m<150;m++){const st=(m0-m)*60e3+21e3;if(st>Date.now())continue;r.push({fn:'bot-tick',started_at:new Date(st).toISOString(),finished_at:new Date(st+3200).toISOString(),ok:m!==23,note:m===23?'ตัวอย่างรอบที่ผิดพลาด':null})}
+ r.push({fn:'heartbeat',started_at:new Date((Math.floor(m0/15)*15)*60e3+5e3).toISOString(),ok:true},{fn:'coin-scan',started_at:new Date(Date.now()-5*3600e3).toISOString(),ok:true,note:'สแกน 30 คู่'},{fn:'dca-run',started_at:new Date(Date.now()-2*3600e3).toISOString(),ok:true},{fn:'daily-review',started_at:new Date(Date.now()-9*3600e3).toISOString(),ok:true});
+ return demoRunsC=r.filter(x=>Date.parse(x.started_at)<=Date.now()).sort((a,b)=>b.started_at.localeCompare(a.started_at))}
+const allRuns=()=>(LIVE?KX?.runs:demoRuns())||[];
+const secAgo=ms=>{const x=Math.max(0,Math.round((Date.now()-ms)/1000));return x<60?`${x} วินาทีที่แล้ว`:x<3600?`${Math.floor(x/60)} นาที ${x%60} วินาทีที่แล้ว`:fmtAgo(new Date(ms).toISOString())};
+const gridSym=()=>LIVE?(KX?.gridSym||null):(Object.keys(GC).find(k=>GC[k].live)||null);
+let nextAt=0,bk={ok:null,at:0,v:null,sym:null};
+function livePrice(){const sym=gridSym();if(!sym)return null;
+ if(LIVE){const fresh=bk.ok&&bk.sym===sym&&Date.now()-bk.at<60e3;if(fresh)return{sym,v:bk.v,at:bk.at,src:'สดจาก Bitkub'};const s=KX?.lastSnap?.[sym];return s?{sym,v:s.v,at:s.t,src:'บอทเก็บทุก 5 นาที'}:null}
+ const g=GC[sym];return{sym,v:g.pr.at(-1),at:g.prT?.at(-1)||Date.now(),src:'ข้อมูลจำลอง'}}
+function alive(){
+ const runs=allRuns();const t=runs.find(x=>x.fn==='bot-tick');const at=t?Date.parse(t.started_at):null;const age=at?(Date.now()-at)/1000:Infinity;
+ const st=killed?'off':age>180?'warn':'on';
+ const rp=$('#runPill');if(rp){rp.className='pill '+(st==='on'?'on':st==='warn'?'paper':'off');rp.querySelector('.pulse').className='pulse '+(st==='on'?'':st);
+  $('#runTxt').textContent=killed?'หยุดซื้อขายอยู่':!at?'ยังไม่เคยรัน':age>180?`ไม่ได้รันมา ${Math.round(age/60)} นาที`:`ทำงานอยู่ · ${Math.round(age)} วิที่แล้ว`}
+ if(!$('#lvTick'))return;
+ $('#lvPulse').className='pulse '+(st==='on'?'':st);
+ $('#lvTick').textContent=at?secAgo(at)+(t.ok===false?' (รอบนี้ผิดพลาด)':''):'ยังไม่เคยรัน';
+ const lp=livePrice();$('#lvPriceL').textContent=lp?`ราคา ${base(lp.sym)} ล่าสุด`:'ราคาล่าสุด';$('#lvPrice').textContent=lp?'฿'+price(lp.v):'—';$('#lvPriceAgo').textContent=lp?`${secAgo(lp.at)} · ${lp.src}`:'ยังไม่มี grid';
+ $('#lvNext').textContent=LIVE?(document.hidden?'หยุดไว้ตอนไม่ได้เปิดหน้านี้':`${Math.max(0,Math.ceil((nextAt-Date.now())/1000))} วินาที`):'ข้อมูลจำลอง';
+ // one cell per minute for the last 60 minutes: green ran fine, red failed, grey did not run
+ const m0=Math.floor(Date.now()/60e3);const cells=[];let ok=0,bad=0,miss=0;
+ const ticks=runs.filter(x=>x.fn==='bot-tick'&&Date.parse(x.started_at)>=(m0-59)*60e3);
+ for(let m=59;m>=0;m--){const a=(m0-m)*60e3,b=a+60e3;const in_=ticks.filter(x=>{const q=Date.parse(x.started_at);return q>=a&&q<b});
+  const c=in_.some(x=>x.ok===false)?'bad':in_.length?'ok':'';if(c==='ok')ok++;else if(c==='bad')bad++;else if(m>0)miss++;
+  const tm=new Date(a).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+  cells.push(`<i class="${c}" title="${esc(tm+' '+(c==='ok'?'รันสำเร็จ':c==='bad'?'ผิดพลาด '+(in_.find(x=>x.ok===false)?.note||''):m===0?'รอบนี้ยังไม่ถึง':'ไม่ได้รัน'))}"></i>`)}
+ const html=cells.join('');if($('#beat')._h!==html){$('#beat').innerHTML=html;$('#beat')._h=html}
+ $('#beatSum').textContent=`60 นาทีล่าสุด สำเร็จ ${ok} รอบ`+(bad?` · ผิดพลาด ${bad}`:'')+(miss?` · ไม่ได้รัน ${miss}`:'');
+}
+function runsView(){const runs=allRuns();const el=$('#runs');if(!el)return;
+ const rows=Object.keys(FN).map(fn=>{const r=runs.find(x=>x.fn===fn);const dur=r?.finished_at?((Date.parse(r.finished_at)-Date.parse(r.started_at))/1000).toFixed(1)+' วิ':'';
+  return`<div class="item"><span class="pulse ${!r?'warn':r.ok===false?'off':''}" style="${r&&r.ok!==false?'':'animation:none'}"></span><div style="flex:1"><b>${esc(FN[fn])}</b> <span class="small">${esc(FNWHEN[fn])}</span><small>${r?esc(fmtAgo(r.started_at))+(dur?' · ใช้เวลา '+esc(dur):'')+(r.note?' · '+esc(r.note):''):'ยังไม่เคยรัน'}</small></div>${r?(r.ok===false?'<span class="tag cut">ผิดพลาด</span>':r.ok===null||r.ok===undefined?'<span class="tag">กำลังรัน</span>':'<span class="tag buy">สำเร็จ</span>'):''}</div>`}).join('');
+ el.innerHTML=rows}
+function hourly(){const s=$('#hourly');if(!s)return;const W=s.clientWidth||600,H=+s.getAttribute('height'),pt=12,pb=26,pr_=8;
+ const B=[...Array(24)].map(()=>({b:0,s:0,thb:0}));
+ orders.forEach(o=>{const ft=o.ft!==undefined?o.ft:(o.st==='ได้ของ'?o.h:undefined);if(ft===undefined||ft<0||ft>=24)return;const k=23-Math.floor(ft);B[k][o.side==='buy'?'b':'s']++;B[k].thb+=o.thb||0});
+ const mx=Math.max(1,...B.map(x=>x.b+x.s));const top=mx<=4?mx:Math.ceil(mx/4)*4;const pl=Math.ceil(tw(String(top)))+14;
+ const bw=(W-pl-pr_)/24,Y=v=>pt+(1-v/top)*(H-pt-pb);let g='';
+ for(let t=0;t<=4;t++){const v=top*t/4;if(top<4&&v%1)continue;g+=`<line x1="${pl}" x2="${W-pr_}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`}
+ B.forEach((x,k)=>{const x0=pl+k*bw+bw*0.15,w=bw*0.7;const hb=Y(0)-Y(x.b),hs=Y(0)-Y(x.s);const t0=new Date(Date.now()-(23-k)*3600e3);
+  const lab=`${t0.toLocaleTimeString('th-TH',{hour:'2-digit'})}:00 ถึงตอนนั้นอีก 1 ชม. · ซื้อได้ ${x.b} ขายได้ ${x.s}`;
+  g+=`<g><title>${esc(lab)}</title><rect x="${x0}" y="${pt}" width="${w}" height="${H-pt-pb}" fill="transparent"/>${x.b?`<rect x="${x0}" y="${Y(x.b)}" width="${w}" height="${hb}" rx="2" fill="var(--up)"/>`:''}${x.s?`<rect x="${x0}" y="${Y(x.b)-hs}" width="${w}" height="${hs}" rx="2" fill="var(--warn)"/>`:''}</g>`;
+  if(k%6===0||k===23)g+=`<text x="${k===23?W-pr_:x0+w/2}" y="${H-8}" text-anchor="${k===23?'end':'middle'}">${k===23?'ตอนนี้':esc(t0.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}))}</text>`});
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;
+ const nb=B.reduce((a,x)=>a+x.b,0),ns=B.reduce((a,x)=>a+x.s,0);
+ $('#hourlyLeg').innerHTML=nb+ns?`<span class="up">●</span> ซื้อได้ ${nb} ไม้ <span class="warn">●</span> ขายได้ ${ns} ไม้ ใน 24 ชั่วโมง ชี้ที่แท่งเพื่อดูแต่ละชั่วโมง`:'ยังไม่มีไม้ไหนได้ของใน 24 ชั่วโมงนี้ บอทยังตรวจราคาทุกนาทีตามแถบด้านบน';
+}
+setInterval(()=>{if(loggedIn&&!document.hidden)alive()},1000);
+$('#lvRefresh').onclick=async()=>{if(LIVE){$('#lvRefresh').disabled=true;await refresh();$('#lvRefresh').disabled=false;toast('โหลดข้อมูลใหม่แล้ว')}else{render();toast('นี่คือข้อมูลจำลอง')}};
+function drawAll(){if(!loggedIn)return;drawEq();drawPrice();hourly()}
+function render(){header();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();gridView();dcaView();scanView();orderView();aiView();alertView();quotaView();alive();markChanged()}
 
 /* login */
 function loginArt(){let p='',x=0,y=200;const pts=[];for(let i=0;i<=60;i++){y+= (rnd()-0.48)*22;y=Math.max(60,Math.min(260,y));pts.push([i*10,y])}
@@ -745,6 +888,8 @@ function problems(c){
  if(c.dcaBase*0.5<=10)w.push('ยอด DCA ที่ปรับลงครึ่งหนึ่งจะต่ำกว่า 10 บาท ควรตั้งยอดปกติเกิน 20 บาท');
  if(c.gridCap+c.dcaMonth>c.total)w.push('เงิน grid รวมกับงบ DCA เดือนแรกเกินเงินทุนรวม');
  if(c.wMin>c.wMax)w.push('กรอบราคาขั้นต่ำมากกว่ากรอบสูงสุด');
+ if(!(c.trendMa>=20&&c.trendMa<=400))w.push('ค่าเฉลี่ยของเหรียญในตัวกรองแนวโน้มต้องอยู่ระหว่าง 20 ถึง 400 วัน');
+ if(!(c.btcMa>=10&&c.btcMa<=400))w.push('ค่าเฉลี่ยของ BTC ในตัวกรองแนวโน้มต้องอยู่ระหว่าง 10 ถึง 400 วัน');
  if(!(c.rate>0))w.push('อัตราแลกเปลี่ยนต้องมากกว่า 0');
  if(keys.some(k=>typeof DEF[k]==='number'&&Number.isNaN(c[k])))w.push('ยังมีช่องตัวเลขที่ว่างอยู่');
  return w;
@@ -752,16 +897,24 @@ function problems(c){
 function calc(){
  const c=read(),g=gridCalc(c);const per=Math.round(30/Math.max(1,c.dcaEvery));
  const mx=Math.max(1,Math.floor(c.gridCap/c.N/10.01));
- $('#gridCalc').innerHTML=`<div>ใช้ ${c.slots} เหรียญพร้อมกัน เงินต่อเหรียญ <b>${(c.gridCap/(c.slots||1)).toFixed(2)} บาท</b> · ทุนนี้ใช้ได้สูงสุด ${mx} เหรียญก่อนเงินต่อขั้นต่ำกว่าขั้นต่ำของ Bitkub</div><div>แต่ละขั้นห่างกัน <b>${g.step.toFixed(2)}%</b> · เงินต่อขั้น <b>${g.q.toFixed(2)} บาท</b></div><div>กำไรต่อรอบซื้อขายหลังหักค่าธรรมเนียม ≈ <b>${g.profit.toFixed(2)} บาท</b></div><div>ตัวอย่างกรอบ ADA: ตัดขาดทุนที่ ${price(g.S)} บาท หรือเมื่อ grid ขาดทุน ${(c.gridCap*c.gridLoss/100).toFixed(2)} บาท</div>`;
- $('#dcaCalc').innerHTML=`<div>ประมาณ <b>${per} ครั้งต่อเดือน</b> ครั้งละ ${(c.dcaBase*0.5).toFixed(2)} ถึง ${(c.dcaBase*2).toFixed(2)} บาท</div><div>ยอดปกติทั้งเดือน ≈ ${(per*c.dcaBase).toFixed(2)} บาท งบ ${c.dcaMonth} บาท</div>`;
+ $('#gridCalc').innerHTML=`<div>ใช้ ${c.slots} เหรียญพร้อมกัน เงินต่อเหรียญ <b>${(c.gridCap/(c.slots||1)).toFixed(2)} บาท</b> · ทุนนี้ใช้ได้สูงสุด ${mx} เหรียญก่อนเงินต่อขั้นต่ำกว่าขั้นต่ำของ Bitkub</div><div>แต่ละขั้นห่างกัน <b>${g.step.toFixed(2)}%</b> · เงินต่อขั้น <b>${g.q.toFixed(2)} บาท</b></div><div>กำไรต่อรอบซื้อขายหลังหักค่าธรรมเนียม ≈ <b>${g.profit.toFixed(2)} บาท</b></div><div>ตัวอย่างกรอบ ${esc(gsel)}: ตัดขาดทุนที่ ${price(g.S)} บาท หรือเมื่อ grid ขาดทุน ${(c.gridCap*c.gridLoss/100).toFixed(2)} บาท</div>`;
+ $('#dcaCalc').innerHTML=`<div>ประมาณ <b>${per} ครั้งต่อเดือน</b> ครั้งละ ${(c.dcaBase*0.5).toFixed(2)} ถึง ${(c.dcaBase*2).toFixed(2)} บาท</div><div>ยอดปกติทั้งเดือน ≈ ${(per*c.dcaBase).toFixed(2)} บาท งบ ${c.dcaMonth} บาท${per*c.dcaBase>c.dcaMonth?' งบจะหมดก่อนสิ้นเดือน แล้วบอทรอเดือนถัดไป':''}</div><div class="small">Bitkub รับคำสั่งที่เกิน 10 บาทเท่านั้น ยอดที่ปรับลงจนต่ำกว่านั้นบอทยกขึ้นเป็น 11 บาท ถ้าซื้อทุกวันจึงต้องใช้งบอย่างน้อยราว 330 บาทต่อเดือน</div>`;
  $('#cfgMsg').innerHTML=problems(c).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
 }
-$('#cfgForm').addEventListener('input',e=>{calc();if(e.target.name==='theme'||e.target.name==='accent')applyLook(read())});
+$('#cfgForm').addEventListener('input',e=>{calc();markChanged();if(e.target.name==='theme'||e.target.name==='accent')applyLook(read())});
 $('#cfgForm').addEventListener('submit',async e=>{e.preventDefault();const c=read();if(problems(c).length){calc();toast('ยังบันทึกไม่ได้ แก้ข้อที่เตือนก่อน');return}
  if(LIVE){if(await liveSave(c)){saveCfg();applyLook(cfg);render();route();toast('บันทึกแล้ว บอทใช้ค่าใหม่รอบถัดไป')}return}cfg=c;saveCfg();applyLook(cfg);render();toast('บันทึกแล้ว')});
-$('#undoBtn').onclick=()=>{fill(cfg);applyLook(cfg);toast('กลับไปใช้ค่าที่บันทึกไว้')};
-$('#resetBtn').onclick=()=>{fill(DEF);applyLook(DEF);toast('ใส่ค่าเริ่มต้นแล้ว กดบันทึกเพื่อใช้')};
-$('#snav').addEventListener('click',e=>{const id=e.target.dataset.go;if(id)document.getElementById(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+$('#undoBtn').onclick=()=>{fill(cfg);applyLook(cfg);markChanged();toast('กลับไปใช้ค่าที่บันทึกไว้')};
+$('#resetBtn').onclick=()=>{fill(DEF);applyLook(DEF);markChanged();toast('ใส่ค่าเริ่มต้นแล้ว กดบันทึกเพื่อใช้')};
+const TABS=[['money','เงินและความเสี่ยง',['s-mode','s-money']],['grid','Grid และตัวกรอง',['s-grid','s-trend']],['dca','DCA',['s-dca']],['scan','คัดเหรียญ',['s-scan']],['ai','AI และแจ้งเตือน',['s-ai','s-notify']],['look','หน้าตาและโควตา',['s-look','s-quota']]];
+function tabs(){$('#snav').innerHTML=TABS.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===stab}" data-tab="${k}" class="${k===stab?'on':''}">${esc(n)}<span class="dot" title="มีค่าที่แก้แต่ยังไม่บันทึก"></span></button>`).join('');
+ TABS.forEach(([k,,ids])=>ids.forEach(id=>document.getElementById(id)?.classList.toggle('off',k!==stab)));markChanged()}
+function markChanged(){if(!$('#snav').children.length)return;const c=read();const chg=new Set();
+ keys.forEach(k=>{const e=$('#c-'+k);if(e&&String(c[k])!==String(cfg[k]))chg.add(e.closest('fieldset')?.id)});
+ if(c.theme!==cfg.theme||c.accent!==cfg.accent)chg.add('s-look');if(c.mode!==cfg.mode)chg.add('s-mode');
+ $$('#snav button').forEach(b=>{const ids=TABS.find(t=>t[0]===b.dataset.tab)[2];b.classList.toggle('chg',ids.some(i=>chg.has(i)))})}
+$('#snav').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.tab;if(k){stab=k;tabs()}});
+tabs();
 
 /* actions */
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)};
@@ -819,8 +972,8 @@ async function sbClient(){
 }
 
 async function loadLive(){
- const q=sb;
- const [cf,gr,od,dh,dp,cs,nt,ar,ap,br,qu]=await Promise.all([
+ const q=sb;now=new Date();
+ const [cf,gr,od,dh,dp,cs,nt,ar,ap,br,qu,br2]=await Promise.all([
   q.from('bot_config').select('*').eq('id',1).single(),
   q.from('grids').select('*').order('created_at',{ascending:false}).limit(8),
   q.from('orders').select('*').order('created_at',{ascending:false}).limit(200),
@@ -830,15 +983,19 @@ async function loadLive(){
   q.from('notifications').select('*').order('at',{ascending:false}).limit(50),
   q.from('ai_reviews').select('*').order('day',{ascending:false}).limit(1),
   q.from('ai_proposals').select('*').order('id',{ascending:false}).limit(20),
-  q.from('bot_runs').select('fn,started_at,ok,note').order('started_at',{ascending:false}).limit(40),
-  q.rpc('quota_usage')]);
- const bad=[cf,gr,od,dh,dp,cs,nt,ar,ap,br].find(r=>r.error);
+  q.from('bot_runs').select('fn,started_at,finished_at,ok,note').order('started_at',{ascending:false}).limit(90),
+  q.rpc('quota_usage'),
+  q.from('bot_runs').select('fn,started_at,finished_at,ok,note').neq('fn','bot-tick').order('started_at',{ascending:false}).limit(30)]);
+  const bad=[cf,gr,od,dh,dp,cs,nt,ar,ap,br].find(r=>r.error);
  if(cf.error&&(cf.error.code==='PGRST116'||/JSON object requested/i.test(cf.error.message)))throw new Error('บัญชีนี้ยังไม่ได้ตั้งเป็นเจ้าของบอท รันคำสั่ง insert into app_owner ในขั้น 5 ของคู่มือก่อน');
  if(bad)throw new Error(/permission denied/i.test(bad.error.message)?'ฐานข้อมูลยังไม่ให้สิทธิ์อ่านตาราง รันคำสั่ง grant ชุดล่าสุดใน SQL Editor ก่อน':bad.error.message);
  botRow=cf.data;const r=cf.data,d=r.display||{},n=r.notify||{};
  // settings
  Object.entries(C2D).forEach(([k,col])=>{if(r[col]!==undefined&&r[col]!==null)cfg[k]=Number(r[col])});
  cfg.mode=r.mode==='live'&&r.live_unlocked?'live':'paper';cfg.aiOn=!!r.ai_enabled;
+ const trendCols='trend_filter' in r;
+ cfg.trendOn=trendCols?r.trend_filter!==false:DEF.trendOn;cfg.btcOn=trendCols?r.btc_filter!==false:DEF.btcOn;
+ cfg.trendMa=r.trend_ma_days!=null?Number(r.trend_ma_days):DEF.trendMa;cfg.btcMa=r.btc_ma_days!=null?Number(r.btc_ma_days):DEF.btcMa;
  cfg.nFill=n.fill!==false;cfg.nRisk=n.risk!==false;cfg.nAi=n.ai!==false;cfg.nScan=!!n.scan;cfg.nQuota=n.quota!==false;
  if(d.theme)cfg.theme=d.theme;if(d.accent)cfg.accent=d.accent;if(d.currency)cfg.cur=d.currency;if(d.usd_rate)cfg.rate=Number(d.usd_rate);
  cfg.dcaTime='09:00';cfg.aiTime='00:20';
@@ -846,25 +1003,26 @@ async function loadLive(){
  // latest prices from snapshots
  const syms=[...new Set([...(gr.data||[]).map(g=>g.symbol),...(dh.data||[]).map(h=>h.coin+'_THB')])];
  const since=new Date(Date.now()-72*3600e3).toISOString();
- const snaps={};
+ const snaps={},snapsT={};
  if(syms.length){const {data:ps}=await q.from('price_snapshots').select('symbol,at,last').in('symbol',syms).gte('at',since).order('at',{ascending:true}).limit(5000);
-  (ps||[]).forEach(p=>{(snaps[p.symbol]=snaps[p.symbol]||[]).push(Number(p.last))})}
+  (ps||[]).forEach(p=>{(snaps[p.symbol]=snaps[p.symbol]||[]).push(Number(p.last));(snapsT[p.symbol]=snapsT[p.symbol]||[]).push({t:Date.parse(p.at),v:Number(p.last)})})}
+ const {data:fl}=await q.from('orders').select('symbol,side,amount,receive,status,strategy,updated_at,created_at').eq('status','filled').gte('updated_at',since).limit(2000);
  const lastP=s=>{const a=snaps[s];return a&&a.length?a[a.length-1]:null};
  // orders
  const ords=(od.data||[]).map(o=>({h:hAgo(o.created_at),c:base(o.symbol),side:o.side,p:Number(o.rate)||0,
   thb:o.side==='buy'?Number(o.amount):(Number(o.receive)||Number(o.amount)*(Number(o.rate)||lastP(o.symbol)||0)),
-  st:STT[o.status]||o.status,sg:o.strategy,why:o.reason+(o.error?' ('+o.error+')':''),cut:o.strategy==='grid'&&o.side==='sell'&&o.level_index===null,paper:o.mode==='paper',raw:o}));
+  st:STT[o.status]||o.status,sg:o.strategy,ft:o.status==='filled'?hAgo(o.updated_at||o.created_at):undefined,why:o.reason+(o.error?' ('+o.error+')':''),cut:o.strategy==='grid'&&o.side==='sell'&&o.level_index===null,paper:o.mode==='paper',raw:o}));
  set(orders,ords);
  // grids
  Object.keys(GC).forEach(k=>delete GC[k]);
  (gr.data||[]).forEach(g=>{const sym=base(g.symbol);if(GC[sym])return;
-  const lv0=g.levels||[];const pr0=(snaps[g.symbol]||[]);const step=Math.max(1,Math.ceil(pr0.length/72));
-  let pr1=pr0.filter((_,i)=>i%step===0||i===pr0.length-1);if(pr1.length<2)pr1=[Number(g.lower),Number(g.upper)].map(()=>pr0.at(-1)||Number(g.lower));
+  const lv0=g.levels||[];const st0=(snapsT[g.symbol]||[]);
+  let pr1=st0.map(x=>x.v),prT1=st0.map(x=>x.t);if(pr1.length<2){const v=pr1.at(-1)||Number(g.lower);pr1=[v,v];prT1=[Date.now()-3600e3,Date.now()]}
   const lv=lv0.map(l=>({i:l.i,p:Number(l.price),q:cfg.gridCap/(cfg.slots||1)/Math.max(1,lv0.length-1),st:l.state==='buy_open'?'buy':(l.state==='holding'||l.state==='sell_open')?'hold':'idle',qty:Number(l.qty||0)}));
   lv.forEach((l,i)=>{if(l.st==='hold'&&lv[i+1]&&lv[i+1].st==='idle')lv[i+1].st='sell'});
   const mine=ords.filter(o=>o.raw.grid_id===g.id&&o.raw.status==='filled');
   const live=g.status==='running';
-  GC[sym]={L:Number(g.lower),U:Number(g.upper),pr:pr1,lv,live,pnl:Number(g.realized_thb),rounds:g.rounds,buys:mine.filter(o=>o.side==='buy').length,
+  GC[sym]={L:Number(g.lower),U:Number(g.upper),pr:pr1,prT:prT1,lv,live,pnl:Number(g.realized_thb),rounds:g.rounds,buys:mine.filter(o=>o.side==='buy').length,
    days:Math.max(1,Math.round(hAgo(g.created_at)/24)),note:live?'กำลังใช้':g.status==='cooldown'?'ตัดขาดทุนแล้ว พักอยู่':'ปิดแล้ว',held:lv.reduce((a,l)=>a+l.qty,0)*(lastP(g.symbol)||0),why:g.pick_reason};
  });
  if(!Object.keys(GC).length)GC['ยังไม่มี']={L:1,U:1.0001,pr:[1,1],lv:[],live:false,pnl:0,rounds:0,buys:0,days:0,note:'ยังไม่มีเหรียญผ่านเกณฑ์',held:0};
@@ -878,9 +1036,12 @@ async function loadLive(){
  // scan (latest day)
  const sd=(cs.data||[]).filter(x=>x.kind==='grid');const d0=sd[0]?.day;
  KX={scan:sd.filter(x=>x.day===d0).sort((a,b)=>Number(b.pass)-Number(a.pass)||b.score-a.score),scanDay:d0,
-  runs:br.data||[],ai:(ar.data||[])[0]||null,quota:qu.data||null,
+  runs:[...(br.data||[]),...(br2?.data||[])].sort((a,b)=>String(b.started_at).localeCompare(String(a.started_at))),ai:(ar.data||[])[0]||null,quota:qu.data||null,trendCols,
+  gridSym:(gr.data||[]).find(g=>g.status==='running')?.symbol||null,
+  lastSnap:Object.fromEntries(Object.entries(snapsT).map(([k,a])=>[k,a.at(-1)])),
   rounds7:ords.filter(o=>o.sg==='grid'&&o.side==='sell'&&!o.cut&&o.raw.status==='filled'&&o.h<=168).length,
   fees:ords.reduce((a,o)=>a+Number(o.raw.fee_thb||0),0)};
+ KX.eqI=intraday(snapsT,gr.data||[],dh.data||[],fl||[],eq.at(-1));
  // alerts
  alerts=(nt.data||[]).map(a=>({id:a.id,h:hAgo(a.at),k:NK[a.kind]||'nRisk',t:a.text,read:a.read}));
  // AI proposals
@@ -892,6 +1053,24 @@ async function loadLive(){
   quota.supa.splice(2,quota.supa.length-2);quota.gh.length=0}
 }
 
+/* Portfolio value every 5 minutes: start from today's value and undo each fill going back in time.
+   cash = value now - coins held now; a buy took cash and gave coin, a sell gave cash back. */
+function intraday(snapsT,gridRows,dh,fills,eqNow){
+ const syms=Object.keys(snapsT).filter(k=>snapsT[k].length);if(!syms.length||!(eqNow>0))return[];
+ const times=[...new Set(syms.flatMap(k=>snapsT[k].map(p=>p.t)))].sort((a,b)=>a-b);
+ const px=(sym,t)=>{const a=snapsT[sym];if(!a||!a.length)return 0;if(t<=a[0].t)return a[0].v;let lo=0,hi=a.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(a[m].t<=t)lo=m;else hi=m-1}return a[lo].v};
+ const gq={},dq={};
+ gridRows.filter(g=>g.status!=='stopped').forEach(g=>{gq[g.symbol]=(gq[g.symbol]||0)+(g.levels||[]).reduce((a,l)=>a+Number(l.qty||0),0)});
+ dh.forEach(h=>{dq[h.coin+'_THB']=(dq[h.coin+'_THB']||0)+Number(h.qty||0)});
+ const val=t=>Object.entries(gq).reduce((a,[s,q])=>a+q*px(s,t)*(1-F),0)+Object.entries(dq).reduce((a,[s,q])=>a+q*px(s,t),0);
+ let cash=eqNow-val(Date.now());
+ const fs=fills.map(o=>({t:Date.parse(o.updated_at||o.created_at),o})).sort((a,b)=>b.t-a.t);let fi=0;const out=[];
+ for(let k=times.length-1;k>=0;k--){const t=times[k];
+  while(fi<fs.length&&fs[fi].t>t){const {o}=fs[fi++];const m=o.strategy==='dca'?dq:gq;const amt=Number(o.amount)||0,rec=Number(o.receive)||0;
+   if(o.side==='buy'){cash+=amt;m[o.symbol]=Math.max(0,(m[o.symbol]||0)-rec)}else{cash-=rec;m[o.symbol]=(m[o.symbol]||0)+amt}}
+  out.push({t,v:cash+val(t)})}
+ return out.reverse();
+}
 /* views that differ when the data is real */
 const _kpis=kpis;kpis=function(){
  if(!LIVE)return _kpis();
@@ -948,11 +1127,26 @@ async function afterAuth(u){
  await loadLive();loggedIn=true;
  applyLook(cfg);fill(cfg);['#c-dcaTime','#c-aiTime'].forEach(s=>{const e=$(s);if(e)e.disabled=true});
  showApp();toast('เข้าสู่ระบบแล้ว ข้อมูลจริงจากบอท');
- clearInterval(liveTimer);liveTimer=setInterval(refresh,60000);
+ clearInterval(liveTimer);nextAt=Date.now()+60e3;liveTimer=setInterval(()=>{if(!document.hidden)refresh()},60000);poll();
+ const tc=!!KX?.trendCols;['#c-trendOn','#c-trendMa','#c-btcOn','#c-btcMa'].forEach(s=>{const e=$(s);if(e)e.disabled=!tc});$('#trendSql').style.display=tc?'none':'';
 }
-async function refresh(){if(!LIVE||!loggedIn)return;try{await loadLive();render();route()}catch(e){toast('โหลดข้อมูลไม่สำเร็จ: '+e.message)}}
+async function refresh(){if(!LIVE||!loggedIn)return;nextAt=Date.now()+60e3;try{await loadLive();render();route()}catch(e){toast('โหลดข้อมูลไม่สำเร็จ: '+e.message)}}
+async function poll(){if(!LIVE||!loggedIn||document.hidden||!KX)return;
+ try{const top=KX.runs.find(x=>x.fn==='bot-tick')?.started_at||new Date(Date.now()-3600e3).toISOString();
+  const {data}=await sb.from('bot_runs').select('fn,started_at,finished_at,ok,note').gt('started_at',top).order('started_at',{ascending:false}).limit(20);
+  if(data?.length){KX.runs=[...data,...KX.runs].slice(0,300);runsView()}
+  const sym=gridSym();if(sym){const {data:ps}=await sb.from('price_snapshots').select('symbol,at,last').eq('symbol',sym).order('at',{ascending:false}).limit(1);if(ps?.[0])KX.lastSnap[sym]={t:Date.parse(ps[0].at),v:Number(ps[0].last)}}
+ }catch(e){}
+ await bkPrice();alive()}
+async function bkPrice(){const sym=gridSym();if(!LIVE||!sym||bk.ok===false)return;
+ try{const r=await fetch('https://api.bitkub.com/api/v3/market/ticker?sym='+encodeURIComponent(sym.toLowerCase()),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  const j=await r.json();const a=Array.isArray(j)?j:Array.isArray(j?.result)?j.result:[];const x=a.find(x=>String(x.symbol||'').toUpperCase()===sym);const v=Number(x?.last);
+  if(!(v>0))throw new Error('no price');bk={ok:true,at:Date.now(),v,sym}}catch(e){bk.ok=false}}
+setInterval(poll,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LIVE&&loggedIn&&Date.now()>=nextAt)refresh()});
 async function liveSave(c){
  const row={};Object.entries(C2D).forEach(([k,col])=>row[col]=c[k]);
+ if(KX?.trendCols){row.trend_filter=!!c.trendOn;row.trend_ma_days=c.trendMa;row.btc_filter=!!c.btcOn;row.btc_ma_days=c.btcMa}
  row.mode=c.mode;row.ai_enabled=!!c.aiOn;
  row.notify={fill:!!c.nFill,risk:!!c.nRisk,ai:!!c.nAi,scan:!!c.nScan,quota:!!c.nQuota};
  row.display={theme:c.theme,accent:c.accent,currency:c.cur,usd_rate:c.rate};
@@ -981,13 +1175,13 @@ async function liveBoot(){
 
 /* keep state across reloads (no passwords) */
 const H=self.claude?.hot;
-H?.snapshot?.(()=>({draft:read(),pstate,killed,loggedIn,user,eqDays,gsel,email:$('#l-email').value,read:alerts.map(a=>a.read),n:alerts.length}));
+H?.snapshot?.(()=>({draft:read(),pstate,killed,loggedIn,user,eqR,gsel,email:$('#l-email').value,read:alerts.map(a=>a.read),n:alerts.length}));
 const start=d=>{
  d=d||{};
  if(d.pstate)pstate=d.pstate;
  if(typeof d.killed==='boolean')killed=d.killed;
  if(Array.isArray(d.read)&&d.n===alerts.length)d.read.forEach((r,i)=>{if(alerts[i])alerts[i].read=r});
- if(d.eqDays){eqDays=d.eqDays;$$('#eqRange button').forEach(b=>b.classList.toggle('on',+b.dataset.r===eqDays))}
+ if(d.eqR){eqR=String(d.eqR);$$('#eqRange button').forEach(b=>b.classList.toggle('on',b.dataset.r===eqR))}
  if(d.email)$('#l-email').value=d.email;
  if(d.gsel&&GC[d.gsel])gsel=d.gsel;
  applyLook(cfg);fill(cfg);
