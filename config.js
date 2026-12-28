@@ -1,4 +1,4 @@
 window.BOT_CONFIG = {
   url: "https://tjrxisxysgjupsvldizl.supabase.co",
-  key: "PASTE_ANON_KEY_HERE"
+  key: "sb_publishable_vhPFT3HzeeP9jf-zflQetQ_Q4zuiScG"
 };
