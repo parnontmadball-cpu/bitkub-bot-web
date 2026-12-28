@@ -344,6 +344,11 @@ fieldset.off{display:none}
     <table class="stack"><thead><tr><th>เหรียญ</th><th class="n">ราคาปิด</th><th class="n">ค่าเฉลี่ย</th><th class="n">ห่างจากค่าเฉลี่ย</th><th class="n">ผลตอบแทน 90 วัน</th><th class="n">เป้าหมาย</th><th class="n">ถืออยู่</th><th class="n">กำไร</th><th>สถานะ</th></tr></thead><tbody id="trendRows"></tbody></table>
     <p class="why" id="trendNote" style="margin-top:10px"></p>
   </div>
+  <div class="card scroll mt"><header><h3 id="scoreTitle">คะแนนตามแนวโน้มทุกเหรียญ</h3><div class="ctl"><div class="seg" id="scoreF"><button type="button" data-f="top" class="on">30 อันดับแรก</button><button type="button" data-f="buy">น่าซื้อ</button><button type="button" data-f="all">ทั้งหมด</button></div></div></header>
+    <details class="help"><summary data-icon="info">คะแนนคิดยังไง</summary><p>ทุกเช้า 06:10 น. ตัวคัดเหรียญให้คะแนนทุกเหรียญบาทใน Bitkub เต็ม 100 จากวันที่ปิดแล้วเท่านั้น: อยู่เหนือค่าเฉลี่ย 200 วันแค่ไหน (25 คะแนน เต็มที่ +30%) · ขึ้นใน 90 วัน (35 คะแนน เต็มที่ +100%) · ขึ้นใน 30 วัน (15 คะแนน เต็มที่ +30%) · แกว่งน้อย (10 คะแนน แกว่งวันละไม่เกิน 3% ได้เต็ม) · ซื้อขายคล่อง (15 คะแนน เฉลี่ย 30 วัน 100 ล้านบาทต่อวันได้เต็ม) เหรียญที่ซื้อขายเฉลี่ยไม่ถึงวันละ 5 ล้านบาท มีราคาย้อนหลังไม่ถึง 200 วัน เป็น stablecoin หรือ Bitkub พักการซื้อ จะไม่เข้าเกณฑ์ น่าซื้อ = ราคาเหนือค่าเฉลี่ยเกินระยะกัน และขึ้นใน 90 วัน น่าขาย = หลุดใต้ค่าเฉลี่ยเกินระยะกัน ถ้าตั้งเลือกเหรียญอัตโนมัติ บอทถือเหรียญที่คะแนนสูงสุดตามจำนวนที่ตั้งไว้ และขายเหรียญที่หลุดเส้นหรือคะแนนตกเกินสองเท่าของจำนวนนั้น คะแนนสูงไม่ได้แปลว่าราคาจะขึ้นต่อ</p></details>
+    <p class="small" id="scoreNote" style="margin:0 0 8px"></p>
+    <table class="stack"><thead><tr><th class="n">อันดับ</th><th>เหรียญ</th><th class="n">คะแนน</th><th>สัญญาณ</th><th>เหตุผล</th></tr></thead><tbody id="scoreRows"></tbody></table>
+  </div>
 </section>
 
 <section id="grid">
@@ -367,7 +372,7 @@ fieldset.off{display:none}
 </section>
 
 <section id="dca">
-  <h2>DCA</h2><p class="sub">ซื้อสะสมตามรอบ ซื้อมากขึ้นเมื่อราคาต่ำกว่าค่าเฉลี่ย</p>
+  <h2>DCA</h2><p class="sub">ซื้อสะสมตามรอบ ตั้งค่าแบบใหม่ซื้อเฉพาะตอนราคาอยู่เหนือค่าเฉลี่ย และขายเมื่อหลุด</p>
   <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>DCA คือการทยอยซื้อเก็บทีละนิดตามรอบ ไม่ต้องเดาจังหวะ บอทซื้อมากขึ้นตอนราคาถูกกว่าค่าเฉลี่ย และซื้อน้อยลงตอนราคาแพง ส่วนนี้ซื้ออย่างเดียว ไม่ขาย เหรียญที่ซื้อเลือกจากกลุ่มเหรียญหลัก 10 ตัวที่ซื้อขายคล่องที่สุด</p></details>
   <div class="kpis" id="dcaKpis"></div>
   <div class="g2">
@@ -476,6 +481,8 @@ fieldset.off{display:none}
       <label class="chk"><input type="radio" name="strategy" id="c-strat-trend" value="trend"> ตามแนวโน้ม ถือเหรียญเฉพาะตอนราคาอยู่เหนือค่าเฉลี่ย (แนะนำ)</label>
       <label class="chk"><input type="radio" name="strategy" id="c-strat-grid" value="grid"> Grid แบบเดิม (ปิดไว้ backtest ขาดทุนทุกเหรียญ)</label>
       <div class="fields" style="margin-top:8px">
+        <label>เลือกเหรียญยังไง<select id="c-pick"><option value="list">ตามรายชื่อด้านล่าง</option><option value="auto">อัตโนมัติจากคะแนนทุกเหรียญ</option></select></label>
+        <label>แบบอัตโนมัติ ถือพร้อมกันไม่เกิน (เหรียญ)<input id="c-autoN" type="number" min="1" max="10" step="1"></label>
         <label>เหรียญที่ใช้ (คั่นด้วยจุลภาค)<input id="c-trendSyms" type="text" autocomplete="off" spellcheck="false"></label>
         <label>ค่าเฉลี่ยราคา (วัน)<input id="c-trendMa" type="number" min="20" max="400" step="1"></label>
         <label>ระยะกันสัญญาณหลอก (%)<input id="c-trendBuf" type="number" min="0" max="10" step="0.5"></label>
@@ -489,6 +496,7 @@ fieldset.off{display:none}
         <label>วัดความแข็งจากผลตอบแทนย้อนหลัง (วัน)<input id="c-mom" type="number" min="20" max="365" step="1"></label>
       </div>
       <div class="calc" id="mainCalc"></div>
+      <p class="msg" id="autoSql" style="display:none">ฐานข้อมูลยังไม่มีช่องเก็บการเลือกเหรียญอัตโนมัติ รันไฟล์ SQL 20261228180000_trend_auto.sql ใน SQL Editor ก่อน</p>
       <p class="msg" id="mainSql" style="display:none">ฐานข้อมูลยังไม่มีช่องเก็บค่าสูตรหลัก รันไฟล์ SQL รุ่นใหม่ใน SQL Editor ก่อน จึงจะบันทึกค่าในกล่องนี้ได้</p>
     </fieldset>
     <fieldset id="s-grid">
@@ -513,7 +521,10 @@ fieldset.off{display:none}
       <p class="msg" id="trendSql" style="display:none">ฐานข้อมูลยังไม่มีช่องเก็บค่าชุดนี้ ต้องรันคำสั่ง SQL เพิ่มคอลัมน์ก่อน จึงจะบันทึกจากหน้านี้ได้ ระหว่างนี้บอทใช้ค่าเริ่มต้นที่เห็นอยู่</p>
     </fieldset>
     <fieldset id="s-dca">
-      <legend>DCA</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>k คือความแรงของการปรับยอดซื้อ ตั้ง 0 บอทจะซื้อเท่ากันทุกครั้ง ยิ่งสูงยิ่งซื้อเยอะตอนราคาถูกและซื้อน้อยตอนราคาแพง</p></details>
+      <legend>DCA</legend>
+      <label class="chk"><input id="c-dcaTrend" type="checkbox"> ซื้อเฉพาะตอนราคาอยู่เหนือค่าเฉลี่ยเกินระยะกัน และขายเมื่อหลุดใต้ค่าเฉลี่ย (แนะนำ ไม่ซื้อเพิ่มตอนราคาร่วง)</label>
+      <p class="msg" id="dcaSql" style="display:none">ฐานข้อมูลยังไม่มีช่องเก็บแบบ DCA รันไฟล์ SQL ของ DCA ก่อน จึงจะบันทึกค่านี้ได้</p>
+      <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ถ้าติ๊กช่องบน บอทใช้กติกาเดียวกับสูตรหลัก ซื้อยอดปกติทุกรอบเฉพาะเหรียญที่ราคาอยู่เหนือค่าเฉลี่ยเกินระยะกัน และขายเหรียญ DCA ที่หลุดใต้ค่าเฉลี่ยทุกเช้า 09:00 น. ค่า k ไม่ถูกใช้ ถ้าไม่ติ๊ก ใช้กติกาเดิมด้านล่าง k คือความแรงของการปรับยอดซื้อ ตั้ง 0 บอทจะซื้อเท่ากันทุกครั้ง ยิ่งสูงยิ่งซื้อเยอะตอนราคาถูกและซื้อน้อยตอนราคาแพง</p></details>
       <div class="fields">
         <label>ซื้อทุกกี่วัน<input id="c-dcaEvery" type="number" min="1" step="1"></label>
         <label>ยอดซื้อปกติต่อครั้ง (บาท)<input id="c-dcaBase" type="number" min="11" step="1"></label>
@@ -585,7 +596,7 @@ $$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic
 let seed=11;
 const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
 const F=0.0025;
-const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:15,N:10,slots:1,rangeDays:30,minStep:1,s:5,gridLoss:8,cool:24,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,minVol:5,maxSpread:0.3,minAge:90,wMin:10,wMax:40,trendMax:10,aiOn:true,aiTime:'07:00',aiMax:20,trendOn:true,trendMa:200,btcOn:false,btcMa:50,strategy:'trend',trendSyms:'ETH_THB,BTC_THB,XRP_THB,SOL_THB,ADA_THB',trendBuf:2,sizing:true,trail:0,topN:0,mom:90,wdFee:20,nFill:true,nRisk:true,nAi:true,nScan:false,nQuota:true,quotaWarn:80,cur:'THB',rate:34};
+const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:15,N:10,slots:1,rangeDays:30,minStep:1,s:5,gridLoss:8,cool:24,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,minVol:5,maxSpread:0.3,minAge:90,wMin:10,wMax:40,trendMax:10,aiOn:true,aiTime:'07:00',aiMax:20,trendOn:true,trendMa:200,btcOn:false,btcMa:50,strategy:'trend',trendSyms:'ETH_THB,BTC_THB,XRP_THB,SOL_THB,ADA_THB',pick:'list',autoN:5,trendBuf:2,sizing:true,dcaTrend:true,trail:0,topN:0,mom:90,wdFee:20,nFill:true,nRisk:true,nAi:true,nScan:false,nQuota:true,quotaWarn:80,cur:'THB',rate:34};
 const KEY='bitkub-bot-demo-cfg';
 let cfg={...DEF};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)cfg={...DEF,...s}}catch(e){}
@@ -808,7 +819,7 @@ function dcaView(){
  const k=[['ลงทุนสะสม',money(cost),''],['มูลค่าตอนนี้',money(val),''],['กำไร',signed(val-cost),cls(val-cost)],['ครั้งถัดไป',nextDca(),'']];
  $('#dcaKpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><strong class="${c}">${esc(b)}</strong></div>`).join('');
  $('#hold').innerHTML=dcaHold.map(h=>`<tr><td>${coin(h.c)}</td><td class="n">${esc(money(h.cost))}</td><td class="n">${esc(money(h.val))}</td><td class="n ${cls(h.val-h.cost)}">${((h.val/h.cost-1)*100).toFixed(1)}%</td></tr>`).join('');
- $('#budget').innerHTML=meter('ใช้ไปแล้ว',spent,cfg.dcaMonth,money(spent)+' / '+money(cfg.dcaMonth))+`<p class="why" style="margin-top:12px">ซื้อทุก ${cfg.dcaEvery} วัน ครั้งละ ${esc(money(cfg.dcaBase))} ปรับขึ้นลงได้ 0.5 ถึง 2 เท่าตามระยะห่างจากค่าเฉลี่ย ${cfg.ma} วัน ถ้างบเดือนหมด บอทจะรอเดือนถัดไป</p>`;
+ $('#budget').innerHTML=meter('ใช้ไปแล้ว',spent,cfg.dcaMonth,money(spent)+' / '+money(cfg.dcaMonth))+`<p class="why" style="margin-top:12px">${cfg.dcaTrend?`ซื้อทุก ${cfg.dcaEvery} วัน ครั้งละ ${esc(money(cfg.dcaBase))} เฉพาะเหรียญที่อยู่เหนือค่าเฉลี่ย ${cfg.ma} วันเกิน ${cfg.trendBuf}% ถ้าไม่มีเหรียญผ่าน รอบนั้นถือเงินบาท และขายเหรียญที่หลุดใต้ค่าเฉลี่ยเกิน ${cfg.trendBuf}% ทุกเช้า 09:00 น.`:`ซื้อทุก ${cfg.dcaEvery} วัน ครั้งละ ${esc(money(cfg.dcaBase))} ปรับขึ้นลงได้ 0.5 ถึง 2 เท่าตามระยะห่างจากค่าเฉลี่ย ${cfg.ma} วัน`} ถ้างบเดือนหมด บอทจะรอเดือนถัดไป</p>`;
  $('#dcaBuys').innerHTML=dcaBuys.slice().reverse().map(b=>`<div class="item"><div style="flex:none">${coin(b.c)}</div><div><small>${esc(dayLabel(b.d))} ${esc(cfg.dcaTime)} น. · ${esc(money(b.thb))}</small>${esc(b.why)}</div></div>`).join('');
 }
 function scanView(){
@@ -930,6 +941,26 @@ function trendView(){
   return`<tr><td>${coin(base(x.symbol))}</td><td class="n">${x.close?'฿'+esc(pshort(Number(x.close))):''}</td><td class="n">${x.ma?'฿'+esc(pshort(Number(x.ma))):''}</td><td class="n ${dist===null?'':cls(dist)}">${dist===null?'':(dist>0?'+':'')+dist.toFixed(1)+'%'}</td><td class="n ${x.mom_pct==null?'':cls(Number(x.mom_pct))}">${x.mom_pct==null?'':(Number(x.mom_pct)>0?'+':'')+Number(x.mom_pct).toFixed(1)+'%'}${x.rank?` <span class="small">อันดับ ${x.rank}</span>`:''}</td><td class="n">${(Number(x.weight)*100).toFixed(0)}%</td><td class="n">${h?esc(money(Number(h.value))):''}</td><td class="n ${pl===null?'':cls(pl)}">${pl===null?'':esc(signed(pl))}</td><td>${tg(x)} <span class="why">${esc(x.reason)}</span></td></tr>`}).join(''):`<tr><td colspan="9" class="why">${isTrend?'บอทจะตัดสินใจครั้งแรกตอน 07:15 น. หลังอัปโหลด bot-tick รุ่นใหม่และรัน SQL แล้ว':'สูตรตามแนวโน้มปิดอยู่'}</td></tr>`;
  $('#trendNote').textContent=`เป้าหมายคือสัดส่วนของเงินในสูตรหลักที่ควรอยู่ในเหรียญนั้น บอทซื้อขายเมื่อห่างจากเป้าเกิน 25% เพื่อไม่เสียค่าธรรมเนียมบ่อย เงินที่เติมใหม่จะถูกใช้ในรอบถัดไป${LIVE?'':' (ข้อมูลจำลอง)'}`;
 }
+/* ===== trend score of every coin (coin_scores kind 'trend') ===== */
+let scoreF='top';
+const demoScores=[['SOL',86.4,'buy','น่าซื้อ: เส้น 200 วัน +34% (25) · 90 วัน +62% (21.7) · 30 วัน +18% (9) · แกว่งวันละ 4.1% (8.4) · ซื้อขายวันละ 210 ล้าน (15)'],
+ ['XRP',74.2,'buy','น่าซื้อ: เส้น 200 วัน +21% (17.5) · 90 วัน +55% (19.3) · 30 วัน +12% (6) · แกว่งวันละ 3.6% (9.1) · ซื้อขายวันละ 380 ล้าน (15)'],
+ ['BTC',61.0,'buy','น่าซื้อ: เส้น 200 วัน +12% (10) · 90 วัน +30% (10.5) · 30 วัน +6% (3) · แกว่งวันละ 2.4% (10) · ซื้อขายวันละ 900 ล้าน (15)'],
+ ['ETH',38.5,'keep','อยู่ในระยะกันรอบเส้น 200 วัน ถือต่อได้ ยังไม่ซื้อใหม่: เส้น 200 วัน +1% (0.8) · 90 วัน +8% (2.8) · 30 วัน -4% (0) · แกว่งวันละ 3.0% (10) · ซื้อขายวันละ 420 ล้าน (15)'],
+ ['ADA',17.9,'sell','หลุดใต้เส้น 200 วันเกิน 2% น่าขาย: เส้น 200 วัน -11% (0) · 90 วัน -20% (0) · 30 วัน -6% (0) · แกว่งวันละ 4.9% (7.3) · ซื้อขายวันละ 60 ล้าน (10.6)'],
+ ['NEW',0,'out','มีราคาย้อนหลัง 120 วัน ต้องมีอย่างน้อย 200 วันจึงคิดค่าเฉลี่ย 200 วันได้']].map(([c,sc,sg,why],i)=>({symbol:c+'_THB',pass:sg!=='out',score:sc,signal:sg,why,rank:sg!=='out'?i+1:null,pick:i<2}));
+function scoreView(){
+ const rows=(LIVE?TS.rows:demoScores).slice().sort((a,b)=>Number(b.pass)-Number(a.pass)||Number(b.score)-Number(a.score));
+ const auto=cfg.pick==='auto';
+ const nPass=rows.filter(r=>r.pass).length,nBuy=rows.filter(r=>r.signal==='buy').length;
+ $('#scoreTitle').textContent=LIVE&&!TS.day?'คะแนนตามแนวโน้มทุกเหรียญ':`คะแนนตามแนวโน้มทุกเหรียญ${LIVE?' วันที่ '+TS.day:''}`;
+ $('#scoreNote').textContent=!rows.length?'ยังไม่มีคะแนน หลังรัน SQL และอัปโหลด coin-scan รุ่นใหม่ ตัวคัดเหรียญจะให้คะแนนรอบ 06:10 น. หรือกดรัน coin-scan เองได้':`${rows.length} เหรียญ ผ่านเกณฑ์พื้นฐาน ${nPass} น่าซื้อ ${nBuy} · ${auto?`ตั้งเลือกเหรียญอัตโนมัติ ถือไม่เกิน ${cfg.autoN} เหรียญ ป้าย "บอทเลือก" คือเหรียญที่จะเข้าสูตรหลักรอบ 07:15 น.`:'ตอนนี้สูตรหลักใช้รายชื่อเหรียญที่ตั้งไว้ คะแนนนี้แสดงให้ดูเฉยๆ เปลี่ยนเป็นอัตโนมัติได้ในหน้าตั้งค่า แท็บสูตรหลัก'}${LIVE?'':' (ข้อมูลจำลอง)'}`;
+ const show=scoreF==='buy'?rows.filter(r=>r.signal==='buy'):scoreF==='top'?rows.slice(0,30):rows;
+ const tg=r=>r.signal==='buy'?'<span class="tag buy">น่าซื้อ</span>':r.signal==='sell'?'<span class="tag sell">น่าขาย</span>':r.signal==='keep'?'<span class="tag">ถือต่อได้</span>':'<span class="tag">ไม่เข้าเกณฑ์</span>';
+ $('#scoreRows').innerHTML=show.length?show.map(r=>`<tr><td class="n">${r.pass&&r.rank?r.rank:''}</td><td>${coin(base(r.symbol))}</td><td class="n"><b>${r.pass?Number(r.score).toFixed(1):''}</b></td><td>${tg(r)}${auto&&r.pick?' <span class="tag acc">บอทเลือก</span>':''}</td><td><span class="why">${esc(r.why)}</span></td></tr>`).join(''):`<tr><td colspan="5" class="why">${rows.length?'วันนี้ไม่มีเหรียญที่น่าซื้อ':'ยังไม่มีคะแนน'}</td></tr>`;
+ $$('#scoreF button').forEach(b=>b.classList.toggle('on',b.dataset.f===scoreF));
+}
+$('#scoreF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scoreF=b.dataset.f;scoreView()});
 /* ===== signs of life: last run, live price, refresh countdown, 60-minute strip ===== */
 const FN={'bot-tick':'ตรวจราคาและคำสั่ง','coin-scan':'คัดเหรียญ','dca-run':'ซื้อ DCA','daily-review':'AI สรุปรายวัน','heartbeat':'ปลุกระบบกันโปรเจกต์พัก'};
 const FNWHEN={'bot-tick':'ทุก 1 นาที','coin-scan':'ทุกวัน 06:10 น.','dca-run':'ทุกวัน 09:00 น.','daily-review':'ทุกคืน 00:20 น.','heartbeat':'ทุก 15 นาที'};
@@ -986,7 +1017,7 @@ function hourly(){const s=$('#hourly');if(!s)return;const W=s.clientWidth||600,H
 setInterval(()=>{if(loggedIn&&!document.hidden)alive()},1000);
 $('#lvRefresh').onclick=async()=>{if(LIVE){$('#lvRefresh').disabled=true;await refresh(true);$('#lvRefresh').disabled=false;toast('โหลดข้อมูลใหม่แล้ว')}else{render();toast('นี่คือข้อมูลจำลอง')}};
 function drawAll(){if(!loggedIn)return;drawEq();drawPrice();hourly()}
-function render(){header();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();walletView();moneyView();trendView();gridView();dcaView();scanView();orderView();aiView();alertView();quotaView();alive();markChanged()}
+function render(){header();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();walletView();moneyView();trendView();scoreView();gridView();dcaView();scanView();orderView();aiView();alertView();quotaView();alive();markChanged()}
 
 /* login */
 function loginArt(){let p='',x=0,y=200;const pts=[];for(let i=0;i<=60;i++){y+= (rnd()-0.48)*22;y=Math.max(60,Math.min(260,y));pts.push([i*10,y])}
@@ -1030,6 +1061,7 @@ function problems(c){
  if(!(c.trendBuf>=0&&c.trendBuf<=10))w.push('ระยะกันสัญญาณหลอกต้องอยู่ระหว่าง 0 ถึง 10%');
  if(!(c.trail>=0&&c.trail<=10))w.push('จุดออกแบบเลื่อนตามต้องอยู่ระหว่าง 0 ถึง 10 เท่า');
  if(!(Number.isInteger(c.topN)&&c.topN>=0&&c.topN<=10))w.push('จำนวนเหรียญที่แข็งที่สุดต้องเป็นจำนวนเต็ม 0 ถึง 10');
+ if(!(Number.isInteger(c.autoN)&&c.autoN>=1&&c.autoN<=10))w.push('จำนวนเหรียญแบบอัตโนมัติต้องเป็นจำนวนเต็ม 1 ถึง 10');
  if(!(c.mom>=20&&c.mom<=365))w.push('จำนวนวันที่ใช้วัดความแข็งต้องอยู่ระหว่าง 20 ถึง 365');
  if(!(c.wdFee>=0&&c.wdFee<=500))w.push('ค่าธรรมเนียมถอนเงินต้องอยู่ระหว่าง 0 ถึง 500 บาท');
  if(c.wMin>c.wMax)w.push('กรอบราคาขั้นต่ำมากกว่ากรอบสูงสุด');
@@ -1044,8 +1076,8 @@ function calc(){
  const mx=Math.max(1,Math.floor(c.gridCap/c.N/10.01));
  $('#gridCalc').innerHTML=`<div>ใช้ ${c.slots} เหรียญพร้อมกัน เงินต่อเหรียญ <b>${(c.gridCap/(c.slots||1)).toFixed(2)} บาท</b> · ทุนนี้ใช้ได้สูงสุด ${mx} เหรียญก่อนเงินต่อขั้นต่ำกว่าขั้นต่ำของ Bitkub</div><div>แต่ละขั้นห่างกัน <b>${g.step.toFixed(2)}%</b> · เงินต่อขั้น <b>${g.q.toFixed(2)} บาท</b></div><div>กำไรต่อรอบซื้อขายหลังหักค่าธรรมเนียม ≈ <b>${g.profit.toFixed(2)} บาท</b></div><div>ตัวอย่างกรอบ ${esc(gsel)}: ตัดขาดทุนที่ ${price(g.S)} บาท หรือเมื่อ grid ขาดทุน ${(c.gridCap*c.gridLoss/100).toFixed(2)} บาท</div>`;
  $('#dcaCalc').innerHTML=`<div>ประมาณ <b>${per} ครั้งต่อเดือน</b> ครั้งละ ${(c.dcaBase*0.5).toFixed(2)} ถึง ${(c.dcaBase*2).toFixed(2)} บาท</div><div>ยอดปกติทั้งเดือน ≈ ${(per*c.dcaBase).toFixed(2)} บาท งบ ${c.dcaMonth} บาท${per*c.dcaBase>c.dcaMonth?' งบจะหมดก่อนสิ้นเดือน แล้วบอทรอเดือนถัดไป':''}</div><div class="small">Bitkub รับคำสั่งที่เกิน 10 บาทเท่านั้น ยอดที่ปรับลงจนต่ำกว่านั้นบอทยกขึ้นเป็น 11 บาท ถ้าซื้อทุกวันจึงต้องใช้งบอย่างน้อยราว 330 บาทต่อเดือน</div>`;
- {const n=(c.trendSyms||'').split(',').filter(Boolean).length||1;const k=c.topN>0?Math.min(c.topN,n):n;const per=c.gridCap/k;const chunks=Math.ceil(per/Math.max(11,c.maxOrder));
-  $('#mainCalc').innerHTML=`<div>${n} เหรียญ ${c.topN>0?`ถือพร้อมกันได้ ${k} เหรียญ`:'ถือทุกเหรียญที่ผ่าน'} เงินต่อเหรียญราว <b>${per.toFixed(2)} บาท</b>${c.sizing?' (ปรับตามความแกว่ง ไม่เกิน 2 เท่า)':''} ซื้อเป็น ${chunks} คำสั่งต่อเหรียญ</div><div>ซื้อเมื่อราคาปิดเหนือค่าเฉลี่ย ${c.trendMa} วันเกิน ${c.trendBuf}% ขายเมื่อต่ำกว่าเกิน ${c.trendBuf}%${c.trail>0?` หรือเมื่อลงจากจุดสูงสุดเกิน ${c.trail} เท่าของความแกว่ง`:''}</div><div class="small">ค่าธรรมเนียมซื้อขาย 0.25% ต่อครั้ง ปัดขึ้นเป็นสตางค์ ถ้าขายทั้งหมดแล้วถอนเงินบาทออก เสียค่าถอนอีก ${c.wdFee} บาทต่อครั้ง</div>`;}
+ {const auto=c.pick==='auto';const n=auto?c.autoN:((c.trendSyms||'').split(',').filter(Boolean).length||1);const k=auto?n:c.topN>0?Math.min(c.topN,n):n;const per=c.gridCap/k;const chunks=Math.ceil(per/Math.max(11,c.maxOrder));
+  $('#mainCalc').innerHTML=`<div>${auto?`เลือกเองจากคะแนนทุกเหรียญ ถือไม่เกิน ${n} เหรียญ รายชื่อด้านล่างไม่ถูกใช้`:`${n} เหรียญ ${c.topN>0?`ถือพร้อมกันได้ ${k} เหรียญ`:'ถือทุกเหรียญที่ผ่าน'}`} เงินต่อเหรียญราว <b>${per.toFixed(2)} บาท</b>${c.sizing?' (ปรับตามความแกว่ง ไม่เกิน 2 เท่า)':''} ซื้อเป็น ${chunks} คำสั่งต่อเหรียญ</div><div>ซื้อเมื่อราคาปิดเหนือค่าเฉลี่ย ${c.trendMa} วันเกิน ${c.trendBuf}% ขายเมื่อต่ำกว่าเกิน ${c.trendBuf}%${c.trail>0?` หรือเมื่อลงจากจุดสูงสุดเกิน ${c.trail} เท่าของความแกว่ง`:''}</div><div class="small">ค่าธรรมเนียมซื้อขาย 0.25% ต่อครั้ง ปัดขึ้นเป็นสตางค์ ถ้าขายทั้งหมดแล้วถอนเงินบาทออก เสียค่าถอนอีก ${c.wdFee} บาทต่อครั้ง</div>`;}
  $('#cfgMsg').innerHTML=problems(c).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
 }
 $('#cfgForm').addEventListener('input',e=>{calc();markChanged();if(e.target.name==='theme'||e.target.name==='accent')applyLook(read())});
@@ -1058,7 +1090,7 @@ function tabs(){$('#snav').innerHTML=TABS.map(([k,n])=>`<button type="button" ro
  TABS.forEach(([k,,ids])=>ids.forEach(id=>document.getElementById(id)?.classList.toggle('off',k!==stab)));markChanged()}
 function markChanged(){if(!$('#snav').children.length)return;const c=read();const chg=new Set();
  keys.forEach(k=>{const e=$('#c-'+k);if(e&&String(c[k])!==String(cfg[k]))chg.add(e.closest('fieldset')?.id)});
- if(c.theme!==cfg.theme||c.accent!==cfg.accent)chg.add('s-look');if(c.mode!==cfg.mode)chg.add('s-mode');if(c.strategy!==cfg.strategy)chg.add('s-main');
+ if(c.theme!==cfg.theme||c.accent!==cfg.accent)chg.add('s-look');if(c.mode!==cfg.mode)chg.add('s-mode');if(c.strategy!==cfg.strategy||c.pick!==cfg.pick)chg.add('s-main');
  $$('#snav button').forEach(b=>{const ids=TABS.find(t=>t[0]===b.dataset.tab)[2];b.classList.toggle('chg',ids.some(i=>chg.has(i)))})}
 $('#snav').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.tab;if(k){stab=k;tabs()}});
 tabs();
@@ -1120,7 +1152,7 @@ async function sbClient(){
 
 /* Every minute the page reads only small tables (light). Big ones (orders, prices, 90 days, runs)
    are read every 5 minutes or when you press reload, to keep Supabase egress low. */
-const FULL_EVERY=5*60e3;let lastFull=0,HV={};
+const FULL_EVERY=5*60e3;let lastFull=0,HV={},TS={day:null,rows:[]};
 async function loadLive(full=true){
  const q=sb;now=new Date();full=full||!HV.gr;
  const keep=k=>Promise.resolve(HV[k]);
@@ -1130,7 +1162,7 @@ async function loadLive(full=true){
   full?q.from('orders').select('*').order('created_at',{ascending:false}).limit(200):keep('od'),
   full?q.from('dca_holdings').select('*'):keep('dh'),
   full?q.from('daily_pnl').select('*').order('day',{ascending:true}).limit(90):q.from('daily_pnl').select('*').order('day',{ascending:false}).limit(2),
-  full?q.from('coin_scores').select('*').order('day',{ascending:false}).limit(120):keep('cs'),
+  full?q.from('coin_scores').select('*').neq('kind','trend').order('day',{ascending:false}).limit(120):keep('cs'),
   q.from('notifications').select('*').order('at',{ascending:false}).limit(30),
   full?q.from('ai_reviews').select('*').order('day',{ascending:false}).limit(1):keep('ar'),
   full?q.from('ai_proposals').select('*').order('id',{ascending:false}).limit(20):keep('ap'),
@@ -1139,7 +1171,7 @@ async function loadLive(full=true){
   full?q.from('bot_runs').select('fn,started_at,finished_at,ok,note').neq('fn','bot-tick').order('started_at',{ascending:false}).limit(30):keep('br2'),
   q.from('bitkub_wallet').select('*').eq('id',1).maybeSingle(),
   q.from('cash_flows').select('*').order('at',{ascending:false}).limit(200),
-  q.from('trend_signals').select('*').order('day',{ascending:false}).limit(20),
+  q.from('trend_signals').select('*').order('day',{ascending:false}).limit(30),
   q.from('trend_runs').select('day,decided_at,executed_at,note').order('day',{ascending:false}).limit(1)]);
  if(!full&&dp.data&&HV.dp?.data){const m=new Map(HV.dp.data.map(x=>[x.day,x]));dp.data.forEach(x=>m.set(x.day,x));dp.data=[...m.values()].sort((a,b)=>String(a.day).localeCompare(String(b.day))).slice(-90)}
  if(!full&&KX?.runs){br.data=KX.runs.filter(x=>x.fn==='bot-tick').slice(0,90);br2.data=KX.runs.filter(x=>x.fn!=='bot-tick').slice(0,30)}
@@ -1154,8 +1186,10 @@ async function loadLive(full=true){
  cfg.trendOn=trendCols?r.trend_filter!==false:DEF.trendOn;cfg.btcOn=trendCols?r.btc_filter!==false:DEF.btcOn;
  cfg.trendMa=r.trend_ma_days!=null?Number(r.trend_ma_days):DEF.trendMa;cfg.btcMa=r.btc_ma_days!=null?Number(r.btc_ma_days):DEF.btcMa;
  const mainCols='strategy' in r;
+ cfg.dcaTrend=('dca_mode' in r)?r.dca_mode==='trend':false;
  if(mainCols){cfg.strategy=r.strategy==='grid'?'grid':'trend';cfg.trendSyms=String(r.trend_symbols||DEF.trendSyms);cfg.trendBuf=Number(r.trend_buffer_pct);cfg.sizing=r.trend_sizing==='vol';cfg.trail=Number(r.trend_trail_atr);cfg.topN=Number(r.trend_top_n);cfg.mom=Number(r.trend_mom_days);cfg.wdFee=Number(r.withdraw_fee_thb)}
  else cfg.strategy='grid';
+ const autoCols='trend_pick' in r;cfg.pick=autoCols&&r.trend_pick==='auto'?'auto':'list';cfg.autoN=autoCols?Number(r.trend_auto_n):DEF.autoN;
  cfg.nFill=n.fill!==false;cfg.nRisk=n.risk!==false;cfg.nAi=n.ai!==false;cfg.nScan=!!n.scan;cfg.nQuota=n.quota!==false;
  if(d.theme)cfg.theme=d.theme;if(d.accent)cfg.accent=d.accent;if(d.currency)cfg.cur=d.currency;if(d.usd_rate)cfg.rate=Number(d.usd_rate);
  cfg.dcaTime='09:00';cfg.aiTime='00:20';
@@ -1167,7 +1201,10 @@ async function loadLive(full=true){
   if(syms.length){const {data:ps}=await q.from('price_snapshots').select('symbol,at,last').in('symbol',syms).gte('at',since).order('at',{ascending:true}).limit(5000);
    (ps||[]).forEach(p=>{(snaps[p.symbol]=snaps[p.symbol]||[]).push(Number(p.last));(snapsT[p.symbol]=snapsT[p.symbol]||[]).push({t:Date.parse(p.at),v:Number(p.last)})})}
   const {data:fl0}=await q.from('orders').select('symbol,side,amount,receive,status,strategy,updated_at,created_at').eq('status','filled').gte('updated_at',since).limit(2000);
-  HV={gr,od,dh,dp,cs,ar,ap,br,br2,snaps,snapsT,fl:fl0};lastFull=Date.now()}
+  HV={gr,od,dh,dp,cs,ar,ap,br,br2,snaps,snapsT,fl:fl0};lastFull=Date.now();
+  // trend scores of every coin: one small query for the newest day, the rows only when the day changed (about 200 rows a day)
+  const {data:tl,error:te}=await q.from('coin_scores').select('day').eq('kind','trend').order('day',{ascending:false}).limit(1);
+  if(!te&&tl?.[0]?.day&&tl[0].day!==TS.day){const {data:ts}=await q.from('coin_scores').select('symbol,pass,score,why,signal,rank,pick,parts,dist_pct,mom90_pct,mom30_pct,atr_pct,vol_mthb').eq('kind','trend').eq('day',tl[0].day).limit(500);if(ts)TS={day:tl[0].day,rows:ts}}}
  else HV.dp=dp;
  const {snaps,snapsT,fl}=HV;
  const lastP=s=>{const a=snaps[s];return a&&a.length?a[a.length-1]:null};
@@ -1191,7 +1228,7 @@ async function loadLive(full=true){
  if(!Object.keys(GC).length)GC['ยังไม่มี']={L:1,U:1.0001,pr:[1,1],lv:[],live:false,pnl:0,rounds:0,buys:0,days:0,note:'ยังไม่มีเหรียญผ่านเกณฑ์',held:0};
  if(!GC[gsel])gsel=Object.keys(GC).find(k=>GC[k].live)||Object.keys(GC)[0];
  // DCA
- set(dcaHold,(dh.data||[]).map(h=>({c:h.coin,cost:Number(h.cost_thb),val:Number(h.qty)*(lastP(h.coin+'_THB')||0)||Number(h.cost_thb)})));
+ set(dcaHold,(dh.data||[]).filter(h=>Number(h.qty)>0).map(h=>({c:h.coin,cost:Number(h.cost_thb),val:Number(h.qty)*(lastP(h.coin+'_THB')||0)||Number(h.cost_thb)})));
  set(dcaBuys,ords.filter(o=>o.sg==='dca'&&o.raw.status==='filled').slice(0,10).reverse().map(o=>({d:Math.round(o.h/24),c:o.c,thb:o.thb,why:o.why})));
  // equity
  const days=(dp.data||[]).map(x=>Number(x.end_equity_thb??x.start_equity_thb));
@@ -1204,7 +1241,7 @@ async function loadLive(full=true){
   lastSnap:Object.fromEntries(Object.entries(snapsT).map(([k,a])=>[k,a.at(-1)])),
   rounds7:ords.filter(o=>o.sg==='grid'&&o.side==='sell'&&!o.cut&&o.raw.status==='filled'&&o.h<=168).length,
   fees:ords.reduce((a,o)=>a+Number(o.raw.fee_thb||0),0),
-  mainCols,daily:dp.data||[],wallet:wl.error?null:wl.data,flowsOk:!cfl.error,flows:cfl.error?[]:(cfl.data||[]),
+  mainCols,autoCols,dcaCol:'dca_mode' in r,daily:dp.data||[],wallet:wl.error?null:wl.data,flowsOk:!cfl.error,flows:cfl.error?[]:(cfl.data||[]),
   signals:(()=>{const a=sg.error?[]:(sg.data||[]);const d0=a[0]?.day;return a.filter(x=>x.day===d0).sort((x,y)=>Number(y.hold)-Number(x.hold)||Number(y.mom_pct??-1e9)-Number(x.mom_pct??-1e9))})(),
   trendRun:tr.error?null:(tr.data||[])[0]||null};
  KX.eqI=intraday(snapsT,gr.data||[],dh.data||[],fl||[],eq.at(-1));
@@ -1306,7 +1343,9 @@ async function afterAuth(u){
  showApp();toast('เข้าสู่ระบบแล้ว ข้อมูลจริงจากบอท');
  clearInterval(liveTimer);nextAt=Date.now()+60e3;liveTimer=setInterval(()=>{if(!document.hidden)refresh()},60000);poll();
  const tc=!!KX?.trendCols;['#c-trendOn','#c-trendMa','#c-btcOn','#c-btcMa'].forEach(s=>{const e=$(s);if(e)e.disabled=!tc});$('#trendSql').style.display=tc?'none':'';
+ {const dc=!!KX?.dcaCol;$('#c-dcaTrend').disabled=!dc;$('#dcaSql').style.display=dc?'none':''}
  const mc=!!KX?.mainCols;$$('#s-main input').forEach(e=>{if(e.id!=='c-trendMa')e.disabled=!mc});$('#mainSql').style.display=mc?'none':'';
+ {const ac=!!KX?.autoCols;$('#c-pick').disabled=!ac;$('#c-autoN').disabled=!ac;$('#autoSql').style.display=ac||!mc?'none':''}
 }
 async function refresh(force){if(!LIVE||!loggedIn)return;nextAt=Date.now()+60e3;try{await loadLive(force||Date.now()-lastFull>=FULL_EVERY);render();route()}catch(e){toast('โหลดข้อมูลไม่สำเร็จ: '+e.message)}}
 async function poll(){if(!LIVE||!loggedIn||document.hidden||!KX)return;
@@ -1325,6 +1364,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LIVE&&log
 async function liveSave(c){
  const row={};Object.entries(C2D).forEach(([k,col])=>row[col]=c[k]);
  if(KX?.trendCols){row.trend_filter=!!c.trendOn;row.trend_ma_days=c.trendMa;row.btc_filter=!!c.btcOn;row.btc_ma_days=c.btcMa}
+ if(KX?.dcaCol)row.dca_mode=c.dcaTrend?'trend':'classic';
+ if(KX?.autoCols){row.trend_pick=c.pick==='auto'?'auto':'list';row.trend_auto_n=c.autoN}
  if(KX?.mainCols){row.strategy=c.strategy;row.trend_symbols=c.trendSyms;row.trend_buffer_pct=c.trendBuf;row.trend_sizing=c.sizing?'vol':'equal';row.trend_trail_atr=c.trail;row.trend_top_n=c.topN;row.trend_mom_days=c.mom;row.withdraw_fee_thb=c.wdFee}
  row.mode=c.mode;row.ai_enabled=!!c.aiOn;
  row.notify={fill:!!c.nFill,risk:!!c.nRisk,ai:!!c.nAi,scan:!!c.nScan,quota:!!c.nQuota};
