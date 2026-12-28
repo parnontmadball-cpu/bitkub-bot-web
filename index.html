@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitkub bot dashboard</title>
+<meta name="claude:search" content="แดชบอร์ดตัวอย่างของบอทเทรดเหรียญอัตโนมัติ มีคำอธิบายง่ายๆ ทุกส่วน หน้าเข้าสู่ระบบ แถบเมนูด้านข้าง กระดิ่งแจ้งเตือน กราฟมูลค่าพอร์ต กราฟราคาพร้อมเส้น grid การซื้อสะสมแบบ DCA ผลสแกนเหรียญ รายการคำสั่งพร้อมเหตุผล สรุปจาก AI และหน้าตั้งค่าที่เลือกธีมได้และดูโควตาฟรีของ Supabase กับ GitHub หน้าตาเป็นแอปเทรดคริปโตแบบมืออาชีพ โหมดมืดและสว่าง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{--acc:#4f7cff;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,'IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip;font-feature-settings:'tnum' 1,'cv11' 1}
+body[data-mode=dark]{color-scheme:dark;--bg:#0a0d14;--side:#0d111b;--panel:#121826;--panel2:#182032;--line:#222b3e;--ink:#e9edf5;--mute:#8a94a8;--up:#16c784;--down:#f0475a;--warn:#f5b93d;--shadow:0 1px 0 rgba(255,255,255,.03),0 8px 24px rgba(0,0,0,.35)}
+body[data-mode=light]{color-scheme:light;--bg:#f3f5f9;--side:#ffffff;--panel:#ffffff;--panel2:#f1f4f9;--line:#e2e6ee;--ink:#0f172a;--mute:#5b6577;--up:#0a9f6a;--down:#d9364a;--warn:#b7791f;--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06)}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:22px;font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:4px}
+h3{font-size:15px;font-weight:600}
+p{margin:0 0 10px}
+a{color:var(--acc)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.bad{background:transparent;border-color:var(--down);color:var(--down)}
+button.bad:hover{background:var(--down);color:#fff}
+button.ghost{background:transparent;border-color:transparent}
+button.icon{width:44px;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select{min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);width:100%;color:var(--ink)}
+input:focus,select:focus{border-color:var(--acc)}
+input[type=checkbox],input[type=radio]{width:20px;min-height:20px;accent-color:var(--acc)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.up{color:var(--up)}.down{color:var(--down)}.warn{color:var(--warn)}.mute{color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+
+/* login */
+#login{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--bg);z-index:20}
+#login.hide{display:none}
+.lart{position:relative;overflow:hidden;background:linear-gradient(160deg,#0b1430,#0a0d14 70%);color:#e9edf5;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.lart svg{position:absolute;inset:auto 0 0 0;width:100%;height:70%}
+.lart .brand{position:relative}
+.lart h2{position:relative;font-size:clamp(28px,4vw,44px);max-width:14ch;color:#fff}
+.lart p{position:relative;color:#aab4c8;max-width:42ch}
+.lform{display:grid;place-items:center;padding:24px}
+.lform form{width:min(400px,100%);display:grid;gap:14px}
+.pw{position:relative}
+.pw button{position:absolute;right:2px;top:22px;border:0;background:transparent}
+@media(max-width:820px){#login{grid-template-columns:minmax(0,1fr);overflow:auto}.lart{min-height:260px;padding:24px}}
+
+/* shell */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+aside{position:sticky;top:0;height:100dvh;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+.brand b{font-size:16px;font-weight:700;display:block;line-height:1.1}
+.brand span{font-size:12px;color:var(--mute)}
+aside nav{display:flex;flex-direction:column;gap:2px}
+aside nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:44px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap}
+aside nav a:hover{background:var(--panel2);color:var(--ink)}
+aside nav a.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink)}
+aside nav a.cur svg{color:var(--acc)}
+aside nav a .cnt{margin-left:auto;background:var(--down);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;line-height:20px}
+.sidefoot{margin-top:auto;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--mute)}
+.sidefoot b{color:var(--ink);display:block}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px max(3vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top h1{margin-right:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.paper{color:var(--warn)}.pill.on{color:var(--up)}.pill.off{color:var(--down)}
+.bellw{position:relative}
+.badge{position:absolute;top:4px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--down);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;pointer-events:none}
+.drop{position:absolute;right:0;top:52px;width:min(380px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:none;z-index:8}
+.drop.show{display:block}
+.drop header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.drop .list{max-height:380px;overflow:auto;padding:6px}
+.drop footer{padding:8px;border-top:1px solid var(--line);text-align:center}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;border:0;padding:0;min-height:40px}
+main{padding:20px max(3vw,16px) 56px;max-width:1320px;width:100%;margin:0 auto}
+section{display:none}
+section.cur{display:block}
+.sub{color:var(--mute);margin:0 0 18px}
+.demo{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding:8px 12px;border:1px dashed var(--line);border-radius:10px;margin-bottom:16px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:10px 12px;gap:8px;border-right:0;border-bottom:1px solid var(--line)}aside nav{flex-direction:row;overflow-x:auto}aside nav a{flex:none}.sidefoot{display:none}}
+
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card>header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.mt{margin-top:16px}
+@media(max-width:1000px){.g2{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);display:grid;gap:4px}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi strong{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.kpi em{font-style:normal;font-size:13px;font-weight:600}
+.kpi svg{height:34px;width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:36px;background:transparent;font-size:13px;padding:0 12px}
+.seg button.on{background:var(--panel2);color:var(--acc)}
+.chart{position:relative}
+svg.c{display:block;width:100%}
+svg.c text{fill:var(--mute);font-size:12px;font-family:Inter,'IBM Plex Sans Thai',sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:var(--shadow);display:none;white-space:nowrap}
+.bars{display:flex;gap:4px;height:150px}
+.bars div{flex:1;display:flex;flex-direction:column}
+.bars span{flex:1;display:flex}
+.bars .t{align-items:flex-end}.bars .b{align-items:flex-start;border-top:1px solid var(--line)}
+.bars i{display:block;width:100%;border-radius:3px}
+.meter{margin:12px 0}
+.meter>div{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
+.meter>div span:first-child{color:var(--mute)}
+.meter p{height:8px;border-radius:99px;background:var(--panel2);margin:7px 0 0;overflow:hidden}
+.meter p i{display:block;height:100%;border-radius:99px}
+.donut{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center}
+.legend{display:grid;gap:8px;font-size:14px}
+.legend div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.kv{display:grid;gap:10px;font-size:14px}
+.kv div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.kv div span:first-child{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+tbody tr:hover{background:var(--panel2)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--panel2);color:var(--mute)}
+.tag.buy{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up)}
+.tag.sell{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.tag.cut{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}
+.tag.acc{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.why{color:var(--mute);font-size:13px}
+.coin{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.coin i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff}
+.list{display:grid;gap:8px}
+.item{display:flex;gap:12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.item .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:transparent}
+.item.unread .dot{background:var(--acc)}
+.item small{display:block;color:var(--mute);font-size:12px}
+.drop .item{border:0;background:transparent}
+.drop .item:hover{background:var(--panel2)}
+.prop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.prop>div{flex:1 1 260px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters label{flex:1 1 200px}
+label{display:block;font-size:13px;color:var(--mute);font-weight:500}
+label>input,label>select{margin-top:6px}
+
+/* settings */
+.snav{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.snav button{flex:none;min-height:36px;font-size:13px;border-radius:99px}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;background:var(--panel);box-shadow:var(--shadow)}
+legend{font-weight:700;font-size:16px;padding:0 6px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;min-height:44px;font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.opt{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);font-size:14px}
+.opt:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.opt .sw{height:54px;border-radius:8px;display:grid;grid-template-columns:1fr 2fr;overflow:hidden;border:1px solid var(--line)}
+.opt input{position:absolute;opacity:0}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches label{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font-size:13px;cursor:pointer}
+.swatches span{width:40px;height:40px;border-radius:50%;display:block;border:3px solid transparent}
+.swatches input{position:absolute;opacity:0}
+.swatches label:has(input:checked) span{border-color:var(--ink)}
+.help{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.help summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;padding:8px 14px;min-height:44px;font-size:14px;color:var(--mute);font-weight:500}
+.help summary::-webkit-details-marker{display:none}
+.help summary svg{color:var(--acc)}
+.help[open] summary{color:var(--ink)}
+.help p{padding:0 14px 14px 42px;margin:0;font-size:14px;line-height:1.7}
+.card .help,fieldset .help{background:var(--panel2);border:0;margin:0 0 14px}
+.calc{display:grid;gap:6px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel2);font-size:14px}
+.msg{padding:10px 12px;border-radius:10px;margin:6px 0;font-size:14px;border:1px solid var(--warn);color:var(--warn)}
+.save{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;padding:12px 0;background:var(--bg);border-top:1px solid var(--line)}
+.quota{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.qhead b{font-size:15px}
+.ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.overlay{position:fixed;inset:0;background:rgba(5,8,15,.6);display:none;place-items:center;padding:16px;z-index:30}
+.overlay.show{display:grid}
+.overlay .card{max-width:440px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:600;padding:10px 16px;border-radius:10px;display:none;z-index:40}
+.toast.show{display:block}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.donut{grid-template-columns:minmax(0,1fr)}.donut svg{max-width:160px;margin:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-mode="dark">
+
+<div id="login">
+  <div class="lart">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></div><div><b>Bitkub Bot</b><span style="color:#aab4c8">Grid + DCA</span></div></div>
+    <div>
+      <h2>บอทเทรดของคุณ ทำงานใต้เพดานที่คุณตั้ง</h2>
+      <p>ดูผลทุกไม้พร้อมเหตุผล อนุมัติสูตรที่ AI เสนอ และหยุดบอทได้ในคลิกเดียว</p>
+    </div>
+    <svg id="loginArt" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+  <div class="lform">
+    <form id="loginForm" novalidate>
+      <div><h2>เข้าสู่ระบบ</h2><p class="mute">ใช้บัญชีเดียวกับที่ตั้งไว้ใน Supabase Auth</p></div>
+      <label>อีเมล<input id="l-email" type="email" autocomplete="username" placeholder="you@example.com"></label>
+      <label class="pw">รหัสผ่าน<input id="l-pass" type="password" autocomplete="current-password" placeholder="อย่างน้อย 8 ตัวอักษร"><button type="button" class="icon" id="l-eye" aria-label="แสดงรหัสผ่าน" data-icon="eye"></button></label>
+      <label class="chk"><input id="l-remember" type="checkbox" checked> จำการเข้าสู่ระบบในเครื่องนี้</label>
+      <div id="l-msg" class="msg" style="display:none"></div>
+      <button type="submit" class="pri">เข้าสู่ระบบ</button>
+      <button type="button" id="l-magic">ส่งลิงก์เข้าสู่ระบบทางอีเมลแทน</button>
+      <p class="small">หน้านี้เป็นตัวอย่าง ใส่อีเมลรูปแบบใดก็ได้และรหัสผ่าน 8 ตัวขึ้นไปเพื่อเข้าดู ระบบไม่ได้ตรวจหรือเก็บรหัสผ่าน ตัวจริงจะตรวจผ่าน Supabase Auth</p>
+    </form>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <aside>
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></div><div><b>Bitkub Bot</b><span>Grid + DCA</span></div></div>
+    <nav aria-label="เมนู">
+      <a href="#overview" data-icon="home">ภาพรวม</a>
+      <a href="#grid" data-icon="grid">Grid</a>
+      <a href="#dca" data-icon="dca">DCA</a>
+      <a href="#scan" data-icon="scan">สแกนเหรียญ</a>
+      <a href="#orders" data-icon="orders">คำสั่งซื้อขาย</a>
+      <a href="#ai" data-icon="ai">สรุปจาก AI</a>
+      <a href="#alerts" data-icon="bell">แจ้งเตือน<span class="cnt" id="navCnt"></span></a>
+      <a href="#config" data-icon="gear">ตั้งค่า</a>
+    </nav>
+    <div class="sidefoot"><b id="sideQuota">โควตาฟรีปกติ</b><span id="sideQuotaSub">Supabase และ GitHub ยังไม่เกิน</span></div>
+  </aside>
+  <div>
+    <div class="top">
+      <h1 id="pageTitle">ภาพรวม</h1>
+      <span class="pill paper" id="modePill"><i></i>โหมดจำลอง</span>
+      <span class="pill on" id="runPill"><i></i>กำลังทำงาน</span>
+      <div class="bellw">
+        <button type="button" class="icon ghost" id="bellBtn" aria-label="การแจ้งเตือน" aria-expanded="false" data-icon="bell"></button>
+        <span class="badge" id="bellN"></span>
+        <div class="drop" id="bellDrop" role="dialog" aria-label="การแจ้งเตือน">
+          <header><b>แจ้งเตือน</b><button type="button" class="ghost" id="dropRead" style="min-height:32px;font-size:13px">อ่านทั้งหมดแล้ว</button></header>
+          <div class="list" id="dropList"></div>
+          <footer><a href="#alerts" id="dropAll">ดูทั้งหมด</a></footer>
+        </div>
+      </div>
+      <button type="button" class="bad" id="killBtn" data-icon="power">หยุดบอท</button>
+      <div class="bellw">
+        <button type="button" class="av" id="avBtn" aria-label="บัญชี" aria-expanded="false">P</button>
+        <div class="drop" id="avDrop" style="width:240px">
+          <header><div><b id="avName">บัญชีตัวอย่าง</b><div class="small" id="avMail"></div></div></header>
+          <div class="list"><a class="item" href="#config" style="text-decoration:none;color:var(--ink)">ตั้งค่า</a><button type="button" class="ghost" id="logout" style="justify-content:flex-start" data-icon="logout">ออกจากระบบ</button></div>
+        </div>
+      </div>
+    </div>
+    <main>
+      <div class="demo" data-icon="info">ข้อมูลทุกตัวเลขเป็นตัวอย่าง ยังไม่ได้เชื่อมกับ Bitkub ค่าที่บันทึกเก็บในเบราว์เซอร์นี้เท่านั้น</div>
+
+<section id="overview">
+  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>หน้านี้คือภาพรวมในหน้าเดียว ดูได้ว่าตอนนี้เงินรวมเท่าไร วันนี้ได้หรือเสีย และบอทยังทำงานอยู่ไหม ถ้ามีอะไรผิดปกติ แถบในกล่องด่านความเสี่ยงจะเปลี่ยนเป็นสีส้มหรือแดง ชี้เมาส์บนกราฟเพื่อดูยอดของแต่ละวันได้</p></details>
+  <div class="kpis" id="kpis"></div>
+  <div class="g2">
+    <div class="card">
+      <header><h3>มูลค่าพอร์ต</h3><div class="seg" id="eqRange"><button type="button" data-r="7">7 วัน</button><button type="button" data-r="30" class="on">30 วัน</button></div></header>
+      <div class="chart"><svg class="c" id="eq" height="260" role="img" aria-label="กราฟมูลค่าพอร์ต"></svg><div class="tip" id="eqTip"></div></div>
+    </div>
+    <div class="card"><header><h3>ด่านความเสี่ยง</h3></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>คิดว่าเป็นเบรกของบอท มี 3 ตัว ถ้าขาดทุนวันนี้ถึงที่ตั้งไว้ บอทหยุดซื้อจนถึงเที่ยงคืน ถ้าเงินใน grid ใช้เต็มเพดาน บอทไม่ซื้อเพิ่ม และถ้าขาดทุนจากจุดสูงสุดถึงเพดาน บอทหยุดทั้งหมดจนกว่าคุณจะกดเปิดเอง สีเขียวคือสบาย ส้มคือเกินครึ่ง แดงคือใกล้ถึงเบรก</p></details><div id="risk"></div></div>
+  </div>
+  <div class="g3 mt">
+    <div class="card"><header><h3>กำไรขาดทุนรายวัน</h3><span class="small">14 วัน</span></header><div class="bars" id="pnlBars" role="img" aria-label="กำไรขาดทุนรายวัน"></div><div class="small mt" id="pnlLeg"></div></div>
+    <div class="card"><header><h3>เงินอยู่ตรงไหน</h3></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>เงินของบอทแบ่งเป็น 3 กอง คือเงินสดที่รอซื้อ เหรียญที่ grid ซื้อไว้รอขาย และเหรียญที่ DCA เก็บสะสมระยะยาว</p></details><div class="donut"><svg viewBox="0 0 120 120" id="donut" role="img" aria-label="สัดส่วนเงิน"></svg><div class="legend" id="allocLeg"></div></div></div>
+    <div class="card"><header><h3>สถานะบอท</h3></header><div class="kv" id="status"></div></div>
+  </div>
+  <div class="card mt"><header><h3>ไม้ล่าสุด</h3><a href="#orders">ดูทั้งหมด</a></header><div class="list" id="recent"></div></div>
+</section>
+
+<section id="grid">
+  <h2>Grid</h2><p class="sub">ซื้อถูกขายแพงในกรอบราคาของเหรียญที่สูตรคัดเหรียญเลือก</p>
+  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>Grid คือการวางบันไดราคาไว้ในกรอบ ราคาลงถึงขั้นไหนก็ซื้อ ขึ้นไปอีกขั้นก็ขาย กินส่วนต่างขั้นละนิดแล้วทำซ้ำไปเรื่อยๆ เหมาะกับช่วงที่ราคาแกว่งขึ้นลง แต่ไม่เหมาะกับช่วงที่ราคาร่วงยาว เลยต้องมีเส้นตัดขาดทุนสีแดงไว้ ปุ่มเลือกเหรียญด้านล่างมีเฉพาะเหรียญที่ grid เคยใช้ ตอนนี้ตั้งให้ใช้พร้อมกันได้ <b id="slotTxt">1</b> เหรียญ ปรับได้ในหน้าตั้งค่า</p></details>
+  <div class="seg" id="gcoin" style="margin-bottom:14px"></div>
+  <p class="why" id="gridNote"></p>
+  <div class="kpis" id="gridKpis"></div>
+  <div class="card">
+    <header><h3 id="gridTitle">ADA ราคา 72 ชั่วโมงล่าสุด</h3><div class="small"><span class="up">●</span> ซื้อได้ <span class="warn">●</span> ขายได้ <span class="down">- -</span> ตัดขาดทุน</div></header>
+    <div class="chart"><svg class="c" id="price" height="340" role="img" aria-label="กราฟราคาพร้อมเส้น grid"></svg></div>
+  </div>
+  <div class="card mt"><header><h3>ขั้นราคาทั้งหมด</h3></header>
+    <table class="stack"><thead><tr><th>ขั้น</th><th class="n">ราคา</th><th>สถานะ</th><th class="n">เงินต่อขั้น</th></tr></thead><tbody id="levels"></tbody></table>
+  </div>
+  <div class="card mt"><header><h3>ผลแยกตามเหรียญ</h3><span class="small">ทุกเหรียญที่ grid เคยใช้</span></header>
+    <table class="stack"><thead><tr><th>เหรียญ</th><th>สถานะ</th><th class="n">ใช้มา</th><th class="n">ซื้อได้</th><th class="n">ขายครบรอบ</th><th class="n">กำไรขาดทุน</th></tr></thead><tbody id="gstats"></tbody></table>
+  </div>
+</section>
+
+<section id="dca">
+  <h2>DCA</h2><p class="sub">ซื้อสะสมตามรอบ ซื้อมากขึ้นเมื่อราคาต่ำกว่าค่าเฉลี่ย</p>
+  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>DCA คือการทยอยซื้อเก็บทีละนิดตามรอบ ไม่ต้องเดาจังหวะ บอทซื้อมากขึ้นตอนราคาถูกกว่าค่าเฉลี่ย และซื้อน้อยลงตอนราคาแพง ส่วนนี้ซื้ออย่างเดียว ไม่ขาย เหรียญที่ซื้อเลือกจากกลุ่มเหรียญหลัก 10 ตัวที่ซื้อขายคล่องที่สุด</p></details>
+  <div class="kpis" id="dcaKpis"></div>
+  <div class="g2">
+    <div class="card"><header><h3>เหรียญที่สะสมไว้</h3></header>
+      <table class="stack"><thead><tr><th>เหรียญ</th><th class="n">ต้นทุน</th><th class="n">มูลค่าตอนนี้</th><th class="n">กำไร</th></tr></thead><tbody id="hold"></tbody></table>
+    </div>
+    <div class="card"><header><h3>งบเดือนนี้</h3></header><div id="budget"></div></div>
+  </div>
+  <div class="card mt"><header><h3>การซื้อล่าสุดและเหตุผล</h3></header><div class="list" id="dcaBuys"></div></div>
+</section>
+
+<section id="scan">
+  <h2>สแกนเหรียญ</h2><p class="sub" id="scanNote"></p>
+  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ทุกเช้าบอทไล่ดูเหรียญคู่บาททุกตัวบน Bitkub ซึ่งมีราว 200 คู่ ตัดตัวที่ซื้อขายน้อย ส่วนต่างราคากว้าง เพิ่งเข้าตลาด หรือวิ่งทางเดียวแรงๆ ออกก่อน ที่เหลือให้คะแนนว่าแกว่งในกรอบดีแค่ไหน ตัวที่ได้คะแนนสูงสุดคือตัวที่ grid จะใช้ ตารางนี้โชว์แค่บางตัวเป็นตัวอย่าง</p></details>
+  <div class="card scroll">
+    <table class="stack"><thead><tr><th>เหรียญ</th><th class="n">มูลค่าซื้อขาย 24 ชม.</th><th class="n">ส่วนต่างราคา</th><th class="n">กรอบ 30 วัน</th><th class="n">เทรนด์ 30 วัน</th><th class="n">ข้ามกลางกรอบ</th><th class="n">คะแนน</th><th>ผล</th></tr></thead><tbody id="scanRows"></tbody></table>
+  </div>
+</section>
+
+<section id="orders">
+  <h2>คำสั่งซื้อขาย</h2><p class="sub">ทุกไม้มีเหตุผลที่บอทบันทึกไว้ตอนตัดสินใจ</p>
+  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ประวัติทุกไม้ที่บอทซื้อหรือขาย พร้อมเหตุผลที่บอทเขียนไว้ตอนตัดสินใจ ช่วงที่ยังจำลองอยู่จะมีคำว่า (จำลอง) กำกับ ใช้ช่องค้นหาหาเหรียญหรือคำอย่าง "ตัดขาดทุน" ได้</p></details>
+  <div class="filters">
+    <label>กลยุทธ์<select id="fStrat"><option value="all">ทั้งหมด</option><option value="grid">Grid</option><option value="dca">DCA</option></select></label>
+    <label>ค้นหา<input id="fText" type="search" placeholder="เช่น ADA หรือ ตัดขาดทุน"></label>
+  </div>
+  <div class="card scroll">
+    <table class="stack"><thead><tr><th>เวลา</th><th>เหรียญ</th><th>ฝั่ง</th><th class="n">ราคา</th><th class="n">จำนวนเงิน</th><th>สถานะ</th><th>เหตุผล</th></tr></thead><tbody id="orderRows"></tbody></table>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>สรุปจาก AI</h2><p class="sub">สรุปทุกเช้าจากตัวเลขและเหตุผลที่บอทบันทึกไว้</p>
+  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ทุกเช้า AI อ่านตัวเลขและเหตุผลของเมื่อวาน แล้วเล่าให้ฟังว่าเกิดอะไรขึ้น ถ้าเห็นว่าสูตรควรปรับ จะเสนอมาให้คุณกดอนุมัติหรือไม่เอา AI แก้สูตรเองไม่ได้ และสั่งซื้อขายเองไม่ได้</p></details>
+  <div class="g2">
+    <div class="card" id="aiSum"></div>
+    <div class="card"><header><h3>ข้อเสนอปรับสูตร</h3><span class="tag acc">รอคุณตัดสินใจ</span></header>
+      <p class="why">ค่าใหม่มีผลเมื่อคุณกดอนุมัติเท่านั้น AI เสนอได้ไม่เกินกรอบที่ตั้งไว้</p>
+      <div class="list" id="props"></div>
+    </div>
+  </div>
+  <div class="card mt"><header><h3>เหตุผลของแต่ละไม้เมื่อวาน</h3></header><div class="list" id="aiWhy"></div></div>
+</section>
+
+<section id="alerts">
+  <h2>แจ้งเตือน</h2><p class="sub">ทุกเรื่องที่บอทแจ้ง เลือกประเภทได้ในหน้าตั้งค่า</p>
+  <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>รวมเรื่องที่บอทอยากบอกคุณ จุดสีหน้าข้อความคือยังไม่ได้อ่าน กดกระดิ่งด้านบนเพื่อดูเร็วๆ ได้จากทุกหน้า</p></details>
+  <div class="filters"><button type="button" id="readAll">อ่านทั้งหมดแล้ว</button></div>
+  <div class="list" id="alertList"></div>
+</section>
+
+<section id="config">
+  <h2>ตั้งค่า</h2><p class="sub">ทุกค่าที่บอทใช้ปรับได้ที่นี่ กดบันทึกแล้วจึงมีผล</p>
+  <div class="snav" id="snav">
+    <button type="button" data-go="s-look">หน้าตา</button><button type="button" data-go="s-quota">โควตาฟรี</button><button type="button" data-go="s-mode">โหมด</button><button type="button" data-go="s-money">เงินทุน</button><button type="button" data-go="s-grid">Grid</button><button type="button" data-go="s-dca">DCA</button><button type="button" data-go="s-scan">คัดเหรียญ</button><button type="button" data-go="s-ai">AI</button><button type="button" data-go="s-notify">แจ้งเตือน</button>
+  </div>
+  <form id="cfgForm" novalidate>
+    <fieldset id="s-look">
+      <legend>หน้าตาและการแสดงผล</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>เปลี่ยนแค่หน้าตาและหน่วยเงินที่แสดง ไม่มีผลกับการเทรด</p></details>
+      <label style="margin-bottom:8px">ธีม</label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="theme" id="c-theme-dark" value="dark"><span class="sw"><i style="background:#0d111b"></i><i style="background:#121826"></i></span>มืด</label>
+        <label class="opt"><input type="radio" name="theme" id="c-theme-light" value="light"><span class="sw"><i style="background:#ffffff"></i><i style="background:#f3f5f9"></i></span>สว่าง</label>
+        <label class="opt"><input type="radio" name="theme" id="c-theme-auto" value="auto"><span class="sw"><i style="background:#0d111b"></i><i style="background:#f3f5f9"></i></span>ตามเครื่อง</label>
+      </div>
+      <label style="margin:16px 0 8px">สีหลัก</label>
+      <div class="swatches">
+        <label><input type="radio" name="accent" id="c-acc-blue" value="#4f7cff"><span style="background:#4f7cff"></span>น้ำเงิน</label>
+        <label><input type="radio" name="accent" id="c-acc-violet" value="#8b5cf6"><span style="background:#8b5cf6"></span>ม่วง</label>
+        <label><input type="radio" name="accent" id="c-acc-cyan" value="#0ea5c6"><span style="background:#0ea5c6"></span>ฟ้า</label>
+        <label><input type="radio" name="accent" id="c-acc-orange" value="#f26b1d"><span style="background:#f26b1d"></span>ส้ม</label>
+      </div>
+      <div class="fields" style="margin-top:16px">
+        <label>แสดงเงินเป็น<select id="c-cur"><option value="THB">บาท (฿)</option><option value="USD">ดอลลาร์ ($)</option></select></label>
+        <label>อัตราแลกเปลี่ยน (บาทต่อ 1 ดอลลาร์)<input id="c-rate" type="number" min="1" step="0.01"></label>
+      </div>
+      <p class="small" style="margin-top:8px">อัตรา 34.00 เป็นค่าตัวอย่าง ตัวจริงจะดึงจากคู่ USDT_THB บน Bitkub ส่วนการซื้อขายจริงคิดเป็นบาทเสมอ</p>
+    </fieldset>
+
+    <fieldset id="s-quota">
+      <legend>โควตาแพ็กฟรี</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>Supabase กับ GitHub ใช้ฟรีได้ภายในโควตา แถบนี้บอกว่าใช้ไปเท่าไรแล้ว ถ้าใกล้เต็มจะเตือน เรื่องที่ต้องระวังคือ Supabase พักโปรเจกต์ถ้าไม่มีการใช้งาน 7 วัน ซึ่งบอทกันไว้ให้แล้วด้วยการปลุกทุกวัน</p></details>
+      <div class="quota" id="quota"></div>
+      <div class="fields" style="margin-top:14px">
+        <label>เตือนเมื่อใช้เกิน (% ของโควตา)<input id="c-quotaWarn" type="number" min="10" max="100" step="5"></label>
+      </div>
+      <p class="small" style="margin-top:8px">ตัวเลขชุดนี้เป็นตัวอย่าง ตัวจริงจะนับจำนวนครั้งที่เรียกฟังก์ชันและขนาดฐานข้อมูลจากในบอทเอง ส่วนนาที GitHub Actions ต้องอ่านจาก API ของ GitHub ซึ่งยังต้องเช็กตอนสร้าง</p>
+    </fieldset>
+
+    <fieldset id="s-mode">
+      <legend>โหมดการทำงาน</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>จำลองคือบอททำงานทุกอย่างเหมือนจริง แต่ไม่ได้ส่งคำสั่งไป Bitkub เอาไว้ลองจนมั่นใจก่อน เงินจริงจะเปิดได้หลังผ่านช่วงจำลองแล้ว</p></details>
+      <label class="chk"><input type="radio" name="mode" id="c-mode-paper" value="paper"> จำลอง (paper trade) ใช้ราคาจริงแต่ไม่ส่งคำสั่ง</label>
+      <label class="chk"><input type="radio" name="mode" id="c-mode-live" value="live" disabled> เงินจริง (live) เปิดได้หลังผ่านช่วงจำลองแล้ว</label>
+    </fieldset>
+    <fieldset id="s-money">
+      <legend>เงินทุนและเพดาน</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ตัวเลขชุดนี้คือรั้ว บอทจะไม่ใช้เงินเกินที่ตั้งไว้ตรงนี้ไม่ว่ากรณีไหน ตัวจริงจะเช็กซ้ำที่ฝั่งเซิร์ฟเวอร์ด้วย ไม่ใช่แค่ในหน้าเว็บ</p></details>
+      <div class="fields">
+        <label>เงินทุนรวม (บาท)<input id="c-total" type="number" min="0" step="1"></label>
+        <label>เงินสำหรับ grid (บาท)<input id="c-gridCap" type="number" min="0" step="1"></label>
+        <label>งบ DCA ต่อเดือน (บาท)<input id="c-dcaMonth" type="number" min="0" step="1"></label>
+        <label>เพดานต่อไม้ (บาท)<input id="c-maxOrder" type="number" min="11" step="1"></label>
+        <label>หยุดซื้อเมื่อขาดทุนวันนี้ถึง (% ของทุน)<input id="c-dailyLoss" type="number" min="0" step="0.5"></label>
+        <label>หยุดบอทเมื่อขาดทุนสะสมถึง (%)<input id="c-maxDD" type="number" min="0" step="1"></label>
+      </div>
+    </fieldset>
+    <fieldset id="s-grid">
+      <legend>Grid</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ช่องเยอะ ขั้นราคาจะถี่ ขายได้บ่อยแต่กำไรต่อรอบน้อย ช่องน้อย ขั้นจะห่าง กำไรต่อรอบมากขึ้นแต่ขายได้ไม่บ่อย ถ้าให้ใช้หลายเหรียญพร้อมกัน เงิน grid จะถูกแบ่งเท่าๆ กัน กล่องด้านล่างคำนวณให้ดูทันที</p></details>
+      <div class="fields">
+        <label>จำนวนช่อง (N)<input id="c-N" type="number" min="2" max="40" step="1"></label>
+        <label>ใช้พร้อมกันได้สูงสุด (เหรียญ)<input id="c-slots" type="number" min="1" max="10" step="1"></label>
+        <label>ใช้ราคาย้อนหลังตั้งกรอบ (วัน)<input id="c-rangeDays" type="number" min="7" step="1"></label>
+        <label>ระยะห่างขั้นต่ำต่อขั้น (%)<input id="c-minStep" type="number" min="0.6" step="0.1"></label>
+        <label>ตัดขาดทุนเมื่อต่ำกว่าขอบล่าง (%)<input id="c-s" type="number" min="1" step="0.5"></label>
+        <label>ตัดขาดทุนเมื่อ grid ขาดทุนถึง (% ของเงิน grid)<input id="c-gridLoss" type="number" min="1" step="0.5"></label>
+        <label>พักเหรียญหลังตัดขาดทุน (ชั่วโมง)<input id="c-cool" type="number" min="0" step="1"></label>
+      </div>
+      <div class="calc" id="gridCalc"></div>
+    </fieldset>
+    <fieldset id="s-dca">
+      <legend>DCA</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>k คือความแรงของการปรับยอดซื้อ ตั้ง 0 บอทจะซื้อเท่ากันทุกครั้ง ยิ่งสูงยิ่งซื้อเยอะตอนราคาถูกและซื้อน้อยตอนราคาแพง</p></details>
+      <div class="fields">
+        <label>ซื้อทุกกี่วัน<input id="c-dcaEvery" type="number" min="1" step="1"></label>
+        <label>ยอดซื้อปกติต่อครั้ง (บาท)<input id="c-dcaBase" type="number" min="11" step="1"></label>
+        <label>ความแรงในการปรับตามราคา (k)<input id="c-k" type="number" min="0" max="3" step="0.1"></label>
+        <label>ค่าเฉลี่ยราคา (วัน)<input id="c-ma" type="number" min="20" step="1"></label>
+        <label>เวลาซื้อ (เวลาไทย)<input id="c-dcaTime" type="time"></label>
+        <label>ถือเหรียญเดียวได้ไม่เกิน (% ของ DCA)<input id="c-coinMax" type="number" min="10" max="100" step="5"></label>
+      </div>
+      <div class="calc" id="dcaCalc"></div>
+    </fieldset>
+    <fieldset id="s-scan">
+      <legend>สูตรคัดเหรียญ</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ตั้งหลวมไป บอทอาจไปเจอเหรียญเล็กที่ผันผวนมาก ตั้งแน่นไป อาจไม่มีเหรียญไหนผ่านเลย ถ้าไม่มีเหรียญผ่าน grid จะถือเงินบาทรอ</p></details>
+      <div class="fields">
+        <label>มูลค่าซื้อขาย 24 ชม. ขั้นต่ำ (ล้านบาท)<input id="c-minVol" type="number" min="0" step="0.5"></label>
+        <label>ส่วนต่างราคาซื้อขายสูงสุด (%)<input id="c-maxSpread" type="number" min="0" step="0.05"></label>
+        <label>อยู่บน Bitkub มาแล้วอย่างน้อย (วัน)<input id="c-minAge" type="number" min="0" step="1"></label>
+        <label>กรอบราคากว้างอย่างน้อย (%)<input id="c-wMin" type="number" min="0" step="1"></label>
+        <label>กรอบราคากว้างไม่เกิน (%)<input id="c-wMax" type="number" min="0" step="1"></label>
+        <label>เทรนด์ 30 วันไม่เกิน (± %)<input id="c-trendMax" type="number" min="0" step="1"></label>
+      </div>
+    </fieldset>
+    <fieldset id="s-ai">
+      <legend>AI สรุปรายวัน</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>กรอบที่ AI เสนอได้ เช่น 20% แปลว่า AI เสนอเปลี่ยนค่าใดค่าหนึ่งได้ไม่เกิน 20% ต่อครั้ง และทุกข้อเสนอรอคุณกดอนุมัติ</p></details>
+      <div class="fields">
+        <label class="chk"><input id="c-aiOn" type="checkbox"> ให้ AI สรุปทุกวัน</label>
+        <label>เวลาสรุป (เวลาไทย)<input id="c-aiTime" type="time"></label>
+        <label>AI เสนอเปลี่ยนค่าได้ไม่เกิน (% ต่อครั้ง)<input id="c-aiMax" type="number" min="0" max="100" step="5"></label>
+      </div>
+    </fieldset>
+    <fieldset id="s-notify">
+      <legend>กระดิ่งแจ้งเตือน</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>เลือกเรื่องที่อยากให้กระดิ่งแจ้ง เรื่องที่ปิดไว้ยังถูกบันทึก แค่ไม่ขึ้นตัวเลขบนกระดิ่ง</p></details>
+      <label class="chk"><input id="c-nFill" type="checkbox"> เมื่อคำสั่งซื้อหรือขายได้ของ</label>
+      <label class="chk"><input id="c-nRisk" type="checkbox"> เมื่อด่านความเสี่ยงทำงานหรือบอทหยุด</label>
+      <label class="chk"><input id="c-nAi" type="checkbox"> เมื่อ AI สรุปเสร็จหรือมีข้อเสนอใหม่</label>
+      <label class="chk"><input id="c-nScan" type="checkbox"> เมื่อสูตรคัดเหรียญเปลี่ยนเหรียญ</label>
+      <label class="chk"><input id="c-nQuota" type="checkbox"> เมื่อโควตาฟรีใกล้เต็ม</label>
+    </fieldset>
+    <div id="cfgMsg"></div>
+    <div class="save">
+      <button type="submit" class="pri" id="saveBtn">บันทึก</button>
+      <button type="button" id="undoBtn">ยกเลิกที่แก้</button>
+      <button type="button" id="resetBtn">ใช้ค่าเริ่มต้น</button>
+    </div>
+  </form>
+</section>
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="killDlg" role="dialog" aria-modal="true" aria-labelledby="killH">
+  <div class="card">
+    <h3 id="killH" style="font-size:18px;margin-bottom:8px">หยุดบอทตอนนี้?</h3>
+    <p class="mute">บอทจะไม่ส่งคำสั่งใหม่ และยกเลิกคำสั่งที่ยังค้างอยู่ทั้งหมด เหรียญที่ถืออยู่ยังอยู่ในบัญชีตามเดิม</p>
+    <div class="filters" style="margin:0"><button type="button" class="pri" id="killYes" style="background:var(--down);border-color:var(--down)">หยุดบอท</button><button type="button" id="killNo">ไม่หยุด</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={home:'M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z',grid:'M3 6h18M3 12h18M3 18h18M7 3v18',dca:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',scan:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',orders:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',ai:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0',gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',power:'M18.4 6.6a9 9 0 1 1-12.8 0M12 2v10',logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',info:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 16v-4M12 8h.01',check:'M20 6L9 17l-5-5',alert:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'};
+const icon=(k,st='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="${st}"><path d="${IC[k]}"/></svg>`;
+$$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
+
+let seed=11;
+const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const F=0.0025;
+const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:15,N:10,slots:1,rangeDays:30,minStep:1,s:5,gridLoss:8,cool:24,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,minVol:5,maxSpread:0.3,minAge:90,wMin:10,wMax:40,trendMax:10,aiOn:true,aiTime:'07:00',aiMax:20,nFill:true,nRisk:true,nAi:true,nScan:false,nQuota:true,quotaWarn:80,cur:'THB',rate:34};
+const KEY='bitkub-bot-demo-cfg';
+let cfg={...DEF};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)cfg={...DEF,...s}}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
+
+const conv=v=>cfg.cur==='USD'?v/cfg.rate:v;
+const money=(v,d=2)=>{const x=conv(v);const s=Math.abs(x).toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});return(x<0?'−':'')+(cfg.cur==='USD'?'$':'฿')+s};
+const signed=v=>v>=0?'+'+money(v):money(v);
+const cls=v=>v>=0?'up':'down';
+const price=v=>v.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=(v,d=0)=>v.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const now=new Date();
+const dayLabel=off=>new Date(now.getFullYear(),now.getMonth(),now.getDate()-off).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+const hoursAgo=h=>new Date(now.getTime()-h*3600e3).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const COIN={ADA:'#2a6df5',BTC:'#f7931a',ETH:'#627eea',DOGE:'#c2a633',XRP:'#3b4252',SOL:'#9945ff',KUB:'#1fb36b',NEWX:'#6b7280'};
+const coin=c=>`<span class="coin"><i style="background:${COIN[c]||'#6b7280'}">${esc(c.slice(0,1))}</i>${esc(c)}</span>`;
+
+/* sample data */
+const eq=[1000];
+for(let i=1;i<30;i++)eq.push(eq[i-1]+(rnd()-0.42)*7);
+const pr=[];
+for(let i=0;i<72;i++)pr.push(24.95+0.95*Math.sin(i/6.5)+(rnd()-0.5)*0.35);
+const L=23,U=27.6;
+const prD=[];for(let i=0;i<72;i++)prD.push(4.32-i*0.0095+0.06*Math.sin(i/4)+(rnd()-0.5)*0.03);
+const GC={ADA:{L:23,U:27.6,pr,live:true,pnl:3.12,rounds:6,buys:9,days:4,note:'กำลังใช้'},DOGE:{L:3.95,U:4.74,pr:prD,live:false,pnl:-6.57,rounds:2,buys:7,days:7,note:'ตัดขาดทุนแล้วเมื่อ 4 วันก่อน'}};
+let gsel='ADA';
+const dcaHold=[{c:'BTC',cost:84,val:86.4},{c:'ETH',cost:36,val:34.7}];
+const dcaBuys=[
+ {d:12,c:'BTC',thb:30,why:'BTC ต่ำกว่าค่าเฉลี่ย 200 วัน 2% จึงซื้อยอดปกติ 30 บาท'},
+ {d:9,c:'ETH',thb:36,why:'ETH ต่ำกว่าค่าเฉลี่ย 200 วัน 17% มากที่สุดในกลุ่ม จึงซื้อ 1.2 เท่าของยอดปกติ'},
+ {d:6,c:'BTC',thb:27,why:'ไม่มีเหรียญต่ำกว่าค่าเฉลี่ย จึงซื้อ BTC ซึ่งซื้อขายคล่องที่สุด ลดยอดเหลือ 0.9 เท่า'},
+ {d:3,c:'BTC',thb:27,why:'BTC สูงกว่าค่าเฉลี่ย 11% จึงซื้อน้อยลงเหลือ 0.9 เท่า'}];
+const scanData=[
+ {c:'ADA',vol:42.1,sp:0.12,age:2000,w:20,tr:3,x:9},
+ {c:'DOGE',vol:31.0,sp:0.15,age:1500,w:34,tr:-6,x:5},
+ {c:'XRP',vol:88.5,sp:0.08,age:2000,w:26,tr:14,x:7},
+ {c:'SOL',vol:120.3,sp:0.10,age:1200,w:28,tr:-12,x:5},
+ {c:'KUB',vol:6.2,sp:0.35,age:1800,w:12,tr:2,x:8},
+ {c:'NEWX',vol:9.8,sp:0.25,age:60,w:45,tr:30,x:4}];
+const orders=[
+ {h:1,c:'ADA',side:'buy',p:24.74,thb:70,st:'ได้ของ',sg:'grid',why:'ราคาลงถึงขั้น 4 (24.74) จึงซื้อตามแผน แล้ววางขายต่อที่ขั้น 5 (25.20)'},
+ {h:4,c:'ADA',side:'sell',p:25.66,thb:71.4,st:'ได้ของ',sg:'grid',why:'ราคาขึ้นถึงขั้น 6 ขายเหรียญที่ซื้อไว้ที่ขั้น 5 ครบรอบ กำไร ฿1.05 หลังหักค่าธรรมเนียม'},
+ {h:9,c:'ADA',side:'buy',p:25.20,thb:70,st:'ได้ของ',sg:'grid',why:'ราคาลงถึงขั้น 5 (25.20) จึงซื้อ แล้ววางขายต่อที่ขั้น 6'},
+ {h:20,c:'ADA',side:'sell',p:26.13,thb:71.4,st:'ยกเลิก',sg:'grid',why:'คำสั่งขายค้างนานจนเปลี่ยนกรอบใหม่ บอทยกเลิกแล้ววางใหม่ตามขั้นที่คำนวณใหม่'},
+ {h:72,c:'BTC',side:'buy',p:0,thb:27,st:'ได้ของ',sg:'dca',why:'BTC สูงกว่าค่าเฉลี่ย 200 วัน 11% จึงซื้อน้อยลงเหลือ 0.9 เท่าของยอดปกติ'},
+ {h:96,c:'DOGE',side:'sell',p:3.61,thb:131.2,st:'ได้ของ',sg:'grid',cut:true,why:'ตัดขาดทุน: ราคาลงต่ำกว่าขอบล่าง 5% บอทขายเหรียญที่ถือทั้งหมด ขาดทุน ฿9.80 แล้วพักเหรียญนี้ 24 ชั่วโมง'},
+ {h:97,c:'ADA',side:'buy',p:0,thb:0,st:'',sg:'grid',scan:true,why:'สูตรคัดเหรียญเลือก ADA แทน DOGE เพราะผ่านทุกเงื่อนไขและคะแนนสูงสุด (ข้ามกลางกรอบ 9 ครั้ง กรอบกว้าง 20%)'}];
+let alerts=[
+ {h:1,k:'nFill',t:'ADA ซื้อได้ที่ 24.74 จำนวน ฿70.00 (จำลอง)',read:false},
+ {h:4,k:'nFill',t:'ADA ขายครบรอบที่ 25.66 กำไร ฿1.05 (จำลอง)',read:false},
+ {h:5,k:'nAi',t:'AI สรุปผลเมื่อวานเสร็จแล้ว มีข้อเสนอปรับสูตร 2 ข้อ',read:false},
+ {h:30,k:'nQuota',t:'โควตาฟรียังปกติ ใช้มากสุดคือ Supabase ขนาดฐานข้อมูล 8%',read:true},
+ {h:96,k:'nRisk',t:'ตัดขาดทุน DOGE แล้ว ขาดทุน ฿9.80 พักเหรียญนี้ 24 ชั่วโมง',read:true},
+ {h:97,k:'nScan',t:'สูตรคัดเหรียญเปลี่ยน grid จาก DOGE เป็น ADA',read:true}];
+const props=[
+ {id:'p1',key:'N',to:12,title:'เพิ่มจำนวนช่อง grid จาก 10 เป็น 12',why:'เมื่อวาน ADA แกว่งในกรอบแคบ ขายครบรอบแค่ 1 ครั้ง ช่องที่ถี่ขึ้นจะเก็บการแกว่งเล็กได้มากขึ้น ระยะห่างยังเหลือราว 1.5% ซึ่งมากกว่าค่าธรรมเนียมไปกลับ'},
+ {id:'p2',key:'s',to:4,title:'ลดระยะตัดขาดทุนจาก 5% เป็น 4%',why:'ไม้ DOGE เมื่อ 4 วันก่อนร่วงต่อหลังหลุดกรอบ การตัดเร็วขึ้น 1% จะลดขาดทุนไม้แบบนี้ แต่อาจโดนตัดบ่อยขึ้นในวันที่ราคาแกว่งแรง'}];
+const quota={
+ supa:[{n:'ขนาดฐานข้อมูล',u:38.4,l:500,unit:'MB',d:1},{n:'เรียก Edge Function เดือนนี้',u:6912,l:500000,unit:'ครั้ง',d:0,p:8710},{n:'ข้อมูลส่งออก (egress)',u:0.21,l:5,unit:'GB',d:2},{n:'โปรเจกต์ที่ใช้งาน',u:1,l:2,unit:'โปรเจกต์',d:0}],
+ gh:[{n:'GitHub Actions เดือนนี้',u:46,l:2000,unit:'นาที',d:0,note:'ราว $0.28 จากเครดิตฟรี $12 ต่อเดือน'},{n:'พื้นที่ artifact และ packages',u:12,l:500,unit:'MB',d:0}]};
+let pstate={},killed=false,loggedIn=false,user='',eqDays=30;
+
+const gridCalc=(c,g=GC.ADA)=>{const r=Math.pow(g.U/g.L,1/c.N);const q=c.gridCap/(c.slots||1)/c.N;return{r,q,step:(r-1)*100,profit:q*(r*(1-F)**2-1),S:g.L*(1-c.s/100)}};
+const levels=(g=GC.ADA)=>{const {r,q}=gridCalc(cfg,g);const cur=g.pr.at(-1);const P=[];for(let i=0;i<=cfg.N;i++)P.push(g.L*r**i);let hi=-1;P.forEach((p,i)=>{if(p<cur)hi=i});return P.map((p,i)=>({i,p,q,st:!g.live?'idle':i<hi?'buy':i===hi?'hold':i===hi+1?'sell':'idle'}))};
+const spark=(vals,col)=>{const lo=Math.min(...vals),hi=Math.max(...vals)||1;const pts=vals.map((v,i)=>`${i/(vals.length-1)*100},${30-(v-lo)/((hi-lo)||1)*26-2}`).join(' ');return`<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
+
+/* theme */
+const media=matchMedia('(prefers-color-scheme: dark)');
+function applyLook(c){
+ let m=c.theme;
+ if(m==='auto'){const v=document.documentElement.dataset.theme;m=v==='light'||v==='dark'?v:media.matches?'dark':'light'}
+ document.body.dataset.mode=m;document.body.style.setProperty('--acc',c.accent);
+}
+media.addEventListener?.('change',()=>{applyLook(cfg);drawAll()});
+new MutationObserver(()=>{applyLook(cfg);drawAll()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+function kpis(){
+ const e=eq.at(-1),d=e-eq.at(-2),tot=e-eq[0];
+ const k=[['มูลค่าพอร์ต',money(e),`<em class="${cls(d)}">${esc(signed(d))} วันนี้</em>`,spark(eq,'var(--acc)')],['กำไรสะสม',signed(tot),`<em class="${cls(tot)}">${(tot/eq[0]*100).toFixed(2)}% จากทุน</em>`,spark(eq.map(v=>v-eq[0]),tot>=0?'var(--up)':'var(--down)')],['ไม้ที่ขายครบรอบ','6',`<em class="mute">ใน 7 วันล่าสุด</em>`,spark([1,0,2,1,0,1,1],'var(--warn)')],['ค่าธรรมเนียมที่จ่าย',money(4.9),`<em class="mute">0.25% ต่อไม้</em>`,spark([.3,.6,1.1,1.9,2.6,3.8,4.9],'var(--mute)')]];
+ $('#kpis').innerHTML=k.map(([a,b,c,s])=>`<div class="kpi"><span>${a}</span><strong>${esc(b)}</strong>${c}${s}</div>`).join('');
+}
+function drawLine(svg,vals,opt){
+ const W=svg.clientWidth||600,H=+svg.getAttribute('height'),pl=64,pr_=14,pt=14,pb=30;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let lo=Math.min(...vals,...(opt.extra||[])),hi=Math.max(...vals,...(opt.extra||[]));
+ const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+ const X=i=>pl+i*(W-pl-pr_)/(vals.length-1),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ let g=`<defs><linearGradient id="${svg.id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>`;
+ for(let t=0;t<=4;t++){const v=lo+(hi-lo)*t/4;g+=`<line x1="${pl}" x2="${W-pr_}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${esc(opt.fmt(v))}</text>`}
+ g+=(opt.under||(()=>''))(X,Y,W,pl,pr_);
+ const pts=vals.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+ if(opt.area)g+=`<polygon points="${X(0)},${H-pb} ${pts} ${X(vals.length-1)},${H-pb}" fill="url(#${svg.id}g)"/>`;
+ g+=`<polyline points="${pts}" fill="none" stroke="${opt.color||'var(--acc)'}" stroke-width="2.2" stroke-linejoin="round"/>`;
+ g+=(opt.over||(()=>''))(X,Y);
+ g+=`<circle cx="${X(vals.length-1)}" cy="${Y(vals.at(-1))}" r="4.5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/>`;
+ g+=`<text x="${pl}" y="${H-8}">${esc(opt.x0)}</text><text x="${W-pr_}" y="${H-8}" text-anchor="end">${esc(opt.x1)}</text>`;
+ g+=`<g id="${svg.id}x" style="display:none"><line y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="3 4"/><circle r="5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/></g>`;
+ svg.innerHTML=g;
+ return{X,Y,W,pl,pr_};
+}
+let eqGeo=null;
+function drawEq(){const s=$('#eq');const v=eq.slice(-eqDays).map(conv);eqGeo={...drawLine(s,v,{area:true,fmt:x=>money(cfg.cur==='USD'?x*cfg.rate:x,0),x0:dayLabel(eqDays-1),x1:'วันนี้'}),v}}
+$('#eq').addEventListener('pointermove',e=>{
+ if(!eqGeo)return;const s=$('#eq'),r=s.getBoundingClientRect();const x=(e.clientX-r.left)*(eqGeo.W/r.width);
+ const n=eqGeo.v.length;const i=Math.max(0,Math.min(n-1,Math.round((x-eqGeo.pl)/(eqGeo.W-eqGeo.pl-eqGeo.pr_)*(n-1))));
+ const g=$('#eqx');g.style.display='';const X=eqGeo.X(i),Y=eqGeo.Y(eqGeo.v[i]);g.querySelector('line').setAttribute('x1',X);g.querySelector('line').setAttribute('x2',X);const c=g.querySelector('circle');c.setAttribute('cx',X);c.setAttribute('cy',Y);
+ const t=$('#eqTip');const real=cfg.cur==='USD'?eqGeo.v[i]*cfg.rate:eqGeo.v[i];t.textContent=`${i===n-1?'วันนี้':dayLabel(n-1-i)} · ${money(real)}`;t.style.display='block';
+ const px=X*r.width/eqGeo.W;t.style.left=Math.min(r.width-t.offsetWidth,Math.max(0,px-t.offsetWidth/2))+'px';t.style.top=Math.max(0,Y*r.height/+s.getAttribute('height')-44)+'px';
+});
+$('#eq').addEventListener('pointerleave',()=>{const g=$('#eqx');if(g)g.style.display='none';$('#eqTip').style.display='none'});
+$('#eqRange').addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r)return;eqDays=+r;$$('#eqRange button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));drawEq()});
+function drawPrice(){
+ const s=$('#price');const g=GC[gsel],P2=g.pr;const lv=levels(g);const {S}=gridCalc(cfg,g);
+ drawLine(s,P2,{extra:[S,g.U],fmt:v=>price(v),x0:'72 ชม.ก่อน',x1:'ตอนนี้',color:'var(--ink)',
+  under:(X,Y,W,pl,pr_)=>lv.map(l=>`<line x1="${pl}" x2="${W-pr_}" y1="${Y(l.p)}" y2="${Y(l.p)}" stroke="${l.st==='hold'?'var(--up)':l.st==='sell'?'var(--warn)':l.st==='buy'?'var(--acc)':'var(--mute)'}" stroke-opacity="${l.st==='idle'?'.3':'.6'}" stroke-dasharray="${l.st==='idle'?'2 6':'none'}"/>`).join('')+`<rect x="${pl}" y="${Y(S)}" width="${W-pl-pr_}" height="${Math.max(0,Y(g.L*(1-cfg.s/100)*0.97)-Y(S))}" fill="var(--down)" fill-opacity=".06"/><line x1="${pl}" x2="${W-pr_}" y1="${Y(S)}" y2="${Y(S)}" stroke="var(--down)" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${W-pr_}" y="${Y(S)-6}" text-anchor="end" style="fill:var(--down)">ตัดขาดทุน ${esc(price(S))}</text>`,
+  over:(X,Y)=>{let m='';const P=lv.map(l=>l.p);for(let i=1;i<P2.length;i++){P.forEach((p,j)=>{if(P2[i-1]>p&&P2[i]<=p)m+=`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="var(--up)" stroke="var(--panel)" stroke-width="1.5"/>`;else if(j>0&&P2[i-1]<p&&P2[i]>=p)m+=`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="var(--warn)" stroke="var(--panel)" stroke-width="1.5"/>`})}return m}});
+}
+function pnlBars(){
+ const d=[];for(let i=eq.length-14;i<eq.length;i++)d.push(eq[i]-eq[i-1]);
+ const m=Math.max(...d.map(Math.abs))||1;
+ $('#pnlBars').innerHTML=d.map(v=>`<div title="${esc(signed(v))}"><span class="t">${v>=0?`<i style="height:${v/m*100}%;background:var(--up)"></i>`:''}</span><span class="b">${v<0?`<i style="height:${-v/m*100}%;background:var(--down)"></i>`:''}</span></div>`).join('');
+ const win=d.filter(v=>v>=0).length;
+ $('#pnlLeg').innerHTML=`วันที่กำไร ${win} จาก 14 วัน · ดีที่สุด <b class="up">${esc(signed(Math.max(...d)))}</b> · แย่ที่สุด <b class="down">${esc(signed(Math.min(...d)))}</b>`;
+}
+function alloc(){
+ const lv=levels(),{q}=gridCalc(cfg);const h=lv.find(l=>l.st==='hold');
+ const gv=h?q*(1-F)*pr.at(-1)/h.p:0;const dv=dcaHold.reduce((a,b)=>a+b.val,0);const cash=Math.max(0,eq.at(-1)-gv-dv);
+ const parts=[['เงินสด (บาท)',cash,'var(--acc)'],['ADA ใน grid',gv,'var(--up)'],['เหรียญ DCA',dv,'var(--warn)']];
+ const t=parts.reduce((a,b)=>a+b[1],0)||1;const C=2*Math.PI*46;let off=0;
+ $('#donut').innerHTML=`<circle cx="60" cy="60" r="46" fill="none" stroke="var(--panel2)" stroke-width="14"/>`+parts.map(p=>{const len=p[1]/t*C;const s=`<circle cx="60" cy="60" r="46" fill="none" stroke="${p[2]}" stroke-width="14" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('')+`<text x="60" y="57" text-anchor="middle" style="fill:var(--mute);font-size:9px">รวม</text><text x="60" y="72" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700">${esc(money(t,0))}</text>`;
+ $('#allocLeg').innerHTML=parts.map(p=>`<div><span><i style="background:${p[2]}"></i>${p[0]}</span><b>${esc(money(p[1]))}</b></div>`).join('');
+}
+function meter(label,v,lim,txt){const p=Math.min(100,lim?v/lim*100:0);return`<div class="meter"><div><span>${esc(label)}</span><span>${esc(txt)}</span></div><p><i style="width:${p}%;background:${p>=cfg.quotaWarn?'var(--down)':p>50?'var(--warn)':'var(--up)'}"></i></p></div>`}
+function risk(){
+ const lv=levels(),{q}=gridCalc(cfg);
+ const d=eq.at(-1)-eq.at(-2);const lossLim=cfg.total*cfg.dailyLoss/100;const used=Math.max(0,-d);
+ const expo=q*lv.filter(l=>l.st==='buy'||l.st==='hold').length;
+ const peak=Math.max(...eq);const dd=(peak-eq.at(-1))/peak*100;
+ $('#risk').innerHTML=meter('ขาดทุนวันนี้',used,lossLim,money(used)+' / '+money(lossLim))+meter('เงินที่ grid ใช้อยู่',expo,cfg.gridCap,money(expo)+' / '+money(cfg.gridCap))+meter('ขาดทุนจากจุดสูงสุด',dd,cfg.maxDD,dd.toFixed(1)+'% / '+cfg.maxDD+'%')+`<p class="why" style="margin-top:14px">เพดานต่อไม้ ${esc(money(cfg.maxOrder))} ถ้าแถบไหนเต็ม บอทจะหยุดซื้อเองและแจ้งเตือน</p>`;
+}
+function nextDca(){const left=Math.max(0,cfg.dcaEvery-3%cfg.dcaEvery);return left===0?'วันนี้':left===1?'พรุ่งนี้':`อีก ${left} วัน`}
+function status(){
+ const r=[['โหมด',cfg.mode==='paper'?'จำลอง ไม่ใช้เงินจริง':'เงินจริง'],['บอท',killed?'หยุดอยู่':'ตรวจราคาทุก 5 นาที'],['ตรวจล่าสุด','2 นาทีที่แล้ว'],['เหรียญใน grid','ADA'],['DCA ครั้งถัดไป',nextDca()+' '+cfg.dcaTime+' น.'],['AI สรุปครั้งถัดไป',cfg.aiOn?'พรุ่งนี้ '+cfg.aiTime+' น.':'ปิดอยู่']];
+ $('#status').innerHTML=r.map(([a,b])=>`<div><span>${a}</span><span>${esc(b)}</span></div>`).join('');
+}
+const sideTag=o=>o.scan?'<span class="tag acc">เปลี่ยนเหรียญ</span>':o.cut?'<span class="tag cut">ตัดขาดทุน</span>':o.side==='buy'?'<span class="tag buy">ซื้อ</span>':'<span class="tag sell">ขาย</span>';
+function recent(){$('#recent').innerHTML=orders.slice(0,4).map(o=>`<div class="item"><div style="flex:none">${coin(o.c)}</div><div style="flex:1"><small>${esc(hoursAgo(o.h))} · ${sideTag(o)} ${o.thb?esc(money(o.thb)):''}</small>${esc(o.why)}</div></div>`).join('')}
+function gridView(){
+ const g=GC[gsel],c=gridCalc(cfg,g),lv=levels(g);
+ $('#gcoin').innerHTML=Object.keys(GC).map(k=>`<button type="button" data-c="${k}" class="${k===gsel?'on':''}">${esc(k)} <span class="small">${GC[k].live?'กำลังใช้':'หยุดแล้ว'}</span></button>`).join('');
+ $('#gridTitle').textContent=`${gsel} ราคา 72 ชั่วโมง${g.live?'ล่าสุด':'ก่อนตัดขาดทุน'}`;
+ $('#gridNote').textContent=g.live?'':`${gsel} ${g.note} ตอนนี้ไม่มีคำสั่งค้าง ตารางด้านล่างแสดงขั้นราคาที่เคยใช้`;
+ $('#gstats').innerHTML=Object.entries(GC).map(([k,x])=>`<tr><td>${coin(k)}</td><td>${x.live?'<span class="tag buy">กำลังใช้</span>':'<span class="tag cut">'+esc(x.note)+'</span>'}</td><td class="n">${x.days} วัน</td><td class="n">${x.buys}</td><td class="n">${x.rounds}</td><td class="n ${cls(x.pnl)}">${esc(signed(x.pnl))}</td></tr>`).join('');
+ const k=[['ราคา'+(g.live?'ตอนนี้':'ล่าสุด'),'฿'+price(g.pr.at(-1))],['กรอบราคา','฿'+price(g.L)+' – ฿'+price(g.U)],['ห่างกันขั้นละ',c.step.toFixed(2)+'%'],['กำไรขาดทุนของเหรียญนี้',signed(g.pnl)]];
+ $('#slotTxt').textContent=cfg.slots;
+ $('#gridKpis').innerHTML=k.map(([a,b])=>`<div class="kpi"><span>${a}</span><strong>${esc(b)}</strong></div>`).join('');
+ const st={buy:'<span class="tag acc">รอซื้อ</span>',hold:'<span class="tag buy">ถืออยู่ รอขายขั้นถัดไป</span>',sell:'<span class="tag sell">รอขาย</span>',idle:'<span class="tag">ว่าง</span>'};
+ $('#levels').innerHTML=lv.slice().reverse().map(l=>`<tr><td>${l.i}</td><td class="n">฿${esc(price(l.p))}</td><td>${st[l.st]}</td><td class="n">${l.st==='idle'?'':esc(money(l.q))}</td></tr>`).join('');
+ drawPrice();
+}
+function dcaView(){
+ const spent=dcaBuys.reduce((a,b)=>a+b.thb,0);const val=dcaHold.reduce((a,b)=>a+b.val,0),cost=dcaHold.reduce((a,b)=>a+b.cost,0);
+ const k=[['ลงทุนสะสม',money(cost),''],['มูลค่าตอนนี้',money(val),''],['กำไร',signed(val-cost),cls(val-cost)],['ครั้งถัดไป',nextDca(),'']];
+ $('#dcaKpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><strong class="${c}">${esc(b)}</strong></div>`).join('');
+ $('#hold').innerHTML=dcaHold.map(h=>`<tr><td>${coin(h.c)}</td><td class="n">${esc(money(h.cost))}</td><td class="n">${esc(money(h.val))}</td><td class="n ${cls(h.val-h.cost)}">${((h.val/h.cost-1)*100).toFixed(1)}%</td></tr>`).join('');
+ $('#budget').innerHTML=meter('ใช้ไปแล้ว',spent,cfg.dcaMonth,money(spent)+' / '+money(cfg.dcaMonth))+`<p class="why" style="margin-top:12px">ซื้อทุก ${cfg.dcaEvery} วัน ครั้งละ ${esc(money(cfg.dcaBase))} ปรับขึ้นลงได้ 0.5 ถึง 2 เท่าตามระยะห่างจากค่าเฉลี่ย ${cfg.ma} วัน ถ้างบเดือนหมด บอทจะรอเดือนถัดไป</p>`;
+ $('#dcaBuys').innerHTML=dcaBuys.slice().reverse().map(b=>`<div class="item"><div style="flex:none">${coin(b.c)}</div><div><small>${esc(dayLabel(b.d))} ${esc(cfg.dcaTime)} น. · ${esc(money(b.thb))}</small>${esc(b.why)}</div></div>`).join('');
+}
+function scanView(){
+ const pass=s=>s.vol>=cfg.minVol&&s.sp<=cfg.maxSpread&&s.age>=cfg.minAge&&s.w>=cfg.wMin&&s.w<=cfg.wMax&&Math.abs(s.tr)<=cfg.trendMax;
+ const fail=s=>s.vol<cfg.minVol?'ซื้อขายไม่คล่องพอ':s.sp>cfg.maxSpread?'ส่วนต่างราคากว้างเกิน':s.age<cfg.minAge?'เพิ่งเข้า Bitkub':s.w<cfg.wMin?'กรอบแคบเกิน':s.w>cfg.wMax?'กรอบกว้างเกิน':'มีเทรนด์ชัดเกินไป';
+ const rows=scanData.map(s=>({...s,ok:pass(s),score:s.x*s.w}));
+ const best=rows.filter(r=>r.ok).sort((a,b)=>b.score-a.score)[0];
+ $('#scanNote').textContent=best?`ถ้าเลือกตอนนี้ สูตรจะเลือก ${best.c} คะแนนคือจำนวนครั้งที่ข้ามกลางกรอบคูณความกว้างกรอบ บอทเปลี่ยนเหรียญเมื่อ grid ไม่ได้ถือเหรียญอยู่ หรือหลังตัดขาดทุนเท่านั้น`:'ตอนนี้ไม่มีเหรียญไหนผ่านทุกเงื่อนไข grid จะถือเงินบาทรอ';
+ $('#scanRows').innerHTML=rows.sort((a,b)=>b.score-a.score).map(r=>`<tr><td>${coin(r.c)}</td><td class="n">${r.vol.toFixed(1)} ล้าน</td><td class="n">${r.sp.toFixed(2)}%</td><td class="n">${r.w}%</td><td class="n ${r.tr>=0?'up':'down'}">${r.tr>0?'+':''}${r.tr}%</td><td class="n">${r.x}</td><td class="n"><b>${r.ok?r.score:''}</b></td><td>${r.ok?(r===best?'<span class="tag buy">เลือก</span>':'<span class="tag">ผ่าน</span>'):`<span class="why">${esc(fail(r))}</span>`}</td></tr>`).join('');
+}
+function orderView(){
+ const sg=$('#fStrat').value,t=$('#fText').value.trim().toLowerCase();
+ const rows=orders.filter(o=>(sg==='all'||o.sg===sg)&&(!t||(o.c+' '+o.why+' '+o.st).toLowerCase().includes(t)));
+ $('#orderRows').innerHTML=rows.length?rows.map(o=>`<tr><td style="white-space:nowrap">${esc(hoursAgo(o.h))}</td><td>${coin(o.c)}</td><td>${sideTag(o)}</td><td class="n">${o.p?'฿'+esc(price(o.p)):''}</td><td class="n">${o.thb?esc(money(o.thb)):''}</td><td>${esc(o.st)}${o.st?' <span class="small">(จำลอง)</span>':''}</td><td class="why">${esc(o.why)}</td></tr>`).join(''):'<tr><td colspan="7" class="why">ไม่พบคำสั่งที่ตรงกับตัวกรอง</td></tr>';
+}
+function aiView(){
+ const d=eq.at(-2)-eq.at(-3);
+ $('#aiSum').innerHTML=`<header><h3>สรุปวันที่ ${esc(dayLabel(1))}</h3><span class="tag ${d>=0?'buy':'cut'}">${esc(signed(d))}</span></header><p>เมื่อวานพอร์ต${d>=0?'กำไร':'ขาดทุน'} ${esc(signed(d))} grid ADA ซื้อ 2 ครั้ง ขายครบรอบ 1 ครั้ง ราคาแกว่งอยู่กลางกรอบตลอดวัน ยังห่างเส้นตัดขาดทุน</p><p>DCA ไม่ได้ซื้อเพราะยังไม่ถึงรอบ งบเดือนนี้ใช้ไป ${esc(money(dcaBuys.reduce((a,b)=>a+b.thb,0)))} ด่านความเสี่ยงไม่มีตัวไหนทำงาน</p><p class="why">ข้อความนี้เป็นตัวอย่างของสิ่งที่ AI จะเขียนจากตัวเลขจริงของแต่ละวัน</p>`;
+ $('#aiWhy').innerHTML=orders.filter(o=>o.h<=24).map(o=>`<div class="item"><div style="flex:none">${coin(o.c)}</div><div><small>${esc(hoursAgo(o.h))} · ${sideTag(o)}</small>${esc(o.why)}</div></div>`).join('');
+ $('#props').innerHTML=props.map(p=>{const s=pstate[p.id];return`<div class="item"><div class="prop"><div><b>${esc(p.title)}</b><p class="why" style="margin:6px 0 0">${esc(p.why)}</p></div>${s?`<span class="tag ${s==='ok'?'buy':'cut'}">${s==='ok'?'อนุมัติแล้ว':'ไม่เอา'}</span>`:`<div class="filters" style="margin:0"><button type="button" class="pri" data-ok="${p.id}">อนุมัติ</button><button type="button" data-no="${p.id}">ไม่เอา</button></div>`}</div></div>`}).join('');
+}
+const alertItem=a=>`<div class="item ${a.read?'':'unread'}"><span class="dot"></span><div><small>${esc(hoursAgo(a.h))}${cfg[a.k]===false?' · ประเภทนี้ปิดแจ้งเตือนอยู่':''}</small>${esc(a.t)}</div></div>`;
+function alertView(){
+ $('#alertList').innerHTML=alerts.map(alertItem).join('');
+ $('#dropList').innerHTML=alerts.slice(0,6).map(alertItem).join('');
+ const n=alerts.filter(a=>!a.read).length;
+ $('#bellN').textContent=n;$('#bellN').style.display=n?'':'none';$('#navCnt').textContent=n;$('#navCnt').style.display=n?'':'none';
+}
+function quotaView(){
+ const row=x=>{const p=x.u/x.l*100;return meter(x.n,x.u,x.l,`${num(x.u,x.d)} / ${num(x.l)} ${x.unit}`)+(x.p?`<p class="small" style="margin:-6px 0 8px">คาดว่าทั้งเดือนราว ${num(x.p)} ครั้ง (${(x.p/x.l*100).toFixed(1)}%)</p>`:'')+(x.note?`<p class="small" style="margin:-6px 0 8px">${esc(x.note)}</p>`:'')};
+ const max=[...quota.supa,...quota.gh].reduce((m,x)=>Math.max(m,x.u/x.l*100),0);
+ const ok=max<cfg.quotaWarn;
+ const badge=`<span class="ok ${ok?'up':'down'}">${icon(ok?'check':'alert')}${ok?'ยังไม่เกินโควตา':'ใกล้เต็มโควตา'}</span>`;
+ $('#quota').innerHTML=`<div><div class="qhead"><b>Supabase แพ็กฟรี</b>${badge}</div>${quota.supa.map(row).join('')}${meter('ไม่มีความเคลื่อนไหว (โปรเจกต์พักที่ 7 วัน)',0.0014,7,'2 นาที / 7 วัน')}</div><div><div class="qhead"><b>GitHub แพ็กฟรี</b>${badge}</div>${quota.gh.map(row).join('')}<p class="small">repo ส่วนตัว ถ้าเป็น repo สาธารณะ Actions ไม่นับนาที</p></div>`;
+ $('#sideQuota').textContent=ok?'โควตาฟรีปกติ':'โควตาฟรีใกล้เต็ม';
+ $('#sideQuotaSub').textContent=`ใช้มากสุด ${max.toFixed(0)}% เตือนที่ ${cfg.quotaWarn}%`;
+}
+function header(){
+ const mp=$('#modePill');mp.lastChild.textContent=cfg.mode==='paper'?'โหมดจำลอง':'เงินจริง';
+ const rp=$('#runPill');rp.lastChild.textContent=killed?'หยุดอยู่':'กำลังทำงาน';rp.className='pill '+(killed?'off':'on');
+ const kb=$('#killBtn');kb.lastChild.textContent=killed?'เปิดบอทอีกครั้ง':'หยุดบอท';kb.className=killed?'pri':'bad';
+ $('#avBtn').textContent=(user[0]||'P').toUpperCase();$('#avMail').textContent=user;
+}
+function drawAll(){if(!loggedIn)return;drawEq();drawPrice()}
+function render(){header();kpis();drawEq();risk();pnlBars();alloc();status();recent();gridView();dcaView();scanView();orderView();aiView();alertView();quotaView()}
+
+/* login */
+function loginArt(){let p='',x=0,y=200;const pts=[];for(let i=0;i<=60;i++){y+= (rnd()-0.48)*22;y=Math.max(60,Math.min(260,y));pts.push([i*10,y])}
+ let c='';pts.forEach(([x,y],i)=>{if(i%3)return;const h=10+rnd()*30;const up=rnd()>0.45;c+=`<rect x="${x-3}" y="${y-h/2}" width="6" height="${h}" rx="1.5" fill="${up?'#16c784':'#f0475a'}" opacity=".5"/>`});
+ const line=pts.map(q=>q.join(',')).join(' ');
+ $('#loginArt').innerHTML=`<defs><linearGradient id="la" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cff" stop-opacity=".45"/><stop offset="1" stop-color="#4f7cff" stop-opacity="0"/></linearGradient></defs>${[60,120,180,240].map(v=>`<line x1="0" x2="600" y1="${v}" y2="${v}" stroke="#ffffff" stroke-opacity=".06"/>`).join('')}${c}<polygon points="0,300 ${line} 600,300" fill="url(#la)"/><polyline points="${line}" fill="none" stroke="#7ea0ff" stroke-width="2.5"/>`}
+function showApp(){$('#login').classList.add('hide');$('#app').style.display='';render();route()}
+function showLogin(){loggedIn=false;$('#login').classList.remove('hide');$('#app').style.display='none';$('#l-pass').value='';$('#l-email').focus()}
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();const m=$('#l-email').value.trim(),p=$('#l-pass').value;const msg=$('#l-msg');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){msg.textContent='อีเมลยังไม่ถูกรูปแบบ';msg.style.display='block';return}
+ if(p.length<8){msg.textContent='รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร';msg.style.display='block';return}
+ msg.style.display='none';$('#l-pass').value='';user=m;loggedIn=true;showApp();toast('เข้าสู่ระบบแล้ว (ตัวอย่าง)')});
+$('#l-magic').onclick=()=>{const m=$('#l-email').value.trim();const msg=$('#l-msg');msg.style.display='block';msg.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'ตัวอย่าง: ตัวจริงจะส่งลิงก์เข้าสู่ระบบไปที่อีเมลนี้ผ่าน Supabase Auth หน้านี้ไม่ได้ส่งอะไรออกไป':'ใส่อีเมลก่อน แล้วจึงขอลิงก์'};
+$('#l-eye').onclick=()=>{const p=$('#l-pass');p.type=p.type==='password'?'text':'password';$('#l-eye').setAttribute('aria-label',p.type==='password'?'แสดงรหัสผ่าน':'ซ่อนรหัสผ่าน')};
+$('#logout').onclick=()=>{closeDrops();showLogin();toast('ออกจากระบบแล้ว')};
+
+/* settings form */
+const keys=Object.keys(DEF).filter(k=>!['mode','theme','accent'].includes(k));
+const fill=c=>{keys.forEach(k=>{const e=$('#c-'+k);if(!e)return;if(e.type==='checkbox')e.checked=!!c[k];else e.value=c[k]});$('#c-mode-paper').checked=c.mode==='paper';$('#c-mode-live').checked=c.mode==='live';$$('input[name=theme]').forEach(r=>r.checked=r.value===c.theme);$$('input[name=accent]').forEach(r=>r.checked=r.value===c.accent);calc()};
+const read=()=>{const c={...cfg};keys.forEach(k=>{const e=$('#c-'+k);if(!e)return;if(e.type==='checkbox')c[k]=e.checked;else if(e.type==='number')c[k]=e.value===''?NaN:+e.value;else c[k]=e.value});c.mode=$('#c-mode-live').checked?'live':'paper';c.theme=$('input[name=theme]:checked')?.value||cfg.theme;c.accent=$('input[name=accent]:checked')?.value||cfg.accent;return c};
+function problems(c){
+ const g=gridCalc(c),w=[];
+ if(!(c.N>=2))w.push('จำนวนช่อง grid ต้องมีอย่างน้อย 2');
+ if(g.step<c.minStep)w.push(`แต่ละขั้นห่างกันแค่ ${g.step.toFixed(2)}% น้อยกว่าขั้นต่ำ ${c.minStep}% ลดจำนวนช่องลง`);
+ if(g.q<=10)w.push(`เงินต่อขั้น ${g.q.toFixed(2)} บาท ต่ำกว่าขั้นต่ำของ Bitkub (ต้องเกิน 10 บาท) ลดจำนวนเหรียญหรือจำนวนช่องลง`);
+ if(!(c.slots>=1))w.push('จำนวนเหรียญที่ใช้พร้อมกันต้องมีอย่างน้อย 1');
+ if(c.maxOrder<g.q)w.push(`เพดานต่อไม้ ${c.maxOrder} บาท ต่ำกว่าเงินต่อขั้น grid ${g.q.toFixed(2)} บาท บอทจะวางคำสั่ง grid ไม่ได้`);
+ if(c.dcaBase*0.5<=10)w.push('ยอด DCA ที่ปรับลงครึ่งหนึ่งจะต่ำกว่า 10 บาท ควรตั้งยอดปกติเกิน 20 บาท');
+ if(c.gridCap+c.dcaMonth>c.total)w.push('เงิน grid รวมกับงบ DCA เดือนแรกเกินเงินทุนรวม');
+ if(c.wMin>c.wMax)w.push('กรอบราคาขั้นต่ำมากกว่ากรอบสูงสุด');
+ if(!(c.rate>0))w.push('อัตราแลกเปลี่ยนต้องมากกว่า 0');
+ if(keys.some(k=>typeof DEF[k]==='number'&&Number.isNaN(c[k])))w.push('ยังมีช่องตัวเลขที่ว่างอยู่');
+ return w;
+}
+function calc(){
+ const c=read(),g=gridCalc(c);const per=Math.round(30/Math.max(1,c.dcaEvery));
+ const mx=Math.max(1,Math.floor(c.gridCap/c.N/10.01));
+ $('#gridCalc').innerHTML=`<div>ใช้ ${c.slots} เหรียญพร้อมกัน เงินต่อเหรียญ <b>${(c.gridCap/(c.slots||1)).toFixed(2)} บาท</b> · ทุนนี้ใช้ได้สูงสุด ${mx} เหรียญก่อนเงินต่อขั้นต่ำกว่าขั้นต่ำของ Bitkub</div><div>แต่ละขั้นห่างกัน <b>${g.step.toFixed(2)}%</b> · เงินต่อขั้น <b>${g.q.toFixed(2)} บาท</b></div><div>กำไรต่อรอบซื้อขายหลังหักค่าธรรมเนียม ≈ <b>${g.profit.toFixed(2)} บาท</b></div><div>ตัวอย่างกรอบ ADA: ตัดขาดทุนที่ ${price(g.S)} บาท หรือเมื่อ grid ขาดทุน ${(c.gridCap*c.gridLoss/100).toFixed(2)} บาท</div>`;
+ $('#dcaCalc').innerHTML=`<div>ประมาณ <b>${per} ครั้งต่อเดือน</b> ครั้งละ ${(c.dcaBase*0.5).toFixed(2)} ถึง ${(c.dcaBase*2).toFixed(2)} บาท</div><div>ยอดปกติทั้งเดือน ≈ ${(per*c.dcaBase).toFixed(2)} บาท งบ ${c.dcaMonth} บาท</div>`;
+ $('#cfgMsg').innerHTML=problems(c).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
+}
+$('#cfgForm').addEventListener('input',e=>{calc();if(e.target.name==='theme'||e.target.name==='accent')applyLook(read())});
+$('#cfgForm').addEventListener('submit',e=>{e.preventDefault();const c=read();if(problems(c).length){calc();toast('ยังบันทึกไม่ได้ แก้ข้อที่เตือนก่อน');return}cfg=c;saveCfg();applyLook(cfg);render();toast('บันทึกแล้ว')});
+$('#undoBtn').onclick=()=>{fill(cfg);applyLook(cfg);toast('กลับไปใช้ค่าที่บันทึกไว้')};
+$('#resetBtn').onclick=()=>{fill(DEF);applyLook(DEF);toast('ใส่ค่าเริ่มต้นแล้ว กดบันทึกเพื่อใช้')};
+$('#snav').addEventListener('click',e=>{const id=e.target.dataset.go;if(id)document.getElementById(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+
+/* actions */
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)};
+function closeDrops(){$$('.drop').forEach(d=>d.classList.remove('show'));$('#bellBtn').setAttribute('aria-expanded','false');$('#avBtn').setAttribute('aria-expanded','false')}
+$('#bellBtn').onclick=e=>{e.stopPropagation();const d=$('#bellDrop'),o=!d.classList.contains('show');closeDrops();if(o){d.classList.add('show');$('#bellBtn').setAttribute('aria-expanded','true')}};
+$('#avBtn').onclick=e=>{e.stopPropagation();const d=$('#avDrop'),o=!d.classList.contains('show');closeDrops();if(o){d.classList.add('show');$('#avBtn').setAttribute('aria-expanded','true')}};
+$$('.drop').forEach(d=>d.addEventListener('click',e=>e.stopPropagation()));
+document.addEventListener('click',closeDrops);
+$('#dropAll').onclick=closeDrops;$('#avDrop a').onclick=closeDrops;
+$('#dropRead').onclick=()=>{alerts.forEach(a=>a.read=true);alertView()};
+$('#readAll').onclick=()=>{alerts.forEach(a=>a.read=true);alertView()};
+$('#killBtn').onclick=()=>{if(killed){killed=false;alerts.unshift({h:0,k:'nRisk',t:'คุณเปิดบอทอีกครั้ง',read:true});render();toast('บอทกลับมาทำงาน')}else{$('#killDlg').classList.add('show');$('#killYes').focus()}};
+$('#killNo').onclick=()=>{$('#killDlg').classList.remove('show');$('#killBtn').focus()};
+$('#killYes').onclick=()=>{killed=true;$('#killDlg').classList.remove('show');alerts.unshift({h:0,k:'nRisk',t:'คุณกดหยุดบอท ยกเลิกคำสั่งที่ค้าง 6 รายการ (จำลอง)',read:false});render();toast('หยุดบอทแล้ว')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#killDlg').classList.remove('show');closeDrops()}});
+$('#props').addEventListener('click',e=>{const ok=e.target.dataset.ok,no=e.target.dataset.no;if(ok){const p=props.find(x=>x.id===ok);pstate[ok]='ok';cfg={...cfg,[p.key]:p.to};saveCfg();fill(cfg);alerts.unshift({h:0,k:'nAi',t:'คุณอนุมัติ: '+p.title,read:true});render();toast('ใช้ค่าใหม่แล้ว')}else if(no){pstate[no]='no';aiView()}});
+$('#gcoin').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;if(c){gsel=c;gridView()}});
+$('#fStrat').onchange=orderView;$('#fText').oninput=orderView;
+
+/* routing */
+const views={overview:'ภาพรวม',grid:'Grid',dca:'DCA',scan:'สแกนเหรียญ',orders:'คำสั่งซื้อขาย',ai:'สรุปจาก AI',alerts:'แจ้งเตือน',config:'ตั้งค่า'};
+function route(){const h=location.hash.slice(1);const v=h in views?h:'overview';$$('section').forEach(s=>s.classList.toggle('cur',s.id===v));$$('aside nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+v));$('#pageTitle').textContent=views[v];if(v==='overview')drawEq();if(v==='grid')drawPrice()}
+addEventListener('hashchange',()=>{closeDrops();route();scrollTo(0,0)});
+const ro=new ResizeObserver(()=>drawAll());
+ro.observe($('main'));
+
+/* keep state across reloads (no passwords) */
+const H=self.claude?.hot;
+H?.snapshot?.(()=>({draft:read(),pstate,killed,loggedIn,user,eqDays,gsel,email:$('#l-email').value,read:alerts.map(a=>a.read),n:alerts.length}));
+const start=d=>{
+ d=d||{};
+ if(d.pstate)pstate=d.pstate;
+ if(typeof d.killed==='boolean')killed=d.killed;
+ if(Array.isArray(d.read)&&d.n===alerts.length)d.read.forEach((r,i)=>{if(alerts[i])alerts[i].read=r});
+ if(d.eqDays){eqDays=d.eqDays;$$('#eqRange button').forEach(b=>b.classList.toggle('on',+b.dataset.r===eqDays))}
+ if(d.email)$('#l-email').value=d.email;
+ if(d.gsel&&GC[d.gsel])gsel=d.gsel;
+ applyLook(cfg);fill(cfg);
+ if(d.draft){fill({...cfg,...d.draft});applyLook({...cfg,...d.draft})}
+ loginArt();
+ if(d.loggedIn){loggedIn=true;user=d.user||'';showApp()}else showLogin();
+};
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
