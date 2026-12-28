@@ -209,11 +209,17 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
       <div><h2>เข้าสู่ระบบ</h2><p class="mute">ใช้บัญชีเดียวกับที่ตั้งไว้ใน Supabase Auth</p></div>
       <label>อีเมล<input id="l-email" type="email" autocomplete="username" placeholder="you@example.com"></label>
       <label class="pw">รหัสผ่าน<input id="l-pass" type="password" autocomplete="current-password" placeholder="อย่างน้อย 8 ตัวอักษร"><button type="button" class="icon" id="l-eye" aria-label="แสดงรหัสผ่าน" data-icon="eye"></button></label>
+      <details id="l-conn"><summary>เชื่อมต่อโปรเจกต์ Supabase (ใส่ครั้งแรกครั้งเดียว)</summary>
+        <label>ที่อยู่โปรเจกต์<input id="l-url" type="url" autocomplete="off" placeholder="https://xxxx.supabase.co"></label>
+        <label>anon key<input id="l-key" type="text" autocomplete="off" spellcheck="false" placeholder="eyJ... หรือ sb_publishable_..."></label>
+        <p class="small">ดูได้ที่ Supabase → Project Settings → API Keys เป็นคีย์สาธารณะ ใส่ในหน้าเว็บได้ ข้อมูลยังเห็นเฉพาะบัญชีเจ้าของ เก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+      </details>
       <label class="chk"><input id="l-remember" type="checkbox" checked> จำการเข้าสู่ระบบในเครื่องนี้</label>
       <div id="l-msg" class="msg" style="display:none"></div>
       <button type="submit" class="pri">เข้าสู่ระบบ</button>
       <button type="button" id="l-magic">ส่งลิงก์เข้าสู่ระบบทางอีเมลแทน</button>
-      <p class="small">หน้านี้เป็นตัวอย่าง ใส่อีเมลรูปแบบใดก็ได้และรหัสผ่าน 8 ตัวขึ้นไปเพื่อเข้าดู ระบบไม่ได้ตรวจหรือเก็บรหัสผ่าน ตัวจริงจะตรวจผ่าน Supabase Auth</p>
+      <button type="button" id="l-demo">ดูตัวอย่าง (ข้อมูลจำลอง)</button>
+      <p class="small">ใช้อีเมลและรหัสผ่านที่สร้างไว้ใน Supabase → Authentication → Users หน้านี้ไม่เก็บรหัสผ่าน</p>
     </form>
   </div>
 </div>
@@ -474,6 +480,7 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="config.js" onerror="void 0"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -549,8 +556,8 @@ const quota={
  gh:[{n:'GitHub Actions เดือนนี้',u:46,l:2000,unit:'นาที',d:0,note:'ราว $0.28 จากเครดิตฟรี $12 ต่อเดือน'},{n:'พื้นที่ artifact และ packages',u:12,l:500,unit:'MB',d:0}]};
 let pstate={},killed=false,loggedIn=false,user='',eqDays=30;
 
-const gridCalc=(c,g=GC.ADA)=>{const r=Math.pow(g.U/g.L,1/c.N);const q=c.gridCap/(c.slots||1)/c.N;return{r,q,step:(r-1)*100,profit:q*(r*(1-F)**2-1),S:g.L*(1-c.s/100)}};
-const levels=(g=GC.ADA)=>{const {r,q}=gridCalc(cfg,g);const cur=g.pr.at(-1);const P=[];for(let i=0;i<=cfg.N;i++)P.push(g.L*r**i);let hi=-1;P.forEach((p,i)=>{if(p<cur)hi=i});return P.map((p,i)=>({i,p,q,st:!g.live?'idle':i<hi?'buy':i===hi?'hold':i===hi+1?'sell':'idle'}))};
+const gridCalc=(c,g=GC[gsel])=>{const r=Math.pow(g.U/g.L,1/c.N);const q=c.gridCap/(c.slots||1)/c.N;return{r,q,step:(r-1)*100,profit:q*(r*(1-F)**2-1),S:g.L*(1-c.s/100)}};
+const levels=(g=GC[gsel])=>{if(g&&g.lv)return g.lv;const {r,q}=gridCalc(cfg,g);const cur=g.pr.at(-1);const P=[];for(let i=0;i<=cfg.N;i++)P.push(g.L*r**i);let hi=-1;P.forEach((p,i)=>{if(p<cur)hi=i});return P.map((p,i)=>({i,p,q,st:!g.live?'idle':i<hi?'buy':i===hi?'hold':i===hi+1?'sell':'idle'}))};
 const spark=(vals,col)=>{const lo=Math.min(...vals),hi=Math.max(...vals)||1;const pts=vals.map((v,i)=>`${i/(vals.length-1)*100},${30-(v-lo)/((hi-lo)||1)*26-2}`).join(' ');return`<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
 
 /* theme */
@@ -666,7 +673,7 @@ function scanView(){
 function orderView(){
  const sg=$('#fStrat').value,t=$('#fText').value.trim().toLowerCase();
  const rows=orders.filter(o=>(sg==='all'||o.sg===sg)&&(!t||(o.c+' '+o.why+' '+o.st).toLowerCase().includes(t)));
- $('#orderRows').innerHTML=rows.length?rows.map(o=>`<tr><td style="white-space:nowrap">${esc(hoursAgo(o.h))}</td><td>${coin(o.c)}</td><td>${sideTag(o)}</td><td class="n">${o.p?'฿'+esc(price(o.p)):''}</td><td class="n">${o.thb?esc(money(o.thb)):''}</td><td>${esc(o.st)}${o.st?' <span class="small">(จำลอง)</span>':''}</td><td class="why">${esc(o.why)}</td></tr>`).join(''):'<tr><td colspan="7" class="why">ไม่พบคำสั่งที่ตรงกับตัวกรอง</td></tr>';
+ $('#orderRows').innerHTML=rows.length?rows.map(o=>`<tr><td style="white-space:nowrap">${esc(hoursAgo(o.h))}</td><td>${coin(o.c)}</td><td>${sideTag(o)}</td><td class="n">${o.p?'฿'+esc(price(o.p)):''}</td><td class="n">${o.thb?esc(money(o.thb)):''}</td><td>${esc(o.st)}${o.st&&o.paper!==false?' <span class="small">(จำลอง)</span>':''}</td><td class="why">${esc(o.why)}</td></tr>`).join(''):'<tr><td colspan="7" class="why">ไม่พบคำสั่งที่ตรงกับตัวกรอง</td></tr>';
 }
 function aiView(){
  const d=eq.at(-2)-eq.at(-3);
@@ -686,11 +693,12 @@ function quotaView(){
  const max=[...quota.supa,...quota.gh].reduce((m,x)=>Math.max(m,x.u/x.l*100),0);
  const ok=max<cfg.quotaWarn;
  const badge=`<span class="ok ${ok?'up':'down'}">${icon(ok?'check':'alert')}${ok?'ยังไม่เกินโควตา':'ใกล้เต็มโควตา'}</span>`;
- $('#quota').innerHTML=`<div><div class="qhead"><b>Supabase แพ็กฟรี</b>${badge}</div>${quota.supa.map(row).join('')}${meter('ไม่มีความเคลื่อนไหว (โปรเจกต์พักที่ 7 วัน)',0.0014,7,'2 นาที / 7 วัน')}</div><div><div class="qhead"><b>GitHub แพ็กฟรี</b>${badge}</div>${quota.gh.map(row).join('')}<p class="small">repo ส่วนตัว ถ้าเป็น repo สาธารณะ Actions ไม่นับนาที</p></div>`;
+ $('#quota').innerHTML=`<div><div class="qhead"><b>Supabase แพ็กฟรี</b>${badge}</div>${quota.supa.map(row).join('')}${(LIVE?meter('ไม่มีความเคลื่อนไหว (โปรเจกต์พักที่ 7 วัน)',KX.runs[0]?(Date.now()-Date.parse(KX.runs[0].started_at))/864e5:7,7,(KX.runs[0]?fmtAgo(KX.runs[0].started_at):'ยังไม่เคยรัน')+' / 7 วัน'):meter('ไม่มีความเคลื่อนไหว (โปรเจกต์พักที่ 7 วัน)',0.0014,7,'2 นาที / 7 วัน'))}</div><div><div class="qhead"><b>GitHub แพ็กฟรี</b>${badge}</div>${quota.gh.map(row).join('')}<p class="small">repo ส่วนตัว ถ้าเป็น repo สาธารณะ Actions ไม่นับนาที</p></div>`;
  $('#sideQuota').textContent=ok?'โควตาฟรีปกติ':'โควตาฟรีใกล้เต็ม';
  $('#sideQuotaSub').textContent=`ใช้มากสุด ${max.toFixed(0)}% เตือนที่ ${cfg.quotaWarn}%`;
 }
 function header(){
+ {const dm=document.querySelector('.demo');if(dm)dm.style.display=LIVE?'none':''}
  const mp=$('#modePill');mp.lastChild.textContent=cfg.mode==='paper'?'โหมดจำลอง':'เงินจริง';
  const rp=$('#runPill');rp.lastChild.textContent=killed?'หยุดอยู่':'กำลังทำงาน';rp.className='pill '+(killed?'off':'on');
  const kb=$('#killBtn');kb.lastChild.textContent=killed?'เปิดบอทอีกครั้ง':'หยุดบอท';kb.className=killed?'pri':'bad';
@@ -709,10 +717,19 @@ function showLogin(){loggedIn=false;$('#login').classList.remove('hide');$('#app
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const m=$('#l-email').value.trim(),p=$('#l-pass').value;const msg=$('#l-msg');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){msg.textContent='อีเมลยังไม่ถูกรูปแบบ';msg.style.display='block';return}
  if(p.length<8){msg.textContent='รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร';msg.style.display='block';return}
- msg.style.display='none';$('#l-pass').value='';user=m;loggedIn=true;showApp();toast('เข้าสู่ระบบแล้ว (ตัวอย่าง)')});
-$('#l-magic').onclick=()=>{const m=$('#l-email').value.trim();const msg=$('#l-msg');msg.style.display='block';msg.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'ตัวอย่าง: ตัวจริงจะส่งลิงก์เข้าสู่ระบบไปที่อีเมลนี้ผ่าน Supabase Auth หน้านี้ไม่ได้ส่งอะไรออกไป':'ใส่อีเมลก่อน แล้วจึงขอลิงก์'};
+ msg.style.display='none';
+ if(SITE_OK){try{localStorage.setItem(LKEY,JSON.stringify({remember:$('#l-remember').checked}))}catch(e){}sb=null;$('#l-pass').value='';liveLogin(m,p);return}
+ const url=($('#l-url')?.value||'').trim().replace(/\/+$/,''),key=($('#l-key')?.value||'').trim();
+ if(url||key){
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)){msg.textContent='ที่อยู่โปรเจกต์ต้องเป็นแบบ https://xxxx.supabase.co';msg.style.display='block';return}
+  if(key.length<20){msg.textContent='anon key สั้นเกินไป ลองคัดลอกใหม่';msg.style.display='block';return}
+  try{localStorage.setItem(LKEY,JSON.stringify({url,key,remember:$('#l-remember').checked}))}catch(e){}
+  sb=null;$('#l-pass').value='';liveLogin(m,p);return}
+ msg.textContent='ใส่ที่อยู่โปรเจกต์และ anon key ก่อน หรือกด "ดูตัวอย่าง" เพื่อดูด้วยข้อมูลจำลอง';msg.style.display='block'});
+$('#l-demo').onclick=()=>{LIVE=false;$('#l-pass').value='';user=$('#l-email').value.trim()||'demo';loggedIn=true;showApp();toast('เปิดดูด้วยข้อมูลจำลอง')};
+$('#l-magic').onclick=async()=>{const c0=conn();if(c0.url&&c0.key&&/^https?:/.test(location.protocol)){const m=$('#l-email').value.trim();const msg=$('#l-msg');msg.style.display='block';try{await sbClient();const {error}=await sb.auth.signInWithOtp({email:m,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});msg.textContent=error?'ส่งลิงก์ไม่สำเร็จ: '+error.message:'ส่งลิงก์ไปที่อีเมลแล้ว เปิดลิงก์บนเครื่องนี้เพื่อเข้าสู่ระบบ'}catch(e){msg.textContent=e.message}return}const m=$('#l-email').value.trim();const msg=$('#l-msg');msg.style.display='block';msg.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'ตัวอย่าง: ตัวจริงจะส่งลิงก์เข้าสู่ระบบไปที่อีเมลนี้ผ่าน Supabase Auth หน้านี้ไม่ได้ส่งอะไรออกไป':'ใส่อีเมลก่อน แล้วจึงขอลิงก์'};
 $('#l-eye').onclick=()=>{const p=$('#l-pass');p.type=p.type==='password'?'text':'password';$('#l-eye').setAttribute('aria-label',p.type==='password'?'แสดงรหัสผ่าน':'ซ่อนรหัสผ่าน')};
-$('#logout').onclick=()=>{closeDrops();showLogin();toast('ออกจากระบบแล้ว')};
+$('#logout').onclick=async()=>{closeDrops();clearInterval(liveTimer);if(LIVE&&sb){try{await sb.auth.signOut()}catch(e){}}LIVE=false;showLogin();toast('ออกจากระบบแล้ว')};
 
 /* settings form */
 const keys=Object.keys(DEF).filter(k=>!['mode','theme','accent'].includes(k));
@@ -740,7 +757,8 @@ function calc(){
  $('#cfgMsg').innerHTML=problems(c).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
 }
 $('#cfgForm').addEventListener('input',e=>{calc();if(e.target.name==='theme'||e.target.name==='accent')applyLook(read())});
-$('#cfgForm').addEventListener('submit',e=>{e.preventDefault();const c=read();if(problems(c).length){calc();toast('ยังบันทึกไม่ได้ แก้ข้อที่เตือนก่อน');return}cfg=c;saveCfg();applyLook(cfg);render();toast('บันทึกแล้ว')});
+$('#cfgForm').addEventListener('submit',async e=>{e.preventDefault();const c=read();if(problems(c).length){calc();toast('ยังบันทึกไม่ได้ แก้ข้อที่เตือนก่อน');return}
+ if(LIVE){if(await liveSave(c)){saveCfg();applyLook(cfg);render();route();toast('บันทึกแล้ว บอทใช้ค่าใหม่รอบถัดไป')}return}cfg=c;saveCfg();applyLook(cfg);render();toast('บันทึกแล้ว')});
 $('#undoBtn').onclick=()=>{fill(cfg);applyLook(cfg);toast('กลับไปใช้ค่าที่บันทึกไว้')};
 $('#resetBtn').onclick=()=>{fill(DEF);applyLook(DEF);toast('ใส่ค่าเริ่มต้นแล้ว กดบันทึกเพื่อใช้')};
 $('#snav').addEventListener('click',e=>{const id=e.target.dataset.go;if(id)document.getElementById(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
@@ -753,13 +771,13 @@ $('#avBtn').onclick=e=>{e.stopPropagation();const d=$('#avDrop'),o=!d.classList.
 $$('.drop').forEach(d=>d.addEventListener('click',e=>e.stopPropagation()));
 document.addEventListener('click',closeDrops);
 $('#dropAll').onclick=closeDrops;$('#avDrop a').onclick=closeDrops;
-$('#dropRead').onclick=()=>{alerts.forEach(a=>a.read=true);alertView()};
-$('#readAll').onclick=()=>{alerts.forEach(a=>a.read=true);alertView()};
-$('#killBtn').onclick=()=>{if(killed){killed=false;alerts.unshift({h:0,k:'nRisk',t:'คุณเปิดบอทอีกครั้ง',read:true});render();toast('บอทกลับมาทำงาน')}else{$('#killDlg').classList.add('show');$('#killYes').focus()}};
+$('#dropRead').onclick=()=>{if(LIVE){liveRead();return}alerts.forEach(a=>a.read=true);alertView()};
+$('#readAll').onclick=()=>{if(LIVE){liveRead();return}alerts.forEach(a=>a.read=true);alertView()};
+$('#killBtn').onclick=()=>{if(LIVE&&killed){liveKill(false);return}if(killed){killed=false;alerts.unshift({h:0,k:'nRisk',t:'คุณเปิดบอทอีกครั้ง',read:true});render();toast('บอทกลับมาทำงาน')}else{$('#killDlg').classList.add('show');$('#killYes').focus()}};
 $('#killNo').onclick=()=>{$('#killDlg').classList.remove('show');$('#killBtn').focus()};
-$('#killYes').onclick=()=>{killed=true;$('#killDlg').classList.remove('show');alerts.unshift({h:0,k:'nRisk',t:'คุณกดหยุดบอท ยกเลิกคำสั่งที่ค้าง 6 รายการ (จำลอง)',read:false});render();toast('หยุดบอทแล้ว')};
+$('#killYes').onclick=()=>{if(LIVE){$('#killDlg').classList.remove('show');liveKill(true);return}killed=true;$('#killDlg').classList.remove('show');alerts.unshift({h:0,k:'nRisk',t:'คุณกดหยุดบอท ยกเลิกคำสั่งที่ค้าง 6 รายการ (จำลอง)',read:false});render();toast('หยุดบอทแล้ว')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#killDlg').classList.remove('show');closeDrops()}});
-$('#props').addEventListener('click',e=>{const ok=e.target.dataset.ok,no=e.target.dataset.no;if(ok){const p=props.find(x=>x.id===ok);pstate[ok]='ok';cfg={...cfg,[p.key]:p.to};saveCfg();fill(cfg);alerts.unshift({h:0,k:'nAi',t:'คุณอนุมัติ: '+p.title,read:true});render();toast('ใช้ค่าใหม่แล้ว')}else if(no){pstate[no]='no';aiView()}});
+$('#props').addEventListener('click',e=>{const ok=e.target.dataset.ok,no=e.target.dataset.no;if(LIVE&&(ok||no)){const p=props.find(x=>x.id===(ok||no));if(p)liveDecide(p,!!ok);return}if(ok){const p=props.find(x=>x.id===ok);pstate[ok]='ok';cfg={...cfg,[p.key]:p.to};saveCfg();fill(cfg);alerts.unshift({h:0,k:'nAi',t:'คุณอนุมัติ: '+p.title,read:true});render();toast('ใช้ค่าใหม่แล้ว')}else if(no){pstate[no]='no';aiView()}});
 $('#gcoin').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;if(c){gsel=c;gridView()}});
 $('#fStrat').onchange=orderView;$('#fText').oninput=orderView;
 
@@ -769,6 +787,197 @@ function route(){const h=location.hash.slice(1);const v=h in views?h:'overview';
 addEventListener('hashchange',()=>{closeDrops();route();scrollTo(0,0)});
 const ro=new ResizeObserver(()=>drawAll());
 ro.observe($('main'));
+
+
+/* ===== live data (Supabase) =====
+   The URL and anon key are public by design: the database only shows rows to the signed-in owner
+   (row level security). No Bitkub key, service key or password is ever stored by this page. */
+const LKEY='bitkub-bot-conn';
+/* The connection comes from config.js next to this file (see config.js). Without it, the sign-in page asks for it. */
+const SITE_URL=String(window.BOT_CONFIG?.url||'').trim().replace(/\/+$/,'');
+const SITE_KEY=String(window.BOT_CONFIG?.key||'').trim();
+const SITE_OK=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SITE_URL)&&SITE_KEY.length>20&&!/PASTE/.test(SITE_KEY)&&!/service_role|sb_secret_/.test(SITE_KEY+atobSafe(SITE_KEY));
+function atobSafe(k){try{return atob(k.split('.')[1]||'')}catch(e){return''}}
+let LIVE=false,sb=null,KX=null,liveTimer=null,botRow=null;
+const conn=()=>{let c={};try{c=JSON.parse(localStorage.getItem(LKEY)||'null')||{}}catch(e){}if(SITE_OK)return{url:SITE_URL,key:SITE_KEY,remember:c.remember!==false};return c};
+const C2D={total:'total_thb',gridCap:'grid_cap_thb',dcaMonth:'dca_month_thb',maxOrder:'max_order_thb',dailyLoss:'daily_loss_pct',maxDD:'max_drawdown_pct',N:'levels',slots:'slots',rangeDays:'range_days',minStep:'min_step_pct',s:'stop_below_pct',gridLoss:'grid_loss_pct',cool:'cooldown_hours',dcaEvery:'dca_every_days',dcaBase:'dca_base_thb',k:'dca_k',ma:'ma_days',coinMax:'coin_max_pct',minVol:'min_vol_mthb',maxSpread:'max_spread_pct',minAge:'min_age_days',wMin:'range_min_pct',wMax:'range_max_pct',trendMax:'trend_max_pct',aiMax:'ai_max_change_pct',quotaWarn:'quota_warn_pct'};
+const NK={fill:'nFill',risk:'nRisk',ai:'nAi',scan:'nScan',quota:'nQuota',heartbeat:'nRisk'};
+const AIF={levels:'N',stop_below_pct:'s',grid_loss_pct:'gridLoss',range_days:'rangeDays',dca_k:'k',dca_base_thb:'dcaBase',trend_max_pct:'trendMax',range_min_pct:'wMin',range_max_pct:'wMax'};
+const AIN={levels:'จำนวนช่อง grid',stop_below_pct:'ระยะตัดขาดทุนใต้ขอบล่าง (%)',grid_loss_pct:'เพดานขาดทุนของ grid (%)',range_days:'จำนวนวันที่ใช้หากรอบ',dca_k:'ความแรงของการซื้อเพิ่มตอนถูก',dca_base_thb:'ยอด DCA ปกติ (บาท)',trend_max_pct:'เทรนด์สูงสุดที่รับได้ (%)',range_min_pct:'กรอบแคบสุด (%)',range_max_pct:'กรอบกว้างสุด (%)'};
+const STT={filled:'ได้ของ',open:'รอ',partial:'ได้บางส่วน',cancelled:'ยกเลิก',rejected:'ไม่ผ่าน',new:'กำลังส่ง',error:'ผิดพลาด'};
+const hAgo=t=>(now.getTime()-Date.parse(t))/3600e3;
+const set=(arr,items)=>{arr.length=0;arr.push(...items)};
+const base=s=>String(s).split('_')[0];
+const fmtAgo=t=>{if(!t)return'ยังไม่มี';const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?'เมื่อกี้':m<60?`${m} นาทีที่แล้ว`:m<1440?`${Math.round(m/60)} ชั่วโมงที่แล้ว`:`${Math.round(m/1440)} วันที่แล้ว`};
+
+async function sbClient(){
+ if(sb)return sb;
+ const c=conn();if(!c.url||!c.key)throw new Error('ยังไม่ได้ใส่ที่อยู่โปรเจกต์และ anon key');
+ const {createClient}=window.__sbCreate?{createClient:window.__sbCreate}:await import('https://esm.sh/@supabase/supabase-js@2');
+ sb=createClient(c.url,c.key,{auth:{persistSession:true,storage:c.remember===false?sessionStorage:localStorage}});
+ return sb;
+}
+
+async function loadLive(){
+ const q=sb;
+ const [cf,gr,od,dh,dp,cs,nt,ar,ap,br,qu]=await Promise.all([
+  q.from('bot_config').select('*').eq('id',1).single(),
+  q.from('grids').select('*').order('created_at',{ascending:false}).limit(8),
+  q.from('orders').select('*').order('created_at',{ascending:false}).limit(200),
+  q.from('dca_holdings').select('*'),
+  q.from('daily_pnl').select('*').order('day',{ascending:true}).limit(90),
+  q.from('coin_scores').select('*').order('day',{ascending:false}).limit(120),
+  q.from('notifications').select('*').order('at',{ascending:false}).limit(50),
+  q.from('ai_reviews').select('*').order('day',{ascending:false}).limit(1),
+  q.from('ai_proposals').select('*').order('id',{ascending:false}).limit(20),
+  q.from('bot_runs').select('fn,started_at,ok,note').order('started_at',{ascending:false}).limit(40),
+  q.rpc('quota_usage')]);
+ const bad=[cf,gr,od,dh,dp,cs,nt,ar,ap,br].find(r=>r.error);
+ if(cf.error&&(cf.error.code==='PGRST116'||/JSON object requested/i.test(cf.error.message)))throw new Error('บัญชีนี้ยังไม่ได้ตั้งเป็นเจ้าของบอท รันคำสั่ง insert into app_owner ในขั้น 5 ของคู่มือก่อน');
+ if(bad)throw new Error(/permission denied/i.test(bad.error.message)?'ฐานข้อมูลยังไม่ให้สิทธิ์อ่านตาราง รันคำสั่ง grant ชุดล่าสุดใน SQL Editor ก่อน':bad.error.message);
+ botRow=cf.data;const r=cf.data,d=r.display||{},n=r.notify||{};
+ // settings
+ Object.entries(C2D).forEach(([k,col])=>{if(r[col]!==undefined&&r[col]!==null)cfg[k]=Number(r[col])});
+ cfg.mode=r.mode==='live'&&r.live_unlocked?'live':'paper';cfg.aiOn=!!r.ai_enabled;
+ cfg.nFill=n.fill!==false;cfg.nRisk=n.risk!==false;cfg.nAi=n.ai!==false;cfg.nScan=!!n.scan;cfg.nQuota=n.quota!==false;
+ if(d.theme)cfg.theme=d.theme;if(d.accent)cfg.accent=d.accent;if(d.currency)cfg.cur=d.currency;if(d.usd_rate)cfg.rate=Number(d.usd_rate);
+ cfg.dcaTime='09:00';cfg.aiTime='00:20';
+ killed=!r.trading_enabled;
+ // latest prices from snapshots
+ const syms=[...new Set([...(gr.data||[]).map(g=>g.symbol),...(dh.data||[]).map(h=>h.coin+'_THB')])];
+ const since=new Date(Date.now()-72*3600e3).toISOString();
+ const snaps={};
+ if(syms.length){const {data:ps}=await q.from('price_snapshots').select('symbol,at,last').in('symbol',syms).gte('at',since).order('at',{ascending:true}).limit(5000);
+  (ps||[]).forEach(p=>{(snaps[p.symbol]=snaps[p.symbol]||[]).push(Number(p.last))})}
+ const lastP=s=>{const a=snaps[s];return a&&a.length?a[a.length-1]:null};
+ // orders
+ const ords=(od.data||[]).map(o=>({h:hAgo(o.created_at),c:base(o.symbol),side:o.side,p:Number(o.rate)||0,
+  thb:o.side==='buy'?Number(o.amount):(Number(o.receive)||Number(o.amount)*(Number(o.rate)||lastP(o.symbol)||0)),
+  st:STT[o.status]||o.status,sg:o.strategy,why:o.reason+(o.error?' ('+o.error+')':''),cut:o.strategy==='grid'&&o.side==='sell'&&o.level_index===null,paper:o.mode==='paper',raw:o}));
+ set(orders,ords);
+ // grids
+ Object.keys(GC).forEach(k=>delete GC[k]);
+ (gr.data||[]).forEach(g=>{const sym=base(g.symbol);if(GC[sym])return;
+  const lv0=g.levels||[];const pr0=(snaps[g.symbol]||[]);const step=Math.max(1,Math.ceil(pr0.length/72));
+  let pr1=pr0.filter((_,i)=>i%step===0||i===pr0.length-1);if(pr1.length<2)pr1=[Number(g.lower),Number(g.upper)].map(()=>pr0.at(-1)||Number(g.lower));
+  const lv=lv0.map(l=>({i:l.i,p:Number(l.price),q:cfg.gridCap/(cfg.slots||1)/Math.max(1,lv0.length-1),st:l.state==='buy_open'?'buy':(l.state==='holding'||l.state==='sell_open')?'hold':'idle',qty:Number(l.qty||0)}));
+  lv.forEach((l,i)=>{if(l.st==='hold'&&lv[i+1]&&lv[i+1].st==='idle')lv[i+1].st='sell'});
+  const mine=ords.filter(o=>o.raw.grid_id===g.id&&o.raw.status==='filled');
+  const live=g.status==='running';
+  GC[sym]={L:Number(g.lower),U:Number(g.upper),pr:pr1,lv,live,pnl:Number(g.realized_thb),rounds:g.rounds,buys:mine.filter(o=>o.side==='buy').length,
+   days:Math.max(1,Math.round(hAgo(g.created_at)/24)),note:live?'กำลังใช้':g.status==='cooldown'?'ตัดขาดทุนแล้ว พักอยู่':'ปิดแล้ว',held:lv.reduce((a,l)=>a+l.qty,0)*(lastP(g.symbol)||0),why:g.pick_reason};
+ });
+ if(!Object.keys(GC).length)GC['ยังไม่มี']={L:1,U:1.0001,pr:[1,1],lv:[],live:false,pnl:0,rounds:0,buys:0,days:0,note:'ยังไม่มีเหรียญผ่านเกณฑ์',held:0};
+ if(!GC[gsel])gsel=Object.keys(GC).find(k=>GC[k].live)||Object.keys(GC)[0];
+ // DCA
+ set(dcaHold,(dh.data||[]).map(h=>({c:h.coin,cost:Number(h.cost_thb),val:Number(h.qty)*(lastP(h.coin+'_THB')||0)||Number(h.cost_thb)})));
+ set(dcaBuys,ords.filter(o=>o.sg==='dca'&&o.raw.status==='filled').slice(0,10).reverse().map(o=>({d:Math.round(o.h/24),c:o.c,thb:o.thb,why:o.why})));
+ // equity
+ const days=(dp.data||[]).map(x=>Number(x.end_equity_thb??x.start_equity_thb));
+ set(eq,days.length>=2?days:[cfg.total,days[0]??cfg.total]);
+ // scan (latest day)
+ const sd=(cs.data||[]).filter(x=>x.kind==='grid');const d0=sd[0]?.day;
+ KX={scan:sd.filter(x=>x.day===d0).sort((a,b)=>Number(b.pass)-Number(a.pass)||b.score-a.score),scanDay:d0,
+  runs:br.data||[],ai:(ar.data||[])[0]||null,quota:qu.data||null,
+  rounds7:ords.filter(o=>o.sg==='grid'&&o.side==='sell'&&!o.cut&&o.raw.status==='filled'&&o.h<=168).length,
+  fees:ords.reduce((a,o)=>a+Number(o.raw.fee_thb||0),0)};
+ // alerts
+ alerts=(nt.data||[]).map(a=>({id:a.id,h:hAgo(a.at),k:NK[a.kind]||'nRisk',t:a.text,read:a.read}));
+ // AI proposals
+ pstate={};set(props,(ap.data||[]).filter(p=>p.status!=='expired').map(p=>{if(p.status!=='pending')pstate['p'+p.id]=p.status==='approved'?'ok':'no';
+  return{id:'p'+p.id,dbid:p.id,key:AIF[p.field],to:Number(p.proposed_value),title:`ปรับ${AIN[p.field]||p.field} จาก ${Number(p.current_value)} เป็น ${Number(p.proposed_value)}`,why:p.why}}));
+ // quota
+ if(KX.quota){quota.supa[0].u=Number(KX.quota.db_bytes)/1048576;quota.supa[1].u=Number(KX.quota.fn_calls_month);
+  const day=now.getDate(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();quota.supa[1].p=Math.round(quota.supa[1].u/day*dim);
+  quota.supa.splice(2,quota.supa.length-2);quota.gh.length=0}
+}
+
+/* views that differ when the data is real */
+const _kpis=kpis;kpis=function(){
+ if(!LIVE)return _kpis();
+ const e=eq.at(-1),d=e-eq.at(-2),tot=e-eq[0];
+ const k=[['มูลค่าพอร์ต',money(e),`<em class="${cls(d)}">${esc(signed(d))} วันนี้</em>`,spark(eq,'var(--acc)')],['กำไรสะสม',signed(tot),`<em class="${cls(tot)}">${(tot/(eq[0]||1)*100).toFixed(2)}% จากทุน</em>`,spark(eq.map(v=>v-eq[0]),tot>=0?'var(--up)':'var(--down)')],['ไม้ที่ขายครบรอบ',String(KX.rounds7),`<em class="mute">ใน 7 วันล่าสุด</em>`,''],['ค่าธรรมเนียมที่จ่าย',money(KX.fees),`<em class="mute">0.25% ต่อไม้</em>`,'']];
+ $('#kpis').innerHTML=k.map(([a,b,c,s])=>`<div class="kpi"><span>${a}</span><strong>${esc(b)}</strong>${c}${s}</div>`).join('');
+};
+const _status=status;status=function(){
+ if(!LIVE)return _status();
+ const tick=KX.runs.find(x=>x.fn==='bot-tick');const bad=KX.runs.slice(0,5).filter(x=>x.ok===false).length;
+ const live=Object.entries(GC).filter(([,g])=>g.live).map(([k])=>k).join(', ')||'ยังไม่มี';
+ const r=[['โหมด',cfg.mode==='paper'?'จำลอง ไม่ใช้เงินจริง':'เงินจริง'],['บอท',killed?'หยุดอยู่':bad?`ทำงาน แต่ผิดพลาด ${bad} จาก 5 รอบล่าสุด`:'ตรวจราคาทุก 1 นาที'],['ตรวจล่าสุด',fmtAgo(tick?.started_at)],['เหรียญใน grid',live],['DCA ครั้งถัดไป',nextDca()+' 09:00 น.'],['AI สรุปครั้งถัดไป',cfg.aiOn?'คืนนี้ 00:20 น.':'ปิดอยู่']];
+ $('#status').innerHTML=r.map(([a,b])=>`<div><span>${a}</span><span>${esc(b)}</span></div>`).join('');
+};
+const _nextDca=nextDca;nextDca=function(){
+ if(!LIVE)return _nextDca();
+ const last=orders.find(o=>o.sg==='dca'&&o.raw.status==='filled');if(!last)return'วันนี้';
+ const left=Math.ceil(cfg.dcaEvery-last.h/24);return left<=0?'วันนี้':left===1?'พรุ่งนี้':`อีก ${left} วัน`;
+};
+const _alloc=alloc;alloc=function(){
+ if(!LIVE)return _alloc();
+ const gv=Object.values(GC).reduce((a,g)=>a+(g.held||0),0);const dv=dcaHold.reduce((a,b)=>a+b.val,0);const cash=Math.max(0,eq.at(-1)-gv-dv);
+ const parts=[['เงินสด (บาท)',cash,'var(--acc)'],['เหรียญใน grid',gv,'var(--up)'],['เหรียญ DCA',dv,'var(--warn)']];
+ const t=parts.reduce((a,b)=>a+b[1],0)||1;const C=2*Math.PI*46;let off=0;
+ $('#donut').innerHTML=`<circle cx="60" cy="60" r="46" fill="none" stroke="var(--panel2)" stroke-width="14"/>`+parts.map(p=>{const len=p[1]/t*C;const s=`<circle cx="60" cy="60" r="46" fill="none" stroke="${p[2]}" stroke-width="14" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('')+`<text x="60" y="57" text-anchor="middle" style="fill:var(--mute);font-size:9px">รวม</text><text x="60" y="72" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700">${esc(money(t,0))}</text>`;
+ $('#allocLeg').innerHTML=parts.map(p=>`<div><span><i style="background:${p[2]}"></i>${p[0]}</span><b>${esc(money(p[1]))}</b></div>`).join('');
+};
+const _scanView=scanView;scanView=function(){
+ if(!LIVE)return _scanView();
+ const rows=KX.scan;const best=rows.find(r=>r.pass);
+ $('#scanNote').textContent=rows.length?`ผลสแกนวันที่ ${KX.scanDay} ${best?'เหรียญที่ได้คะแนนสูงสุดคือ '+base(best.symbol):'ไม่มีเหรียญไหนผ่านทุกเงื่อนไข'} บอทเปลี่ยนเหรียญเมื่อ grid ไม่ได้ถือเหรียญอยู่ หรือหลังตัดขาดทุนเท่านั้น`:'ยังไม่มีผลสแกน บอทสแกนทุกวัน 06:10 น.';
+ $('#scanRows').innerHTML=rows.map(r=>`<tr><td>${coin(base(r.symbol))}</td><td class="n">—</td><td class="n">${Number(r.spread_pct??0).toFixed(2)}%</td><td class="n">${Number(r.width_pct??0).toFixed(1)}%</td><td class="n ${Number(r.trend_pct)>=0?'up':'down'}">${Number(r.trend_pct)>0?'+':''}${Number(r.trend_pct??0).toFixed(1)}%</td><td class="n">${r.crossings??''}</td><td class="n"><b>${r.pass?Math.round(r.score):''}</b></td><td>${r.pass?(r===best?'<span class="tag buy">อันดับ 1</span>':'<span class="tag">ผ่าน</span>'):`<span class="why">${esc(r.why)}</span>`}</td></tr>`).join('');
+};
+const _aiView=aiView;aiView=function(){
+ _aiView();if(!LIVE)return;
+ const a=KX.ai;
+ $('#aiSum').innerHTML=a?`<header><h3>สรุปวันที่ ${esc(a.day)}</h3></header>${String(a.summary).split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}`:`<header><h3>ยังไม่มีสรุปจาก AI</h3></header><p class="why">${cfg.aiOn?'AI จะสรุปวันแรกคืนนี้ 00:20 น. ถ้าใส่ ANTHROPIC_API_KEY ใน Supabase แล้ว':'ปิดสรุปจาก AI ไว้ในหน้าตั้งค่า'}</p>`;
+ const why=(a?.metrics?.trades)||[];const ids=new Map(orders.map(o=>[o.raw.id,o]));
+ const rows=why.map(t=>{const o=ids.get(t.order_id);return o?`<div class="item"><div style="flex:none">${coin(o.c)}</div><div><small>${esc(hoursAgo(o.h))} · ${sideTag(o)}</small>${esc(t.why)}</div></div>`:''}).join('');
+ if(rows)$('#aiWhy').innerHTML=rows;
+};
+
+async function liveLogin(email,pass){
+ const msg=$('#l-msg');msg.style.display='none';
+ try{
+  await sbClient();
+  const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+  if(error)throw error;
+  await afterAuth(data.user);
+ }catch(e){msg.textContent='เข้าสู่ระบบไม่สำเร็จ: '+(e.message||e);msg.style.display='block'}
+}
+async function afterAuth(u){
+ user=u.email||'';LIVE=true;
+ await loadLive();loggedIn=true;
+ applyLook(cfg);fill(cfg);['#c-dcaTime','#c-aiTime'].forEach(s=>{const e=$(s);if(e)e.disabled=true});
+ showApp();toast('เข้าสู่ระบบแล้ว ข้อมูลจริงจากบอท');
+ clearInterval(liveTimer);liveTimer=setInterval(refresh,60000);
+}
+async function refresh(){if(!LIVE||!loggedIn)return;try{await loadLive();render();route()}catch(e){toast('โหลดข้อมูลไม่สำเร็จ: '+e.message)}}
+async function liveSave(c){
+ const row={};Object.entries(C2D).forEach(([k,col])=>row[col]=c[k]);
+ row.mode=c.mode;row.ai_enabled=!!c.aiOn;
+ row.notify={fill:!!c.nFill,risk:!!c.nRisk,ai:!!c.nAi,scan:!!c.nScan,quota:!!c.nQuota};
+ row.display={theme:c.theme,accent:c.accent,currency:c.cur,usd_rate:c.rate};
+ row.updated_at=new Date().toISOString();
+ const {error}=await sb.from('bot_config').update(row).eq('id',1);
+ if(error){toast(/check/.test(error.message)&&c.mode==='live'?'เปิดเงินจริงจากหน้าเว็บไม่ได้ ต้องปลดล็อกใน SQL Editor ก่อน':'บันทึกไม่สำเร็จ: '+error.message);return false}
+ await refresh();return true;
+}
+async function liveKill(stop){
+ const {error}=await sb.from('bot_config').update({trading_enabled:!stop}).eq('id',1);
+ if(error){toast('สั่งงานไม่สำเร็จ: '+error.message);return}
+ await refresh();toast(stop?'หยุดบอทแล้ว คำสั่งที่ค้างจะไม่ถูกส่งเพิ่ม':'บอทกลับมาทำงาน');
+}
+async function liveDecide(p,ok){
+ const {data,error}=await sb.rpc('decide_proposal',{p_id:p.dbid,p_approve:ok});
+ if(error){toast('ไม่สำเร็จ: '+error.message);return}
+ await refresh();toast(data==='approved'?'อนุมัติแล้ว บอทใช้ค่าใหม่รอบถัดไป':'บันทึกว่าไม่เอาแล้ว');
+}
+async function liveRead(){const {error}=await sb.from('notifications').update({read:true}).eq('read',false);if(!error)await refresh()}
+async function liveBoot(){
+ if(SITE_OK&&$('#l-conn'))$('#l-conn').style.display='none';
+ const c=conn();if($('#l-url'))$('#l-url').value=c.url||'';if($('#l-key'))$('#l-key').value=c.key||'';
+ if(!c.url||!c.key)return;
+ try{await sbClient();const {data}=await sb.auth.getSession();if(data.session)await afterAuth(data.session.user)}catch(e){}
+}
 
 /* keep state across reloads (no passwords) */
 const H=self.claude?.hot;
@@ -785,6 +994,7 @@ const start=d=>{
  if(d.draft){fill({...cfg,...d.draft});applyLook({...cfg,...d.draft})}
  loginArt();
  if(d.loggedIn){loggedIn=true;user=d.user||'';showApp()}else showLogin();
+ liveBoot();
 };
 H?.ready?H.ready(start):start(H?.data??{});
 }
