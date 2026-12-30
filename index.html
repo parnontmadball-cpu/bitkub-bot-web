@@ -252,7 +252,7 @@ fieldset.off{display:none}
 .big{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;margin:2px 0 10px}
 .flow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .flow button{min-height:32px;font-size:12px;padding:0 10px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.meet{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:var(--shadow)}.meet[hidden]{display:none}.meet b{font-size:14px}.meet .small{display:block}.mav{display:flex;gap:4px;flex:none}.mav span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:16px;animation:mbob 1.4s ease-in-out infinite}.mav span:nth-child(2){animation-delay:.2s}.mav span:nth-child(3){animation-delay:.4s}.mav span:nth-child(4){animation-delay:.6s}.mav span:nth-child(5){animation-delay:.8s}.mdots{display:inline-flex;gap:4px;align-items:center;margin-left:4px;vertical-align:middle}.mdots i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:mdot 1.2s ease-in-out infinite}.mdots i:nth-child(2){animation-delay:.2s}.mdots i:nth-child(3){animation-delay:.4s}@keyframes mbob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}@keyframes mdot{0%,80%,100%{opacity:.25}40%{opacity:1}}.fmsg.typing .fb{display:flex;align-items:center;gap:6px;color:var(--mute)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -384,6 +384,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section id="council">
   <h2>สภาบอท</h2><p class="sub" id="cSub">4 ขั้วโหวตทุกเหรียญทุก 4 ชั่วโมง ประธานสภาสรุปมติ คุณยกเหรียญเข้าสภาได้ แต่การตัดสินเป็นของขั้วทั้งหมด</p>
   <details class="help"><summary data-icon="info">สภาทำงานยังไง</summary><p>สภาประชุมวันละ 6 รอบ คือ 03:15 07:15 11:15 15:15 19:15 และ 23:15 น. แต่ละขั้วดูเหรียญคนละมุม แล้วโหวตซื้อ ถือ หรือขาย พร้อมพูดเหตุผล 🧭 <b>ลุงแนว</b> (ขั้วแนวโน้ม) ดูว่าราคาอยู่เหนือหรือใต้เส้นค่าเฉลี่ย ซึ่งใช้จำนวนวันเดียวกับสูตรหลัก · 🚀 <b>น้องพุ่ง</b> (ขั้วโมเมนตัม) ดูว่าราคาขึ้นทั้งใน 90 วันและ 30 วันไหม · ⏱️ <b>พี่จังหวะ</b> (ขั้วจังหวะ) ดู RSI ซื้อเมื่อแรงดีแต่ยังไม่ร้อนเกิน และราคาอยู่เหนือเส้น ขายเมื่อแรงซื้อหาย (แบบเดิมที่ซื้อตอนราคาย่อ ขาดทุนหนักใน backtest จึงเปลี่ยนแล้ว) · 🛡️ <b>ยามระวัง</b> (ขั้วระวังภัย) ดูตลาดรวมจาก BTC ความแกว่งที่ผิดปกติ และความคล่องของเหรียญ · 🌊 <b>เซียนกระแส</b> (ขั้วที่ 5 เลือกเปิดได้) ดูว่าเงินไหลเข้าเหรียญมากขึ้นไหม 🔔 <b>ประธานสภา</b> นับเสียงแล้วสรุปมติ: ซื้อเมื่อได้เสียงซื้อตามที่ตั้ง (ค่าเริ่มต้น 3) และยามระวังไม่ค้าน ลงเต็มไม้ทันที ขายเมื่อได้เสียงขายตามที่ตั้ง (ค่าเริ่มต้น 2) หรือราคาหลุดเส้นเกิน 2% เสมอ คุณยกเหรียญเข้าวาระได้ ไม่นับเป็นเสียง ทุกเช้า 07:15 น. แต่ละขั้วยังยกเหรียญที่ชอบที่สุดจาก 15 เหรียญที่ซื้อขายคล่องที่สุดมาให้สภาโหวตด้วย เหรียญที่ขั้วยกมาไม่ใช้เงินเสมอ ตอนนี้สภาเป็นเงา ไม่ใช้เงิน เพราะ backtest ยังแพ้เส้นค่าเฉลี่ย</p></details>
+  <div class="meet" id="cMeet" role="status" aria-live="polite" hidden></div>
   <div class="card" id="cTop"></div>
   <div class="card mt" id="cCallCard"><header><h3>เรียกประชุมด่วน</h3><span class="small" id="cCallS"></span></header><div id="cCall"></div></div>
   <div class="card mt" id="cFeedCard"><header><h3>ฟีดสภา</h3><span class="small" id="cFeedS"></span></header><div class="feed" id="cFeed" aria-live="polite"></div></div>
@@ -908,6 +909,22 @@ const isView=x=>isUrg(x)&&(x.mode?x.mode!=='act':!x.trade);
 const sitT=x=>isUrg(x)?String(x.id).slice(11,16)+' น. (รอบด่วน'+(isView(x)?' ดูอย่างเดียว':'')+')':String(x.id).slice(11,13)+':15 น.';
 const sitD=x=>String(x.id).slice(5,10).split('-').reverse().join('/');
 let cCall={mode:'view'};
+/* is the council meeting now? an urgent call waiting or sitting, the orders of a trading sitting still going out,
+   or a scheduled sitting time (HH:15) whose record has not appeared yet (up to 10 minutes) */
+function meetState(c){if(!c||!LIVE&&!c.demoMeet)return null;
+ const call=(c.calls||[])[0],last=(c.sittings||[])[0];
+ if(call&&(call.status==='pending'||call.status==='sitting')&&Date.now()-Date.parse(call.at)<30*60e3)return{t:call.status==='pending'?'กำลังเรียกประชุมด่วน':'สภากำลังประชุมด่วน',s:call.status==='pending'?'บอทเปิดประชุมภายใน 1 นาที':'ขั้วกำลังโหวต ผลจะขึ้นในฟีดเมื่อเสร็จ'};
+ if(last&&last.trade&&!last.executed_at&&Date.now()-Date.parse(last.at)<30*60e3)return{t:'สภาลงมติแล้ว กำลังส่งคำสั่ง',s:'รอบ '+sitT(last)};
+ const b=new Date(Date.now()+7*3600e3),m=b.getUTCHours()*60+b.getUTCMinutes(),h=[...SIT].reverse().find(x=>x*60+15<=m);
+ if(h==null||m-(h*60+15)>=10)return null;
+ const id=b.toISOString().slice(0,10)+' '+String(h).padStart(2,'0');
+ if((c.sittings||[]).some(x=>String(x.id)===id))return null;
+ return{t:'สภากำลังประชุมรอบ '+hh(h),s:'ขั้วกำลังโหวต ผลจะขึ้นในฟีดเมื่อเสร็จ'}}
+function meetView(c){const el=$('#cMeet');if(!el)return;const m=meetState(c);
+ if(!m){if(!el.hidden){el.hidden=true;el.innerHTML='';el._h=''}return}
+ const v=pollsOf(((c.sittings||[])[0]?.decisions||[]).find(x=>!x.scout)||{}).map(x=>x.pole),poles=(v.length?v:['trend','mom','risk']).slice(0,5);
+ const h=`<div class="mav" aria-hidden="true">${poles.map(p=>{const n=PN[p]||[p,'','?','#6b7280'];return`<span style="background:${n[3]}">${esc(n[2])}</span>`}).join('')}</div><div><b>${esc(m.t)}</b><span class="mdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="small">${esc(m.s)}</span></div>`;
+ if(el._h!==h){el.innerHTML=h;el._h=h}el.hidden=false}
 /* real report of 29 Dec 2026 (1,500 days, ETH BTC XRP SOL ADA): shown next to the switch that gives the council the money */
 const SPEED={1440:'วันละครั้ง',240:'ทุก 4 ชั่วโมง',60:'ทุกชั่วโมง',15:'ทุก 15 นาที'};
 const isCouncil=e=>e==='council'||e==='council3';
@@ -989,7 +1006,7 @@ function councilView(){
     <label class="small">ซื้อเมื่อได้<select id="c-nb">${[1,2,3,4,5].map(n=>`<option value="${n}"${n===c.needBuy?' selected':''}>${n} เสียง</option>`).join('')}</select></label>
     <label class="small">ขายเมื่อได้<select id="c-ns">${[1,2,3,4,5].map(n=>`<option value="${n}"${n===c.needSell?' selected':''}>${n} เสียง</option>`).join('')}</select></label>
     <label class="small">สภาซื้อขาย<select id="c-th"><option value="24"${c.tradeHours===24?' selected':''}>วันละครั้ง 07:15</option><option value="12"${c.tradeHours===12?' selected':''}>วันละ 2 ครั้ง</option><option value="4"${c.tradeHours===4?' selected':''}>ทุก 4 ชั่วโมง</option></select></label>
-    ${c.planCols?`<label class="small">เฝ้าราคา ซื้อเมื่อยืนเหนือเส้นครบ<select id="c-cf">${[0,3,6,12,24].map(n=>`<option value="${n}"${n===c.confirm?' selected':''}>${n?n+' ชั่วโมง':'ไม่เฝ้า (ตัดสินตอนประชุม)'}</option>`).join('')}</select></label>
+    ${c.planCols?`<label class="small">เฝ้าราคา ซื้อเมื่อยืนเหนือเส้นครบ<select id="c-cf">${[...new Set([0,1,3,6,12,24,Number(c.confirm)||0])].sort((a,b)=>a-b).map(n=>`<option value="${n}"${n===c.confirm?' selected':''}>${n?n+' ชั่วโมง':'ไม่เฝ้า (ตัดสินตอนประชุม)'}</option>`).join('')}</select></label>
     <label class="small">ตลาดรวมแย่<select id="c-ch"><option value="nobuy"${c.chair==='nobuy'?' selected':''}>ประธานพักซื้อ</option><option value="exit"${c.chair==='exit'?' selected':''}>ประธานพักและขาย</option><option value="off"${c.chair==='off'?' selected':''}>ไม่พัก</option></select></label>
     <label class="small chk"><input type="checkbox" id="c-mv"${c.mktVol?' checked':''}> ลงเงินตามความแกว่งตลาด</label>
     <label class="small chk"><input type="checkbox" id="c-pw"${c.perfW?' checked':''}> เสียงหนักตามผลงาน 90 วัน</label>`:''}
@@ -998,7 +1015,7 @@ function councilView(){
    </div></div>
    <p class="msg" style="margin:10px 0 0">${esc(BT_WARN)}${live?' ตอนนี้สภาคุมเงินจำลองอยู่ ด่านความเสี่ยงและเพดานต่อไม้ยังทำงานเหมือนเดิม':''}</p>${c.demo?'<p class="small" style="margin:6px 0 0">(ข้อมูลจำลอง)</p>':''}`;
  }
- callView(c,live,pend,act);
+ callView(c,live,pend,act);meetView(c);
  const wk=Date.now()-7*86400e3,recent=S.filter(x=>Date.parse(x.at)>=wk&&!isView(x));
  const isB=d=>!d.scout&&(d.verdict==='buy'||d.verdict==='add'),isS=d=>!d.scout&&d.verdict==='sell';
  const nb=recent.reduce((a,x)=>a+(x.decisions||[]).filter(isB).length,0),nsell=recent.reduce((a,x)=>a+(x.decisions||[]).filter(isS).length,0);
@@ -1318,6 +1335,7 @@ function feedView(){
   groups.push(`<div class="fgrp"><div class="fday"><span><b>รอบ ${esc(sitT(st))}</b> ${esc(sitD(st))} · ${esc(fmtAgo(st.at))}</span></div>${msgs.join('')||'<p class="why">รอบนี้ไม่มีโหวต</p>'}</div>`)}
  const W2=alerts.filter(a=>String(a.t).includes('เฝ้าราคา')).slice(0,5).reverse();
  if(W2.length){groups.push(`<div class="fgrp"><div class="fday"><span><b>เฝ้าราคาระหว่างรอบ</b> ล่าสุด ${esc(hoursAgo(W2.at(-1).h))}</span></div>${W2.map(a=>`<div class="fmsg"><span class="pav" aria-hidden="true">👀</span><div class="fb"><b>เฝ้าราคา</b> <span class="small">${esc(hoursAgo(a.h))}</span><span>${esc(a.t)}</span></div></div>`).join('')}</div>`);n+=W2.length}
+ const mt=meetState(c);if(mt)groups.push(`<div class="fmsg typing"><span class="pav" aria-hidden="true">🔔</span><div class="fb">${esc(mt.t)}<span class="mdots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>`);
  const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<40;
  el.innerHTML=groups.length?groups.join(''):'<p class="why">สภายังไม่เคยประชุม</p>';
  if(atBottom||!el.dataset.seen){el.scrollTop=el.scrollHeight;el.dataset.seen='1'}
@@ -1698,7 +1716,9 @@ async function poll(){if(!LIVE||!loggedIn||document.hidden||!KX)return;
   if(data?.length){KX.runs=[...data,...KX.runs].slice(0,300);runsView()}
   const sym=gridSym();if(sym){const {data:ps}=await sb.from('price_snapshots').select('symbol,at,last').eq('symbol',sym).order('at',{ascending:false}).limit(1);if(ps?.[0])KX.lastSnap[sym]={t:Date.parse(ps[0].at),v:Number(ps[0].last)}}
  }catch(e){}
- await bkPrice();alive()}
+ await bkPrice();alive();
+ if(meetState(KX?.council)&&!refreshing){refreshing=true;try{await refresh()}finally{refreshing=false}}}
+let refreshing=false;
 async function bkPrice(){const sym=gridSym();if(!LIVE||!sym||bk.ok===false)return;
  try{const r=await fetch('https://api.bitkub.com/api/v3/market/ticker?sym='+encodeURIComponent(sym.toLowerCase()),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
   const j=await r.json();const a=Array.isArray(j)?j:Array.isArray(j?.result)?j.result:[];const x=a.find(x=>String(x.symbol||'').toUpperCase()===sym);const v=Number(x?.last);
