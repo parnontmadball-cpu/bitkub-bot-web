@@ -1330,6 +1330,7 @@ async function loadPx(sym){
  try{
   const d=await sb.from('price_daily').select('day,close,ma').eq('symbol',sym).order('day',{ascending:false}).limit(200);
   if(d.error)out.err=d.error.message;else out.daily=(d.data||[]).slice().reverse();
+  const lp=await sb.from('price_snapshots').select('at,last').eq('symbol',sym).order('at',{ascending:false}).limit(1);if(!lp.error&&lp.data?.[0])out.last=lp.data[0];
   if(!out.daily||out.daily.length<2){
    const since=new Date(Date.now()-7*864e5).toISOString();
    for(let pg=0;pg<3;pg++){const r=await sb.from('price_snapshots').select('at,last').eq('symbol',sym).gte('at',since).order('at',{ascending:false}).range(pg*1000,pg*1000+999);
@@ -1372,14 +1373,17 @@ function pxView(){
  note.textContent=`ราคา ${days} วันล่าสุด จุดละ 1 ชั่วโมง จากราคาที่บอทเก็บทุก 5 นาที${showMa?` · เส้นประคือเส้น ${cfg.trendMa} วัน`:gap!=null?` · ตอนนี้ราคา${gap>=0?'เหนือ':'ใต้'}เส้น ${cfg.trendMa} วัน (฿${pshort(maNow)}) ${Math.abs(gap).toFixed(1)}%`:''} · ▲ ซื้อ ▼ ขาย ${mk.length?mk.length+' ไม้':'ยังไม่มีไม้ในช่วงนี้'}. ${why}ราคาปิดรายวันย้อนหลัง 200 วันของเหรียญนี้ยังไม่มีในฐานข้อมูล (${trk}) พอมีแล้วกราฟจะเปลี่ยนเป็นรายวันเอง`;
 }
 function pxDaily(s,note,sym,rows){
+ const today=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+ const lp=LIVE?(bk.ok&&bk.sym===sym&&Date.now()-bk.at<5*60e3?{at:new Date(bk.at).toISOString(),last:bk.v}:PXC[sym]?.last):null;
+ if(lp&&Number(lp.last)>0&&rows.at(-1).day<today)rows=[...rows,{day:today,close:Number(lp.last),ma:rows.at(-1).ma,live:lp.at}];
  const v=rows.map(r=>r.close),m=rows.map(r=>r.ma),idx=new Map(rows.map((r,i)=>[r.day,i]));
  const dayOfH=h=>new Date(Date.now()+7*3600e3-h*3600e3).toISOString().slice(0,10);
  const mk=orders.filter(o=>o.c===base(sym)&&o.st==='ได้ของ').map(o=>({i:idx.get(dayOfH(o.h)),side:o.side})).filter(o=>o.i!=null);
  drawLine(s,v,{fmt:x=>pshort(x),extra:m.filter(x=>x!=null),x0:rows[0].day.slice(5).split('-').reverse().join('/'),x1:'วันนี้',
   over:(X,Y)=>{let g='';const seg=m.map((y,i)=>y==null?null:`${X(i)},${Y(y)}`).filter(Boolean);if(seg.length>1)g+=`<polyline points="${seg.join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
    for(const o of mk){const x=X(o.i),y=Y(v[o.i]);g+=o.side==='buy'?`<polygon points="${x},${y+6} ${x-6},${y+16} ${x+6},${y+16}" fill="var(--up)"/>`:`<polygon points="${x},${y-6} ${x-6},${y-16} ${x+6},${y-16}" fill="var(--down)"/>`}return g},
-  tip:i=>`${rows[i].day.slice(5).split('-').reverse().join('/')} · ฿${pshort(v[i])}${m[i]!=null?` · เส้น ${cfg.trendMa} วัน ฿${pshort(m[i])}`:''}`});
- note.textContent=`ราคาปิดรายวัน ${rows.length} วัน เส้นประคือค่าเฉลี่ย ${cfg.trendMa} วัน ▲ เขียวคือซื้อ ▼ แดงคือขาย (ไม้ที่ได้ของ) ${mk.length?mk.length+' ไม้ในช่วงนี้':'ยังไม่มีไม้ในช่วงนี้'}${LIVE?'':' (ข้อมูลจำลอง)'}`;
+  tip:i=>rows[i].live?`วันนี้ ราคาล่าสุด ${new Date(rows[i].live).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น. · ฿${pshort(v[i])}`:`${rows[i].day.slice(5).split('-').reverse().join('/')} · ฿${pshort(v[i])}${m[i]!=null?` · เส้น ${cfg.trendMa} วัน ฿${pshort(m[i])}`:''}`});
+ note.textContent=`ราคาปิดรายวัน ${rows.filter(r=>!r.live).length} วัน${rows.at(-1).live?' และจุดสุดท้ายคือราคาล่าสุดของวันนี้':''} เส้นประคือค่าเฉลี่ย ${cfg.trendMa} วัน ▲ เขียวคือซื้อ ▼ แดงคือขาย (ไม้ที่ได้ของ) ${mk.length?mk.length+' ไม้ในช่วงนี้':'ยังไม่มีไม้ในช่วงนี้'}${LIVE?'':' (ข้อมูลจำลอง)'}`;
 }
 function depView(){
  const el=$('#depList');if(!el)return;
