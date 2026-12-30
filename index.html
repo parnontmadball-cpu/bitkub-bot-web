@@ -60,8 +60,8 @@ aside{position:sticky;top:0;height:100dvh;background:var(--side);border-right:1p
 .brand b{font-size:16px;font-weight:700;display:block;line-height:1.1}
 .brand span{font-size:12px;color:var(--mute)}
 aside nav{display:flex;flex-direction:column;gap:2px}
-.homeSum{margin:0;font-size:16px;line-height:1.7}.dbars{display:grid;gap:8px;margin-top:10px}.dbar{display:grid;grid-template-columns:minmax(64px,auto) 1fr auto;gap:10px;align-items:center;font-size:13px}.dbar p{margin:0;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.dbar p i{display:block;height:100%;border-radius:99px}
-.feed{max-height:440px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}.fmsg{display:flex;gap:8px;align-items:flex-start}.fmsg .pav{flex:none}.fmsg .fb{background:var(--panel2);border-radius:4px 14px 14px 14px;padding:8px 12px;max-width:min(560px,88%);line-height:1.55}.fmsg .fb b{font-size:13px}.fmsg .fb .small{display:block}.fmsg.dim .fb{opacity:.72}.fmsg .fb>span:last-child{display:block;margin-top:2px}.fday{align-self:center;font-size:12px;color:var(--mute);padding:2px 10px;border:1px solid var(--line);border-radius:99px}
+.homeSum{margin:0;font-size:16px;line-height:1.7}#homeChartW{margin-top:10px}.hchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:8px}.hchip{min-height:40px;justify-content:flex-start;gap:8px;padding:4px 10px;font-size:13px;font-weight:500;text-align:left;border-radius:10px}.hchip .coin{font-size:13px;white-space:nowrap}.hchip .coin i{width:20px;height:20px;font-size:9px}.hchip small{color:var(--mute);font-size:12px;margin-left:auto;white-space:nowrap}.hchip[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.dbars{display:grid;gap:8px;margin-top:10px}.dbar{display:grid;grid-template-columns:minmax(64px,auto) 1fr auto;gap:10px;align-items:center;font-size:13px}.dbar p{margin:0;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.dbar p i{display:block;height:100%;border-radius:99px}
+.feed{max-height:440px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}.fmsg{display:flex;gap:8px;align-items:flex-start}.fmsg .pav{flex:none}.fmsg .fb{background:var(--panel2);border-radius:4px 14px 14px 14px;padding:8px 12px;max-width:min(560px,88%);line-height:1.55}.fmsg .fb b{font-size:13px}.fmsg .fb .small{display:block}.fmsg.dim .fb{opacity:.72}.fmsg .fb>span:last-child{display:block;margin-top:2px}.fgrp{display:flex;flex-direction:column;gap:10px}.fday{position:sticky;top:0;z-index:2;align-self:stretch;display:flex;justify-content:center;padding:4px 0 6px;background:var(--panel)}.fday>span{font-size:12px;color:var(--mute);padding:3px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel2)}.fday b{color:var(--ink);font-size:12px}
 .brk{background:var(--down);color:#fff;border-radius:99px;padding:3px 10px;font-size:13px;display:inline-flex;gap:8px;align-items:center}.brk button{min-height:28px;font-size:12px;padding:0 10px}.btnlink{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--panel2)}
 .jrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}.jrow:last-child{border-bottom:0}.nc{opacity:.55}
 aside nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:44px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap}
@@ -143,14 +143,14 @@ td.n,th.n{text-align:right;white-space:nowrap}
 /* bot council */
 .cbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 .cbar .big{font-size:18px;font-weight:700}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;align-items:start}
 .ccard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:grid;gap:12px;align-content:start;position:relative;overflow:hidden}
 .ccard::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}
 .ccard.v-buy::before,.ccard.v-add::before{background:var(--up)}.ccard.v-sell::before{background:var(--down)}.ccard.v-keep::before{background:var(--acc)}
 .ccard header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .vbar{display:flex;gap:4px}.vbar i{flex:1;height:8px;border-radius:4px;background:var(--panel2)}
 .vbar i.buy{background:var(--up)}.vbar i.sell{background:var(--down)}.vbar i.hold{background:color-mix(in srgb,var(--mute) 35%,transparent)}
-.vcount{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.vcount{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}.pchips{display:flex;flex-wrap:wrap;gap:5px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ccard .ctl button{min-height:38px;font-size:14px}.pchip{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:2px 7px;border-radius:99px;background:var(--panel2);color:var(--mute)}.pchip b{color:var(--ink);font-weight:600}.pchip.buy b{color:var(--up)}.pchip.sell b{color:var(--down)}.pchip.nc{opacity:.6}.cmore{display:grid;gap:10px}.cmore>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--acc);min-height:32px;display:flex;align-items:center;list-style:none}.cmore>summary::-webkit-details-marker{display:none}.cmore>summary::before{content:'▸';margin-right:6px}.cmore[open]>summary::before{content:'▾'}.cmore[open]{gap:10px}
 .pole{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
 .pav{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px;flex:none}
 .pole b{font-size:13px}.pole p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
@@ -225,7 +225,7 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 .pulse.warn{background:var(--warn)}.pulse.off{background:var(--down)}.pulse.off::after{animation:none}
 .pill .pulse{width:8px;height:8px}
 .live{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
-.live>div{display:flex;gap:10px;align-items:center}
+.live>div{display:flex;gap:10px;align-items:center}.live>.lvbox{display:grid;gap:4px;justify-items:start}.lvbox>.small{display:flex!important;align-items:center;gap:6px}.live .lvbox>b{font-size:24px;line-height:36px}.dgt{display:inline-flex;gap:3px;align-items:center}.dgt i{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:700;width:26px;height:36px;display:grid;place-items:center;border-radius:7px;background:var(--panel2);border:1px solid var(--line);color:var(--ink)}.dgt b{font-size:20px;color:var(--mute);font-weight:700;padding:0 1px}.dgt.soon i{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}.dgt.bad i{color:var(--down)}
 .live .small{display:block}
 .live b{font-size:17px}
 .live button{margin-left:auto}
@@ -242,7 +242,7 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 .tabs button.chg .dot{display:inline-block}
 fieldset.off{display:none}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-@media(max-width:600px){.top{gap:8px}.top h1{font-size:18px;width:100%}.pill{font-size:12px;padding:3px 8px}#killBtn{min-height:40px;padding:0 12px}.live button{margin-left:0;width:100%}.beat{gap:1px}.beat i{border-radius:2px}.card{padding:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px 14px}.kpi strong{font-size:19px}.kpi em,.kpi span{font-size:12px}}
+@media(max-width:600px){.hchip{min-height:34px}.hchips{gap:4px}.top{gap:8px}.top h1{font-size:18px;width:100%}.pill{font-size:12px;padding:3px 8px}#killBtn{min-height:40px;padding:0 12px}.live button{margin-left:0;width:100%}.beat{gap:1px}.beat i{border-radius:2px}.card{padding:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px 14px}.kpi strong{font-size:19px}.kpi em,.kpi span{font-size:12px}}
 /* charts never draw outside their card */
 .chart,.bars,.donut svg{overflow:hidden}
 .bars i{max-height:100%}
@@ -328,13 +328,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <section id="overview">
   <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>หน้านี้คือภาพรวมในหน้าเดียว ดูได้ว่าตอนนี้เงินรวมเท่าไร วันนี้ได้หรือเสีย และบอทยังทำงานอยู่ไหม ถ้ามีอะไรผิดปกติ แถบในกล่องด่านความเสี่ยงจะเปลี่ยนเป็นสีส้มหรือแดง ชี้เมาส์บนกราฟเพื่อดูยอดของแต่ละวันได้</p></details>
-  <div class="card" id="homeCard" style="margin-bottom:16px"><header><h3 id="homeT">สภาบอทตอนนี้</h3><span id="brakeBadge"></span></header><p class="homeSum" id="homeSum"></p><div class="dbars" id="homeBars"></div><p class="small" id="homeNote" style="margin:8px 0 0"></p></div>
+  <div class="card" id="homeCard" style="margin-bottom:16px"><header><h3 id="homeT">สภาบอทตอนนี้</h3><span id="brakeBadge"></span></header><p class="homeSum" id="homeSum"></p><div class="chart" id="homeChartW"><svg class="c" id="homeChart" height="220" role="img" aria-label="กราฟเส้น ราคาแต่ละเหรียญเทียบกับเส้นค่าเฉลี่ย"></svg><div class="tip" id="homeTip"></div></div><div class="hchips" id="homeBars"></div><p class="small" id="homeNote" style="margin:8px 0 0"></p></div>
   
   <div class="card" id="liveCard" style="margin-bottom:16px">
     <div class="live">
-      <div><span class="pulse" id="lvPulse"></span><div><span class="small">บอทรอบล่าสุด</span><b id="lvTick">—</b></div></div>
-      <div><div><span class="small" id="lvPriceL">ราคาล่าสุด</span><b id="lvPrice">—</b> <span class="small" id="lvPriceAgo"></span></div></div>
-      <div><div><span class="small">หน้านี้โหลดข้อมูลใหม่ใน</span><b id="lvNext">—</b></div></div>
+      <div class="lvbox"><span class="small"><span class="pulse" id="lvPulse"></span> บอทรอบล่าสุด</span><span class="dgt" id="lvTick" role="timer" aria-label="บอทรอบล่าสุด"></span><span class="small" id="lvTickS"></span></div>
+      <div class="lvbox"><span class="small" id="lvPriceL">ราคาล่าสุด</span><b id="lvPrice">—</b><span class="small" id="lvPriceAgo"></span></div>
+      <div class="lvbox"><span class="small">หน้านี้โหลดข้อมูลใหม่ใน</span><span class="dgt" id="lvNext" role="timer" aria-label="โหลดข้อมูลใหม่ใน"></span><span class="small" id="lvNextS"></span></div>
       <button type="button" id="lvRefresh">โหลดใหม่ตอนนี้</button>
     </div>
     <div class="beat" id="beat" role="img" aria-label="การทำงานของบอท 60 นาทีล่าสุด"></div>
@@ -946,15 +946,23 @@ function demoCouncil(){
 }
 const byCouncilE=()=>isCouncil(cfg.engine);
 const CX=()=>{const c=LIVE?KX?.council:demoPlanCouncil();if(c&&!LIVE){c.engine=isCouncil(cfg.engine)?'council':cfg.engine;if(cfg.engine==='council3'){c.poles=3;c.needBuy=2}}return c};
+const cOpen=new Set();
 function ccard(x,c,ma){const v=pollsOf(x);const vd=VD[x.verdict]||VD.wait;const nh=v.filter(p=>p.counted!==false).length-x.buyVotes-x.sellVotes;const ag=agendaOf(x);
  const hold=Number(x.size)>0,waitTrade=!x.scout&&x.act===false&&(x.verdict==='buy'||x.verdict==='add'||x.verdict==='sell');const buf=Number(cfg.trendBuf||2)/100;
+ const short={buy:'ซื้อ',hold:'รอ',sell:'ขาย'};const key=(x.scout?'s:':'')+x.symbol;
+ const gap=x.ma&&x.close?(Number(x.close)/Number(x.ma)-1)*100:null;
  return`<div class="ccard v-${esc(x.verdict)}"><header>${coin(base(x.symbol))}<span class="tag ${vd[1]}">${vd[0]}${waitTrade?' รอรอบซื้อขาย':''}${x.scout?' (เงา)':''}</span></header>
   ${ag.length?`<div class="agenda">ยกเข้าสภาโดย <b>${esc(ag.join(', '))}</b>${x.scout?' · ไม่ใช้เงิน':''}</div>`:''}
   <div><div class="vbar">${v.map(p=>`<i class="${esc(p.vote)}${p.counted===false?' nc':''}" title="${esc((PN[p.pole]||[p.pole])[0]+': '+(VW[p.vote]||[p.vote])[0])}"></i>`).join('')}</div><div class="vcount"><span>ซื้อ ${x.buyVotes} · ถือ ${nh} · ขาย ${x.sellVotes}</span><span>${hold?`ขายเมื่อได้ ${c.needSell} เสียง`:`ซื้อเมื่อได้ ${c.needBuy} เสียง`}</span></div></div>
+  <div class="pchips">${v.map(p=>{const n=PN[p.pole]||[p.pole,'','?','#6b7280'];return`<span class="pchip ${esc(p.vote)}${p.counted===false?' nc':''}" title="${esc(n[0]+': '+(VW[p.vote]||[p.vote])[0]+(p.counted===false?' (ไม่นับเสียง)':''))}"><span aria-hidden="true">${esc(n[2])}</span><span class="sr">${esc(n[0])}</span><b>${esc(short[p.vote]||p.vote)}</b></span>`}).join('')}</div>
+  <div class="pole chair"><span class="pav" aria-hidden="true">🔔</span><div><p class="bub" style="margin-top:0!important">${esc(x.chair||x.reason)}</p></div></div>
+  <div class="small">${x.close?`฿${esc(pshort(Number(x.close)))}`:''}${gap!=null?` · ${gap>=0?'เหนือ':'ใต้'}เส้น ${ma} วัน ${Math.abs(gap).toFixed(1)}%`:''}${hold?` · สภา${x.scout?'ถือแบบสมมติ':'ถือ'}${Number(x.size)<1?'ครึ่งไม้':'เต็มไม้'}`:''}</div>
+  <details class="cmore" data-k="${esc(key)}"${cOpen.has(key)?' open':''}><summary>ฟังเหตุผลของแต่ละขั้ว (${v.length} ขั้ว)</summary>
   ${v.map(p=>{const n=PN[p.pole]||[p.pole,'','?','#6b7280'],w=VW[p.vote]||[p.vote,''];return`<div class="pole${p.counted===false?' nc':''}"><span class="pav" style="background:${n[3]}" aria-hidden="true">${esc(n[2])}</span><div><b>${esc(n[0])}</b> <span class="small">${esc(n[1])}</span> <span class="tag ${w[1]}">${esc(w[0])}</span>${p.counted===false?' <span class="tag">ไม่นับเสียง</span>':''}<p class="bub">${esc(p.say||p.why)}</p>${p.say?`<p class="small">${esc(p.why)}</p>`:''}</div></div>`}).join('')}
-  <div class="pole chair"><span class="pav" aria-hidden="true">🔔</span><div><b>ประธานสภา</b><p class="bub">${esc(x.chair||x.reason)}</p><p class="small">${esc(x.reason)}</p></div></div>
-  <div class="small">${x.close?`ราคาตอนประชุม ฿${esc(pshort(Number(x.close)))}`:''}${x.ma?` · เส้น ${ma} วัน ฿${esc(pshort(Number(x.ma)))}${Number(x.close)<Number(x.ma)*(1+buf)?` · ต้องขึ้นถึง ฿${esc(pshort(Number(x.ma)*(1+buf)))} ลุงแนวจึงโหวตซื้อ`:''}`:''}${hold?` · สภา${x.scout?'ถือแบบสมมติ':'ถือ'}${Number(x.size)<1?'ครึ่งไม้':'เต็มไม้'}`:''}</div>
+  <p class="small" style="margin:0">ประธาน: ${esc(x.reason||'')}</p>
+  <p class="small" style="margin:0">${x.close?`ราคาตอนประชุม ฿${esc(pshort(Number(x.close)))}`:''}${x.ma?` · เส้น ${ma} วัน ฿${esc(pshort(Number(x.ma)))}${Number(x.close)<Number(x.ma)*(1+buf)?` · ต้องขึ้นถึง ฿${esc(pshort(Number(x.ma)*(1+buf)))} ลุงแนวจึงโหวตซื้อ`:''}`:''}</p></details>
   ${x.scout?'':`<div class="ctl"><button type="button" data-propose="${esc(x.symbol)}" data-side="${hold?'sell':'buy'}">ยก${hold?'เรื่องขาย':'เรื่องซื้อ'}เหรียญนี้เข้าสภา</button></div>`}</div>`}
+for(const id of ['#cRoom','#cScout'])$(id)?.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details.cmore'))return;d.open?cOpen.add(d.dataset.k):cOpen.delete(d.dataset.k)},true);
 function councilView(){
  const c=CX();const act=document.activeElement;
  const pend=c?(c.proposals||[]).filter(p=>p.status==='pending').length:0;$('#navCouncil').textContent=pend?String(pend):'';
@@ -1135,6 +1143,8 @@ let nextAt=0,bk={ok:null,at:0,v:null,sym:null};
 function livePrice(){const sym=gridSym();if(!sym)return null;
  if(LIVE){const fresh=bk.ok&&bk.sym===sym&&Date.now()-bk.at<60e3;if(fresh)return{sym,v:bk.v,at:bk.at,src:'สดจาก Bitkub'};const s=KX?.lastSnap?.[sym];return s?{sym,v:s.v,at:s.t,src:'บอทเก็บทุก 5 นาที'}:null}
  return{sym,v:58000,at:Date.now()-120e3,src:'ข้อมูลจำลอง'}}
+const mmss=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+function dgtSet(sel,txt,cls){const e=$(sel);if(!e)return;const h=[...txt].map(ch=>ch===':'?'<b>:</b>':`<i>${esc(ch)}</i>`).join('');if(e._h!==h){e.innerHTML=h;e._h=h}e.className='dgt'+(cls?' '+cls:'')}
 function alive(){
  const runs=allRuns();const t=runs.find(x=>x.fn==='bot-tick');const at=t?Date.parse(t.started_at):null;const age=at?(Date.now()-at)/1000:Infinity;
  const st=killed?'off':age>180?'warn':'on';
@@ -1142,9 +1152,11 @@ function alive(){
   $('#runTxt').textContent=killed?'หยุดซื้อขายอยู่':!at?'ยังไม่เคยรัน':age>180?`ไม่ได้รันมา ${Math.round(age/60)} นาที`:`ทำงานอยู่ · ${Math.round(age)} วิที่แล้ว`}
  if(!$('#lvTick'))return;
  $('#lvPulse').className='pulse '+(st==='on'?'':st);
- $('#lvTick').textContent=at?secAgo(at)+(t.ok===false?' (รอบนี้ผิดพลาด)':''):'ยังไม่เคยรัน';
+ const ag=at?Math.max(0,Math.round((Date.now()-at)/1000)):null;dgtSet('#lvTick',ag==null?'--:--':ag<3600?mmss(ag):ag<360000?mmss(Math.floor(ag/60)):'99:59',ag!=null&&(age>180||t.ok===false)?'bad':'');
+ $('#lvTickS').textContent=ag==null?'ยังไม่เคยรัน':(ag<3600?'นาที:วินาที ที่แล้ว':'ชั่วโมง:นาที ที่แล้ว')+(t.ok===false?' · รอบนี้ผิดพลาด':'');
  const lp=livePrice();$('#lvPriceL').textContent=lp?`ราคา ${base(lp.sym)} ล่าสุด`:'ราคาล่าสุด';$('#lvPrice').textContent=lp?'฿'+price(lp.v):'—';$('#lvPriceAgo').textContent=lp?`${secAgo(lp.at)} · ${lp.src}`:'ยังไม่มีเหรียญที่ใช้';
- $('#lvNext').textContent=LIVE?(document.hidden?'หยุดไว้ตอนไม่ได้เปิดหน้านี้':`${Math.max(0,Math.ceil((nextAt-Date.now())/1000))} วินาที`):'ข้อมูลจำลอง';
+ const nx=Math.max(0,Math.ceil((nextAt-Date.now())/1000));dgtSet('#lvNext',LIVE&&!document.hidden?mmss(nx):'--:--',LIVE&&nx<=10?'soon':'');
+ $('#lvNextS').textContent=LIVE?(document.hidden?'หยุดไว้ตอนไม่ได้เปิดหน้านี้':'นาที:วินาที'):'ข้อมูลจำลอง';
  // one cell per minute for the last 60 minutes: green ran fine, red failed, grey did not run
  const m0=Math.floor(Date.now()/60e3);const cells=[];let ok=0,bad=0,miss=0;
  const ticks=runs.filter(x=>x.fn==='bot-tick'&&Date.parse(x.started_at)>=(m0-59)*60e3);
@@ -1175,7 +1187,7 @@ function hourly(){const s=$('#hourly');if(!s)return;const W=s.clientWidth||600,H
 }
 setInterval(()=>{if(loggedIn&&!document.hidden)alive()},1000);
 $('#lvRefresh').onclick=async()=>{if(LIVE){$('#lvRefresh').disabled=true;await refresh(true);$('#lvRefresh').disabled=false;toast('โหลดข้อมูลใหม่แล้ว')}else{render();toast('นี่คือข้อมูลจำลอง')}};
-function drawAll(){if(!loggedIn)return;drawEq();hourly();cmpView();pxView()}
+function drawAll(){if(!loggedIn)return;drawEq();hourly();cmpView();pxView();drawHome()}
 
 /* ===== the plan of 29 Dec 2026: home summary, brake, live vs backtest, council feed, decision journal, price chart ===== */
 function demoPlanCouncil(){const c=demoCouncil();if(!c._plan){c._plan=1;(c.sittings||[]).forEach(st=>(st.decisions||[]).forEach(x=>{(x.votes||[]).forEach(v=>{if(v.pole==='timing'||v.pole==='flow')v.counted=false});const cnt=(x.votes||[]).filter(v=>v.counted!==false);x.buyVotes=cnt.filter(v=>v.vote==='buy').length;x.sellVotes=cnt.filter(v=>v.vote==='sell').length;x.seats=cnt.length}))}return c}
@@ -1202,12 +1214,58 @@ function homeView(){
  if(BRK().on)t='เบรกฉุกเฉินทั้งพอร์ตเปิดอยู่ บอทไม่ซื้อใหม่ ขายตามสูตรได้ตามปกติ · '+t;
  el.textContent=t;$('#brakeBadge').innerHTML=brakeHtml();
  $('#homeT').textContent=byC?'สภาบอทคุมเงินอยู่':'สภาบอทตอนนี้';
- const bar=x=>{if(!x.ma)return'';const h=x.hold,v=h?room(x):need(x);const fill=h?Math.max(4,Math.min(100,v/20*100)):Math.max(4,Math.min(100,100-v/20*100));
-  const txt=h?(v>0?`ห่างจุดขาย ${v.toFixed(1)}%`:'ต่ำกว่าจุดขายแล้ว'):(v>0?`ขาดอีก ${v.toFixed(1)}% ถึงจุดซื้อ`:'ถึงจุดซื้อแล้ว');
-  return`<div class="dbar">${coin(base(x.symbol))}<p title="${esc(txt)}"><i style="width:${fill}%;background:${h?'var(--up)':v<=0?'var(--acc)':'color-mix(in srgb,var(--acc) 55%,var(--panel2))'}"></i></p><span class="small">${h?'<span class="tag buy">ถือ</span> ':''}${esc(txt)}</span></div>`};
- $('#homeBars').innerHTML=src.map(bar).join('');
- $('#homeNote').textContent=src.length?`จุดซื้อ = เส้น ${ma} วัน + ${cfg.trendBuf}% · จุดขาย = เส้น − ${cfg.trendBuf}% · แถบเต็มคือใกล้จุดซื้อมาก (หรือห่างจุดขายเกิน 20%)${LIVE?'':' (ข้อมูลจำลอง)'}`:'ยังไม่มีสัญญาณ รอรอบตัดสินแรก';
+ const st=x=>{const h=x.hold,v=h?room(x):need(x);return h?(v>0?`ถือ · ห่างจุดขาย ${v.toFixed(1)}%`:'ถือ · ต่ำกว่าจุดขายแล้ว'):(v>0?`ขาดอีก ${v.toFixed(1)}% ถึงจุดซื้อ`:'ถึงจุดซื้อแล้ว')};
+ const withMa=src.filter(x=>x.ma);
+ if(!homeHi||!withMa.some(x=>x.symbol===homeHi)){const h=withMa.filter(x=>x.hold).sort((p,q)=>room(p)-room(q))[0];homeHi=(h||withMa.slice().sort((p,q)=>need(p)-need(q))[0])?.symbol||null}
+ $('#homeBars').innerHTML=withMa.map(x=>`<button type="button" class="hchip" data-hsym="${esc(x.symbol)}" aria-pressed="${x.symbol===homeHi}">${coin(base(x.symbol))}<small>${esc(st(x))}</small></button>`).join('');
+ // history of each coin: % above or below the line, from the daily closes the bot saves and every council sitting
+ const S=new Map(withMa.map(x=>[x.symbol,[]]));
+ const daily=LIVE?(KX?.plan?.px||[]):withMa.flatMap(x=>demoPx(x.symbol).slice(-30).map(r=>({...r,symbol:x.symbol})));
+ for(const r of daily){const a=S.get(r.symbol);if(a&&Number(r.ma)>0&&Number(r.close)>0)a.push({t:Date.parse(r.day+'T07:00:00+07:00'),g:(Number(r.close)/Number(r.ma)-1)*100})}
+ const sits=LIVE?(c?.sittings||[]).filter(x=>!isView(x)).slice().reverse():[];
+ for(const s0 of sits)for(const d of (s0.decisions||[]).filter(k=>!k.scout)){const a=S.get(d.symbol);if(a&&Number(d.ma)>0&&Number(d.close)>0)a.push({t:Date.parse(s0.at),g:(Number(d.close)/Number(d.ma)-1)*100})}
+ const tNow=LIVE?(last?Date.parse(last.at):Date.now()):Date.now();
+ for(const x of withMa){const a=S.get(x.symbol);if(!a.length||a.at(-1).t<tNow-60e3)a.push({t:tNow,g:(x.close/x.ma-1)*100});a.sort((p,q)=>p.t-q.t)}
+ HOME={S,src:withMa,hi:homeHi};drawHome();
+ const span=[...S.values()].flat().map(p=>p.t),days=span.length?Math.max(1,Math.round((Math.max(...span)-Math.min(...span))/864e5)):0;
+ $('#homeNote').textContent=src.length?`เส้นกราฟคือราคาเทียบกับเส้น ${ma} วัน (%) ของแต่ละเหรียญ ย้อนหลัง ${days} วัน จากราคารายวันที่บอทเก็บและทุกรอบประชุม · เหนือเส้นประเขียว (+${cfg.trendBuf}%) คือถึงจุดซื้อ ใต้เส้นประแดง (−${cfg.trendBuf}%) คือจุดขาย · แตะชื่อเหรียญเพื่อดูเส้นของเหรียญนั้น${LIVE?'':' (ข้อมูลจำลอง)'}`:'ยังไม่มีสัญญาณ รอรอบตัดสินแรก';
 }
+let homeHi=null,HOME=null;
+function drawHome(){
+ const svg=$('#homeChart');if(!svg)return;const H0=HOME;
+ if(!H0||![...H0.S.values()].some(a=>a.length>=2)){svg.innerHTML='';svg.style.display='none';return}svg.style.display='';
+ const W=svg.clientWidth||600,H=+svg.getAttribute('height'),pt=14,pb=28,pr=84;const b=Number(cfg.trendBuf||2);
+ const all=[...H0.S.values()].flat(),ts=all.map(p=>p.t),gs=all.map(p=>p.g);
+ const t0=Math.min(...ts),t1=Math.max(...ts);let lo=Math.min(...gs,-b),hi=Math.max(...gs,b);const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+ const fmt=v=>(v>0?'+':'')+v.toFixed(Math.abs(hi-lo)<10?1:0)+'%';
+ const ticks=[0,1,2,3,4].map(k=>lo+(hi-lo)*k/4),pl=Math.ceil(Math.max(...ticks.map(v=>tw(fmt(v)))))+14;
+ const X=t=>pl+(t1>t0?(t-t0)/(t1-t0):1)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g='';ticks.forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-opacity=".6"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${esc(fmt(v))}</text>`});
+ // the buy point, the line and the sell point, labelled at the right; labels pushed apart when the lines are close
+ const G=[[b,'var(--up)','จุดซื้อ +'+b+'%',true],[0,'var(--mute)','เส้น '+(cfg.trendMa||'')+' วัน',false],[-b,'var(--down)','จุดขาย −'+b+'%',true]];
+ const ly=G.map(x=>Y(x[0])+4);if(ly[1]-ly[0]<14)ly[0]=ly[1]-14;if(ly[2]-ly[1]<14)ly[2]=ly[1]+14;
+ G.forEach(([v,col,l,d],k)=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="${d?1.5:1}"${d?' stroke-dasharray="6 4"':''}/><text x="${W-pr+6}" y="${ly[k]}" style="fill:${col}">${esc(l)}</text>`});
+ const line=a=>a.map(p=>`${X(p.t)},${Y(p.g)}`).join(' ');
+ for(const [sym,a] of H0.S){if(sym===H0.hi||a.length<2)continue;g+=`<polyline points="${line(a)}" fill="none" stroke="var(--mute)" stroke-opacity=".35" stroke-width="1.5" stroke-linejoin="round"/>`}
+ const ha=H0.S.get(H0.hi)||[],hx=H0.src.find(x=>x.symbol===H0.hi),col=hx?.hold?'var(--up)':'var(--acc)';
+ if(ha.length>=2)g+=`<polyline points="${line(ha)}" fill="none" stroke="var(--panel)" stroke-width="5" stroke-linejoin="round"/><polyline points="${line(ha)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ if(ha.length){const p=ha.at(-1);g+=`<circle cx="${X(p.t)}" cy="${Y(p.g)}" r="4.5" fill="${col}" stroke="var(--panel)" stroke-width="2"/><text x="${X(p.t)-8}" y="${Y(p.g)+(p.g>b?18:-10)}" text-anchor="end" style="fill:var(--ink);font-weight:600">${esc(base(H0.hi))} ${esc(fmt(p.g))}</text>`}
+ const fT=t=>new Date(t).toLocaleString('th-TH',t1-t0>4*864e5?{day:'numeric',month:'short'}:{weekday:'short',hour:'2-digit',minute:'2-digit'});
+ [[t0,'start'],[t0+(t1-t0)/2,'middle'],[t1,'end']].forEach(([t,an],k)=>{if(t1-t0<3600e3&&k===1)return;g+=`<text x="${X(t)}" y="${H-8}" text-anchor="${an}">${esc(k===2&&Date.now()-t<5*3600e3?'ล่าสุด':fT(t))}</text>`});
+ g+=`<g class="xh" style="display:none"><line y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="3 4"/><circle r="5" fill="${col}" stroke="var(--panel)" stroke-width="2"/></g>`;
+ svg.innerHTML=g;svg._hg={X,Y,W,ha,fT,sym:H0.hi};
+}
+(()=>{const s=$('#homeChart'),t=$('#homeTip');if(!s||!t)return;
+ const show=e=>{const G=s._hg;if(!G||!G.ha.length)return;const r=s.getBoundingClientRect();const x=(e.clientX-r.left)*(G.W/r.width);
+  let i=0,bd=Infinity;G.ha.forEach((p,k)=>{const d=Math.abs(G.X(p.t)-x);if(d<bd){bd=d;i=k}});const p=G.ha[i],X=G.X(p.t),Y=G.Y(p.g);
+  const h=s.querySelector('.xh');if(h){h.style.display='';const l=h.querySelector('line');l.setAttribute('x1',X);l.setAttribute('x2',X);const c=h.querySelector('circle');c.setAttribute('cx',X);c.setAttribute('cy',Y)}
+  const bf=Number(cfg.trendBuf||2),nd=((1+bf/100)/(1+p.g/100)-1)*100;
+  t.textContent=`${base(G.sym)} · ${G.fT(p.t)} · ${p.g>=0?'เหนือ':'ใต้'}เส้น ${Math.abs(p.g).toFixed(1)}%${nd>0?` · ขาดอีก ${nd.toFixed(1)}% ถึงจุดซื้อ`:' · ถึงจุดซื้อ'}`;
+  t.style.display='block';const px=X*r.width/G.W;t.style.left=Math.min(r.width-t.offsetWidth,Math.max(0,px-t.offsetWidth/2))+'px';t.style.top=Math.max(0,Y*r.height/+s.getAttribute('height')-44)+'px'};
+ s.addEventListener('pointermove',show);s.addEventListener('pointerdown',show);
+ s.addEventListener('pointerleave',()=>{const h=s.querySelector('.xh');if(h)h.style.display='none';t.style.display='none'});
+ $('#homeBars').addEventListener('click',e=>{const bt=e.target.closest('[data-hsym]');if(!bt||!HOME)return;homeHi=bt.dataset.hsym;HOME.hi=homeHi;$$('#homeBars [data-hsym]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.hsym===homeHi)));drawHome()})})();
 function demoExp(){const out=[];const n=eq.length;for(let i=0;i<n;i++){const day=new Date(Date.now()+7*3600e3-(n-1-i)*86400e3).toISOString().slice(0,10);out.push({day,ret_pct:(eq[i]/eq[0]-1)*100*0.8+Math.sin(i/4)*0.6})}return out}
 function cmpView(){
  const s=$('#cmp'),note=$('#cmpNote');if(!s)return;
@@ -1245,31 +1303,75 @@ function journalView(){
 }
 function feedView(){
  const el=$('#cFeed');if(!el)return;const c=CX();if(!c){el.innerHTML='';return}
- const S=(c.sittings||[]).slice(0,2).reverse();const msgs=[];
- for(const st of S){msgs.push(`<div class="fday">รอบ ${esc(sitT(st))} ${esc(sitD(st))}</div>`);
+ const S=(c.sittings||[]).slice(0,2).reverse();const groups=[];let n=0;
+ for(const st of S){const msgs=[],when=`${sitT(st)} · ${sitD(st)}`;
   for(const x of (st.decisions||[]).filter(k=>!k.scout&&(k.votes||[]).length)){
-   for(const v of pollsOf(x)){const n=PN[v.pole]||[v.pole,'','?','#6b7280'];const w=VW[v.vote]||[v.vote,''];
-    msgs.push(`<div class="fmsg${v.counted===false?' dim':''}"><span class="pav" style="background:${n[3]}" aria-hidden="true">${esc(n[2])}</span><div class="fb"><b>${esc(n[0])}</b> <span class="tag ${w[1]}">${esc(w[0])} ${esc(base(x.symbol))}</span>${v.counted===false?' <span class="tag">ไม่นับเสียง</span>':''}<span>${esc(v.say||v.why)}</span></div></div>`)}
-   msgs.push(`<div class="fmsg"><span class="pav" aria-hidden="true">🔔</span><div class="fb"><b>ประธานสภา</b> <span class="small">${esc(base(x.symbol))}</span><span>${esc(x.chair||x.reason)}</span></div></div>`)}}
+   for(const v of pollsOf(x)){const p=PN[v.pole]||[v.pole,'','?','#6b7280'];const w=VW[v.vote]||[v.vote,''];
+    msgs.push(`<div class="fmsg${v.counted===false?' dim':''}"><span class="pav" style="background:${p[3]}" aria-hidden="true">${esc(p[2])}</span><div class="fb"><b>${esc(p[0])}</b> <span class="tag ${w[1]}">${esc(w[0])} ${esc(base(x.symbol))}</span>${v.counted===false?' <span class="tag">ไม่นับเสียง</span>':''}<span>${esc(v.say||v.why)}</span></div></div>`)}
+   msgs.push(`<div class="fmsg"><span class="pav" aria-hidden="true">🔔</span><div class="fb"><b>ประธานสภา</b> <span class="small">${esc(base(x.symbol))} · รอบ ${esc(when)}</span><span>${esc(x.chair||x.reason)}</span></div></div>`)}
+  n+=msgs.length;
+  groups.push(`<div class="fgrp"><div class="fday"><span><b>รอบ ${esc(sitT(st))}</b> ${esc(sitD(st))} · ${esc(fmtAgo(st.at))}</span></div>${msgs.join('')||'<p class="why">รอบนี้ไม่มีโหวต</p>'}</div>`)}
  const W2=alerts.filter(a=>String(a.t).includes('เฝ้าราคา')).slice(0,5).reverse();
- for(const a of W2)msgs.push(`<div class="fmsg"><span class="pav" aria-hidden="true">👀</span><div class="fb"><b>เฝ้าราคา</b> <span class="small">${esc(hoursAgo(a.h))}</span><span>${esc(a.t)}</span></div></div>`);
+ if(W2.length){groups.push(`<div class="fgrp"><div class="fday"><span><b>เฝ้าราคาระหว่างรอบ</b> ล่าสุด ${esc(hoursAgo(W2.at(-1).h))}</span></div>${W2.map(a=>`<div class="fmsg"><span class="pav" aria-hidden="true">👀</span><div class="fb"><b>เฝ้าราคา</b> <span class="small">${esc(hoursAgo(a.h))}</span><span>${esc(a.t)}</span></div></div>`).join('')}</div>`);n+=W2.length}
  const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<40;
- el.innerHTML=msgs.length?msgs.join(''):'<p class="why">สภายังไม่เคยประชุม</p>';
+ el.innerHTML=groups.length?groups.join(''):'<p class="why">สภายังไม่เคยประชุม</p>';
  if(atBottom||!el.dataset.seen){el.scrollTop=el.scrollHeight;el.dataset.seen='1'}
- $('#cFeedS').textContent=S.length?`2 รอบล่าสุด · ${msgs.length} ข้อความ`:'';
+ $('#cFeedS').textContent=S.length?`${S.length} รอบล่าสุด (${S.map(sitT).join(' และ ')}) · ${n} ข้อความ`:'';
 }
 function demoPx(sym){const k=base(sym).charCodeAt(0);let p={ETH:52000,BTC:3e6,XRP:20,SOL:6000,ADA:24}[base(sym)]||100;const out=[];seed=k*97;
  for(let i=0;i<200;i++){p*=1+(rnd()-0.48)*0.035;out.push({day:new Date(Date.now()+7*3600e3-(199-i)*86400e3).toISOString().slice(0,10),close:p})}
  out.forEach((x,i)=>{const w=out.slice(Math.max(0,i-99),i+1);x.ma=i>=99?w.reduce((a,y)=>a+y.close,0)/w.length:null});return out}
+/* price chart data per coin, read when the chart needs it: daily closes from price_daily (the bot saves 200 days
+   every morning after 07:30), or when that table has no rows for the coin, the prices the bot keeps every 5 minutes */
+const PXC={};
+async function loadPx(sym){
+ const c=PXC[sym];if(c&&(c.busy||Date.now()-c.at<5*60e3))return;PXC[sym]={...(c||{}),busy:true,at:c?.at||0};
+ const out={at:Date.now(),daily:null,snaps:[],track:null,err:null};
+ try{
+  const d=await sb.from('price_daily').select('day,close,ma').eq('symbol',sym).order('day',{ascending:false}).limit(200);
+  if(d.error)out.err=d.error.message;else out.daily=(d.data||[]).slice().reverse();
+  if(!out.daily||out.daily.length<2){
+   const since=new Date(Date.now()-7*864e5).toISOString();
+   for(let pg=0;pg<3;pg++){const r=await sb.from('price_snapshots').select('at,last').eq('symbol',sym).gte('at',since).order('at',{ascending:false}).range(pg*1000,pg*1000+999);
+    if(r.error||!r.data?.length)break;out.snaps.push(...r.data);if(r.data.length<1000)break}
+   out.snaps.reverse();
+   const t=await sb.from('track_state').select('day,at').eq('id',1).maybeSingle();if(!t.error)out.track=t.data||null}
+ }catch(e){out.err=e.message}
+ PXC[sym]=out;if(($('#pxSym')?.value||'')===sym)pxView()}
 function pxView(){
  const s=$('#px'),sel=$('#pxSym'),note=$('#pxNote');if(!s||!sel)return;
  const syms=String(cfg.trendSyms||'').split(',').map(x=>x.trim()).filter(Boolean);
  if(sel.options.length!==syms.length||[...sel.options].some((o,i)=>o.value!==syms[i])){const cur=sel.value;sel.innerHTML=syms.map(x=>`<option value="${esc(x)}">${esc(base(x))}</option>`).join('');if(syms.includes(cur))sel.value=cur}
  const sym=sel.value||syms[0];if(!sym){s.innerHTML='';return}
- const all=LIVE?KX?.plan?.px:null;
- if(LIVE&&all==null){s.innerHTML='';note.textContent='รัน SQL 20261229200000_plan.sql และอัปโหลด bot-tick รุ่นใหม่ก่อน บอทเก็บราคาปิดรายวันทุกเช้าหลัง 07:30 น.';return}
- const rows=LIVE?all.filter(r=>r.symbol===sym).map(r=>({day:String(r.day),close:Number(r.close),ma:r.ma==null?null:Number(r.ma)})):demoPx(sym);
- if(rows.length<2){s.innerHTML='';note.textContent='ยังไม่มีราคารายวันของเหรียญนี้ บอทเก็บให้ทุกเช้าหลัง 07:30 น.';return}
+ if(LIVE&&!KX?.plan){s.innerHTML='';note.textContent='รัน SQL 20261229200000_plan.sql และอัปโหลด bot-tick รุ่นใหม่ก่อน บอทเก็บราคาปิดรายวันทุกเช้าหลัง 07:30 น.';return}
+ const pc=LIVE?PXC[sym]:null;
+ if(LIVE&&(!pc||!pc.busy&&Date.now()-pc.at>=5*60e3))loadPx(sym);
+ if(LIVE&&(!pc||pc.busy&&!pc.daily&&!pc.snaps)){if(!s.innerHTML)note.textContent='กำลังโหลดราคา…';return}
+ const dly=LIVE?(pc.daily||[]).map(r=>({day:String(r.day),close:Number(r.close),ma:r.ma==null?null:Number(r.ma)})):demoPx(sym);
+ if(dly.length>=2)return pxDaily(s,note,sym,dly);
+ const sn=LIVE?(pc.snaps||[]):[];
+ // one point per hour (the last price of each hour), plus the newest price
+ const pts=[];for(const r of sn){const t=Date.parse(r.at),h=Math.floor(t/3600e3),v=Number(r.last);if(!(v>0))continue;if(pts.length&&pts.at(-1).h===h)pts[pts.length-1]={h,t,v};else pts.push({h,t,v})}
+ const why=pc?.err?`อ่านตารางราคารายวันไม่ได้ (${pc.err}) `:'';
+ const today=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+ const trk=pc?.track?.day===today?`บอทรันขั้นติดตามผลวันนี้แล้วตอน ${new Date(pc.track.at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น. แต่ไม่ได้บันทึก`:pc?.track?`บอทรันขั้นติดตามผลรายวันครั้งล่าสุดวันที่ ${String(pc.track.day).slice(5).split('-').reverse().join('/')}`:'บอทยังไม่เคยรันขั้นติดตามผลรายวัน';
+ if(pts.length<2){s.innerHTML='';note.textContent=`${why}ยังไม่มีราคาของเหรียญนี้ทั้งรายวันและราย 5 นาที · ${trk}`;return}
+ // the average line from the council sittings (each sitting keeps the line it used)
+ const sits=(KX?.council?.sittings||[]).map(st=>({t:Date.parse(st.at),d:(st.decisions||[]).find(k=>k.symbol===sym)})).filter(x=>x.d&&Number(x.d.ma)>0).sort((a,b)=>a.t-b.t);
+ const maAt=t=>{let m=null;for(const x of sits){if(x.t<=t)m=Number(x.d.ma);else{if(m==null)m=Number(x.d.ma);break}}return m};
+ const v=pts.map(p=>p.v),m=sits.length?pts.map(p=>maAt(p.t)):[];
+ const lo=Math.min(...v),hi=Math.max(...v),maNow=m.length?m.at(-1):null;
+ const showMa=maNow!=null&&m.every(y=>y>=lo-(hi-lo)*1.5&&y<=hi+(hi-lo)*1.5);
+ const mk=orders.filter(o=>o.c===base(sym)&&o.st==='ได้ของ').map(o=>{const t=Date.now()-o.h*3600e3;let i=-1,best=Infinity;pts.forEach((p,k)=>{const dd=Math.abs(p.t-t);if(dd<best){best=dd;i=k}});return best<=90*60e3?{i,side:o.side}:null}).filter(Boolean);
+ drawLine(s,v,{fmt:x=>pshort(x),extra:showMa?m:[],xt:timeTicks(pts.map(p=>p.t)),
+  over:(X,Y)=>{let g='';if(showMa)g+=`<polyline points="${m.map((y,i)=>`${X(i)},${Y(y)}`).join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+   for(const o of mk){const x=X(o.i),y=Y(v[o.i]);g+=o.side==='buy'?`<polygon points="${x},${y+6} ${x-6},${y+16} ${x+6},${y+16}" fill="var(--up)"/>`:`<polygon points="${x},${y-6} ${x-6},${y-16} ${x+6},${y-16}" fill="var(--down)"/>`}return g},
+  tip:i=>`${tlabel(pts[i].t)} · ฿${pshort(v[i])}${m[i]!=null?` · เส้น ${cfg.trendMa} วัน ฿${pshort(m[i])}`:''}`});
+ const days=Math.max(1,Math.round((pts.at(-1).t-pts[0].t)/864e5));
+ const gap=maNow?(v.at(-1)/maNow-1)*100:null;
+ note.textContent=`ราคา ${days} วันล่าสุด จุดละ 1 ชั่วโมง จากราคาที่บอทเก็บทุก 5 นาที${showMa?` · เส้นประคือเส้น ${cfg.trendMa} วัน`:gap!=null?` · ตอนนี้ราคา${gap>=0?'เหนือ':'ใต้'}เส้น ${cfg.trendMa} วัน (฿${pshort(maNow)}) ${Math.abs(gap).toFixed(1)}%`:''} · ▲ ซื้อ ▼ ขาย ${mk.length?mk.length+' ไม้':'ยังไม่มีไม้ในช่วงนี้'}. ${why}ราคาปิดรายวันย้อนหลัง 200 วันของเหรียญนี้ยังไม่มีในฐานข้อมูล (${trk}) พอมีแล้วกราฟจะเปลี่ยนเป็นรายวันเอง`;
+}
+function pxDaily(s,note,sym,rows){
  const v=rows.map(r=>r.close),m=rows.map(r=>r.ma),idx=new Map(rows.map((r,i)=>[r.day,i]));
  const dayOfH=h=>new Date(Date.now()+7*3600e3-h*3600e3).toISOString().slice(0,10);
  const mk=orders.filter(o=>o.c===base(sym)&&o.st==='ได้ของ').map(o=>({i:idx.get(dayOfH(o.h)),side:o.side})).filter(o=>o.i!=null);
@@ -1277,7 +1379,7 @@ function pxView(){
   over:(X,Y)=>{let g='';const seg=m.map((y,i)=>y==null?null:`${X(i)},${Y(y)}`).filter(Boolean);if(seg.length>1)g+=`<polyline points="${seg.join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
    for(const o of mk){const x=X(o.i),y=Y(v[o.i]);g+=o.side==='buy'?`<polygon points="${x},${y+6} ${x-6},${y+16} ${x+6},${y+16}" fill="var(--up)"/>`:`<polygon points="${x},${y-6} ${x-6},${y-16} ${x+6},${y-16}" fill="var(--down)"/>`}return g},
   tip:i=>`${rows[i].day.slice(5).split('-').reverse().join('/')} · ฿${pshort(v[i])}${m[i]!=null?` · เส้น ${cfg.trendMa} วัน ฿${pshort(m[i])}`:''}`});
- note.textContent=`เส้นทึบคือราคาปิดรายวัน เส้นประคือค่าเฉลี่ย ${cfg.trendMa} วัน ▲ เขียวคือซื้อ ▼ แดงคือขาย (ไม้ที่ได้ของ) ${mk.length?mk.length+' ไม้ในช่วงนี้':'ยังไม่มีไม้ในช่วงนี้'}${LIVE?'':' (ข้อมูลจำลอง)'}`;
+ note.textContent=`ราคาปิดรายวัน ${rows.length} วัน เส้นประคือค่าเฉลี่ย ${cfg.trendMa} วัน ▲ เขียวคือซื้อ ▼ แดงคือขาย (ไม้ที่ได้ของ) ${mk.length?mk.length+' ไม้ในช่วงนี้':'ยังไม่มีไม้ในช่วงนี้'}${LIVE?'':' (ข้อมูลจำลอง)'}`;
 }
 function depView(){
  const el=$('#depList');if(!el)return;
@@ -1497,7 +1599,7 @@ async function loadLive(full=true){
   signals:(()=>{const a=sg.error?[]:(sg.data||[]);const d0=a[0]?.day;return a.filter(x=>x.day===d0).sort((x,y)=>Number(y.hold)-Number(x.hold)||Number(y.mom_pct??-1e9)-Number(x.mom_pct??-1e9))})(),
   trendRun:tr.error?null:(tr.data||[])[0]||null,speedCol:'trend_speed_min' in r,poles3:'trend_speed_min' in r,trendSlot:null,
   brake:{on:!!r.brake_on,at:r.brake_at||null,col:'brake_on' in r}};
- if('brake_on' in r&&(full||!HV.plan)){const [jr,te,pd,bd]=await Promise.all([q.from('decision_journal').select('*').order('at',{ascending:false}).limit(60),q.from('track_expected').select('day,ret_pct').order('day',{ascending:true}).limit(400),q.from('price_daily').select('symbol,day,close,ma').order('day',{ascending:false}).limit(1000),q.from('bitkub_deposits').select('*').order('time',{ascending:false}).limit(12)]);
+ if('brake_on' in r&&(full||!HV.plan)){const [jr,te,pd,bd]=await Promise.all([q.from('decision_journal').select('*').order('at',{ascending:false}).limit(60),q.from('track_expected').select('day,ret_pct').order('day',{ascending:true}).limit(400),q.from('price_daily').select('symbol,day,close,ma').gte('day',new Date(Date.now()+7*3600e3-31*864e5).toISOString().slice(0,10)).order('day',{ascending:true}).limit(1000),q.from('bitkub_deposits').select('*').order('time',{ascending:false}).limit(12)]);
   HV.plan={journal:jr.error?null:jr.data||[],expected:te.error?null:te.data||[],px:pd.error?null:(pd.data||[]).slice().sort((a,b)=>String(a.day).localeCompare(String(b.day))),deposits:bd.error?null:bd.data||[]}}
  KX.plan='brake_on' in r?HV.plan:null;
  if('trend_speed_min' in r){const ts=await q.from('trend_slots').select('slot_at,speed_min,decided_at,executed_at,note').order('slot_at',{ascending:false}).limit(1);if(!ts.error)KX.trendSlot=(ts.data||[])[0]||null}
