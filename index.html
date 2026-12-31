@@ -346,6 +346,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>หน้านี้คือภาพรวมในหน้าเดียว ดูได้ว่าตอนนี้เงินรวมเท่าไร วันนี้ได้หรือเสีย และบอทยังทำงานอยู่ไหม ถ้ามีอะไรผิดปกติ แถบในกล่องด่านความเสี่ยงจะเปลี่ยนเป็นสีส้มหรือแดง ชี้เมาส์บนกราฟเพื่อดูยอดของแต่ละวันได้</p></details>
   <div class="card" id="homeCard" style="margin-bottom:16px"><header><h3 id="homeT">สภาบอทตอนนี้</h3><span id="brakeBadge"></span></header><p class="homeSum" id="homeSum"></p><div class="chart" id="homeChartW"><svg class="c" id="homeChart" height="220" role="img" aria-label="กราฟเส้น ราคาแต่ละเหรียญเทียบกับเส้นค่าเฉลี่ย"></svg><div class="tip" id="homeTip"></div></div><div class="hchips" id="homeBars"></div><p class="small" id="homeNote" style="margin:8px 0 0"></p></div>
   
+  <div class="card" id="polesCard" hidden style="margin-bottom:16px"></div>
   <div class="card" id="liveCard" style="margin-bottom:16px">
     <div class="lv2">
       <div class="lvst" id="lvSt"><span class="pulse" id="lvPulse"></span><div><b id="lvStT">กำลังตรวจ</b><span class="small" id="lvStS"></span></div></div>
@@ -1780,7 +1781,21 @@ function depView(){
 $('#pxSym')?.addEventListener('change',pxView);
 $('#pxRange')?.addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r||!PXR[r])return;pxR=r;pxView()});
 hover('#cmp','#cmpTip');hover('#px','#pxTip');
-function render(){verdictView();watchView();homeView();cmpView();holdNowView();tpView();splitView();feedView();journalView();pxView();depView();header();dayLine();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();walletView();moneyView();trendView();scoreView();councilView();readyView();connView();dcaView();orderView();alertView();quotaView();alive();markChanged()}
+function render(){verdictView();watchView();homeView();cmpView();holdNowView();tpView();splitView();feedView();journalView();pxView();depView();header();dayLine();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();walletView();moneyView();trendView();scoreView();councilView();readyView();connView();dcaView();orderView();alertView();quotaView();alive();markChanged();try{window.Poles?.render?.()}catch(e){}}
+
+/* read-only view of this page's data for poles.js (31 Dec 2026): snap() returns a JSON copy, so the file cannot change
+   the bot's data, settings or orders. Without poles.js nothing here runs. */
+window.BOT_VIEW=Object.freeze({
+ snap(){try{const c=CX(),cfg0={...cfg};let watch=null;try{watch=watchRows()}catch(e){}
+  const held=heldCoins(),syms=new Set([...held.map(x=>x.sym),...(watch||[]).map(r=>r.sym),'BTC_THB',...((c?.sittings||[])[0]?.decisions||[]).map(x=>x.symbol)]);
+  const px={};syms.forEach(s=>{const p=coinPx(s);if(p)px[s]=p});
+  return JSON.parse(JSON.stringify({live:LIVE,loggedIn,killed,cfg:cfg0,det:DET(),wallet:W()||null,flows:FLOWS(),capital:capitalNow(),equity:equityNow(),today:dailyPnl().at(-1)?.v??0,
+   council:c?{engine:c.engine,needBuy:c.needBuy,needSell:c.needSell,confirm:c.confirm,tradeHours:c.tradeHours,poles:c.poles,chair:c.chair,mktVol:c.mktVol,sittings:(c.sittings||[]).slice(0,3)}:null,
+   held,watch,px,dcaHold,tp:LIVE?KX?.tp||{}:{},tpCols:LIVE?!!KX?.tpCols:true,pocket:LIVE?KX?.pocket??null:null,brake:BRK(),apiBad:connBad(API()),check:CHK()||null,
+   runs:allRuns().slice(0,20),nextSit:nextSit(),nextDca:nextDca(),meet:meetState(c),daily:(LIVE?KX?.daily||[]:[]).slice(-60).map(r=>({day:r.day,peak_profit_thb:r.peak_profit_thb})),
+   orders:orders.slice(0,40).map(o=>({id:o.raw?.id??null,at:Date.now()-o.h*3600e3,ft:o.ft!=null?Date.now()-o.ft*3600e3:null,c:o.c,side:o.side,p:o.p,thb:o.thb,st:o.st,sg:o.sg,why:o.why,paper:!!o.paper,status:o.raw?.status??(o.st==='ได้ของ'?'filled':null)}))}))}catch(e){return null}},
+ fmt:Object.freeze({money,signed,pshort}),
+ poles:JSON.parse(JSON.stringify(PN))});
 
 /* login */
 function loginArt(){let p='',x=0,y=200;const pts=[];for(let i=0;i<=60;i++){y+= (rnd()-0.48)*22;y=Math.max(60,Math.min(260,y));pts.push([i*10,y])}
@@ -1882,7 +1897,7 @@ $('#fStrat').onchange=orderView;$('#fText').oninput=orderView;
 /* routing */
 const views={overview:'ภาพรวม',trend:'สูตรหลัก (ขั้นสูง)',council:'สภาบอท',dca:'DCA',orders:'รายการซื้อขาย',ready:'พร้อมเทรดจริง',alerts:'แจ้งเตือน',config:'ตั้งค่า'};
 /* sub-tabs: each long page shows one group of cards at a time (the choice is kept in this browser) */
-const SUBS={overview:[['now','ตอนนี้',['homeCard','liveCard','dayCard','kpis','holdNowCard']],['profit','กำไร',['splitCard','cmpCard','ovEq','ovMoney']],['bot','ระบบบอท',['ovAlloc','ovRuns','ovRecent']]],
+const SUBS={overview:[['now','ตอนนี้',['homeCard','polesCard','liveCard','dayCard','kpis','holdNowCard']],['profit','กำไร',['splitCard','cmpCard','ovEq','ovMoney']],['bot','ระบบบอท',['ovAlloc','ovRuns','ovRecent']]],
  council:[['meet','ประชุม',['cMeet','cWatchCard','cVerdict','cTop','cFeedCard','cKpis']],['room','ห้องประชุม',['cRoomW','cScoutCard']],['tp','ขายทำกำไร',['cTpCard']],['you','ยกเรื่องและประชุมด่วน',['cCallCard','cYouW']],['log','บันทึก',['cLinesCard','cJourCard','cLogCard']]],
  dca:[['hold','ที่ถืออยู่',['dcaKpis','dcaHoldW']],['buys','ซื้อขายล่าสุด',['dcaBuysCard']]],
  orders:[['chart','กราฟราคา',['pxCard']],['list','รายการ',['ordFilters','ordTable']]]};
@@ -2156,5 +2171,6 @@ const start=d=>{
 H?.ready?H.ready(start):start(H?.data??{});
 }
 </script>
+<script src="poles.js" onerror="void 0"></script>
 </body>
 </html>
