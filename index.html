@@ -829,7 +829,7 @@ function splitView(){
  const paid=dcaHold.reduce((a,b)=>a+b.cost,0);
  const pct=(v,b)=>b>0?(v/b*100).toFixed(2)+'%':'-';
  const extra=[Math.abs(n.g)>0.005?`กริดเก่า ${signed(n.g)}`:null,n.wf>0.005?`ค่าถอน ${money(-n.wf)}`:null].filter(Boolean);
- const tiles=[[`สูตรหลัก (${mainShort()})`,n.t,`${pct(n.t,budget)} ของงบ ${money(budget,0)}`,SPC.t],['DCA',n.d,paid>0?`${pct(n.d,paid)} ของเงินที่ซื้อ ${money(paid,0)}`:'ยังไม่ได้ซื้อ',SPC.d],['รวมทั้งพอร์ต',n.tot,`${pct(n.tot,cap)} ของเงินที่ใส่${extra.length?' · รวม'+extra.join(' '):''}`,SPC.a]];
+ const tiles=[[`สูตรหลัก (${mainShort()})`,n.t,`${pct(n.t,budget)} ของงบ ${money(budget,0)}`,SPC.t],['DCA',n.d,paid>0?`${pct(n.d,paid)} ของเงินที่ซื้อ ${money(paid)}`:'ยังไม่ได้ซื้อ',SPC.d],['รวมทั้งพอร์ต',n.tot,`${pct(n.tot,cap)} ของเงินที่ใส่${extra.length?' · รวม'+extra.join(' '):''}`,SPC.a]];
  k.innerHTML=tiles.map(([a,v,c,col])=>`<div class="kpi" style="border-top:3px solid ${col}"><span>${esc(a)}</span><strong class="${cls(v)}">${esc(signed(v))}</strong><em class="mute">${esc(c)}</em></div>`).join('');
  // coins of each side
  const hold=Object.entries(det.holdings||{}).filter(([,h])=>Number(h.qty)>0);
@@ -1825,6 +1825,16 @@ async function sbClient(){
 /* Every minute the page reads only small tables (light). Big ones (orders, prices, 90 days, runs)
    are read every 5 minutes or when you press reload, to keep Supabase egress low. */
 const FULL_EVERY=5*60e3;let lastFull=0,HV={},TS={day:null,rows:[]};
+/* the bot's 5-minute prices of the last 72 hours, oldest first. Supabase sends at most 1,000 rows per request, so the
+   first read goes newest first page by page (up to 12 pages), and later reads fetch only the rows newer than the newest one kept */
+let SNAPC={key:'',rows:[]};
+async function snapRows(q,syms,since){
+ const key=[...syms].sort().join(','),keep=SNAPC.key===key&&SNAPC.rows.length;
+ if(keep){const last=SNAPC.rows.at(-1).at;const {data,error}=await q.from('price_snapshots').select('symbol,at,last').in('symbol',syms).gt('at',last).order('at',{ascending:true}).limit(1000);
+  if(!error&&(data||[]).length<1000){SNAPC.rows=SNAPC.rows.concat(data||[]).filter(r=>r.at>=since);return SNAPC.rows}}
+ const out=[];for(let pg=0;pg<12;pg++){const {data,error}=await q.from('price_snapshots').select('symbol,at,last').in('symbol',syms).gte('at',since).order('at',{ascending:false}).range(pg*1000,pg*1000+999);
+  if(error||!data)break;out.push(...data);if(data.length<1000)break}
+ out.reverse();SNAPC={key,rows:out};return out}
 async function loadLive(full=true){
  const q=sb;now=new Date();full=full||!HV.od;
  const keep=k=>Promise.resolve(HV[k]);
@@ -1866,8 +1876,8 @@ async function loadLive(full=true){
  const syms=[...new Set([...(dh.data||[]).map(h=>h.coin+'_THB'),...String(cfg.trendSyms||'').split(',').filter(Boolean)])];
  const since=new Date(Date.now()-72*3600e3).toISOString();
  if(full){const snaps={},snapsT={};
-  if(syms.length){const {data:ps}=await q.from('price_snapshots').select('symbol,at,last').in('symbol',syms).gte('at',since).order('at',{ascending:true}).limit(5000);
-   (ps||[]).forEach(p=>{(snaps[p.symbol]=snaps[p.symbol]||[]).push(Number(p.last));(snapsT[p.symbol]=snapsT[p.symbol]||[]).push({t:Date.parse(p.at),v:Number(p.last)})})}
+  if(syms.length){const ps=await snapRows(q,syms,since);
+   ps.forEach(p=>{(snaps[p.symbol]=snaps[p.symbol]||[]).push(Number(p.last));(snapsT[p.symbol]=snapsT[p.symbol]||[]).push({t:Date.parse(p.at),v:Number(p.last)})})}
   const {data:fl0}=await q.from('orders').select('symbol,side,amount,receive,status,strategy,updated_at,created_at').eq('status','filled').gte('updated_at',since).limit(2000);
   HV={od,dh,dp,br,br2,snaps,snapsT,fl:fl0};lastFull=Date.now();
   // trend scores of every coin: one small query for the newest day, the rows only when the day changed (about 200 rows a day)
@@ -1882,7 +1892,7 @@ async function loadLive(full=true){
   st:STT[o.status]||o.status,sg:o.strategy,ft:o.status==='filled'?hAgo(o.updated_at||o.created_at):undefined,why:o.reason+(o.error?' ('+o.error+')':''),cut:false,paper:o.mode==='paper',raw:o}));
  set(orders,ords);
  // DCA
- set(dcaHold,(dh.data||[]).filter(h=>Number(h.qty)>0||Number(h.realized_thb||0)!==0).map(h=>{const cost=Number(h.cost_thb)+Number(h.realized_thb||0);return{c:h.coin,cost,q:Number(h.qty)||0,real:Number(h.realized_thb||0),val:Number(h.qty)>0?(Number(h.qty)*(lastP(h.coin+'_THB')||0)||cost):0}}));
+ set(dcaHold,(dh.data||[]).filter(h=>Number(h.qty)>0||Number(h.realized_thb||0)!==0).map(h=>{const cost=Number(h.cost_thb)+Number(h.realized_thb||0),lp=(BK[h.coin+'_THB']&&Date.now()-BK[h.coin+'_THB'].at<120e3?BK[h.coin+'_THB'].v:null)||lastP(h.coin+'_THB');return{c:h.coin,cost,q:Number(h.qty)||0,real:Number(h.realized_thb||0),val:Number(h.qty)>0?(Number(h.qty)*(lp||0)||cost):0}}));
  set(dcaBuys,ords.filter(o=>o.sg==='dca'&&o.raw.status==='filled').slice(0,10).reverse().map(o=>({d:Math.round(o.h/24),c:o.c,thb:o.thb,why:o.why,side:o.side})));
  // equity
  const days=(dp.data||[]).map(x=>Number(x.end_equity_thb??x.start_equity_thb));
