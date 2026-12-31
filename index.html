@@ -770,7 +770,9 @@ hover('#eq','#eqTip');
 $('#eqRange').addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r)return;eqR=r;$$('#eqRange button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));drawEq()});
 /* daily profit, deposits taken out. Live: end - start - flows of each day. Demo: day-to-day change */
 function dailyPnl(){
- if(LIVE&&KX?.daily?.length)return KX.daily.slice(-14).map(x=>({d:x.day,v:Number(x.end_equity_thb??x.start_equity_thb)-Number(x.start_equity_thb)-Number(x.flows_thb||0)})).filter(x=>Number.isFinite(x.v));
+ if(LIVE&&KX?.daily?.length){// the day's money in and out from the recorded cash_flows (Bangkok day), so a change of the starting money in settings is not counted as a deposit; daily_pnl.flows_thb only without that table
+ const fd=d=>FLOWS().filter(f=>new Date(Date.parse(f.at)+7*3600e3).toISOString().slice(0,10)===String(d)).reduce((a,f)=>a+(f.kind==='deposit'?Number(f.thb):-(Number(f.thb)-Number(f.fee_thb||0))),0);
+ return KX.daily.slice(-14).map(x=>({d:x.day,v:Number(x.end_equity_thb??x.start_equity_thb)-Number(x.start_equity_thb)-(KX.flowsOk?fd(x.day):Number(x.flows_thb||0))})).filter(x=>Number.isFinite(x.v))}
  const out=[];for(let i=Math.max(1,eq.length-14);i<eq.length;i++){const v=eq[i]-eq[i-1];if(Number.isFinite(v))out.push({d:dayLabel(eq.length-1-i),v})}return out;
 }
 function pnlBars(){
