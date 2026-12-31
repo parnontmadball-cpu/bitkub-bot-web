@@ -606,6 +606,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <label class="chk"><input id="c-nRisk" type="checkbox"> เมื่อด่านความเสี่ยงทำงานหรือบอทหยุด</label>
       <label class="chk"><input id="c-nCouncil" type="checkbox"> เมื่อสภาบอทตัดสินเรื่องที่คุณยกเข้าสภา</label>
       <label class="chk"><input id="c-nQuota" type="checkbox"> เมื่อโควตาฟรีใกล้เต็ม</label>
+      <label class="chk"><input id="c-nSummary" type="checkbox"> สรุปเช้าทาง Telegram วันละครั้ง หลัง 07:30 น. (มูลค่าพอร์ต กำไร เหรียญที่ถือ และเหรียญที่ใกล้ซื้อหรือขาย)</label>
+      <p class="small" style="margin:4px 0 0">ทดสอบว่า Telegram ใช้ได้: รันใน SQL Editor <code>insert into events (kind, text) values ('telegram_test', 'ทดสอบ');</code> ข้อความจะมาภายใน 1 นาที ขอสรุปทันทีใช้ <code>'summary_now'</code> แทน <code>'telegram_test'</code></p>
     </fieldset>
     <div id="cfgMsg"></div>
     <div class="save">
@@ -641,7 +643,7 @@ $$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic
 let seed=11;
 const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
 const F=0.0025;
-const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:25,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,dcaSellOn:true,dcaSellAbove:50,dcaSellShare:33,dcaSellCool:7,cTpOn:true,cTpPct:30,cTpPart:33,cTpDip:5,cTpRec:true,dcaTpPct:30,dcaRec:true,minVol:5,maxSpread:0.3,minAge:90,trendMa:100,trendSpeed:1440,trendSyms:'ETH_THB,BTC_THB,XRP_THB,SOL_THB,ADA_THB',trendBuf:2,sizing:true,trail:0,topN:0,mom:90,wdFee:20,nFill:true,nRisk:true,nCouncil:true,nQuota:true,quotaWarn:80,cur:'THB',rate:34,engine:'line'};
+const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:25,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,dcaSellOn:true,dcaSellAbove:50,dcaSellShare:33,dcaSellCool:7,cTpOn:true,cTpPct:30,cTpPart:33,cTpDip:5,cTpRec:true,dcaTpPct:30,dcaRec:true,minVol:5,maxSpread:0.3,minAge:90,trendMa:100,trendSpeed:1440,trendSyms:'ETH_THB,BTC_THB,XRP_THB,SOL_THB,ADA_THB',trendBuf:2,sizing:true,trail:0,topN:0,mom:90,wdFee:20,nFill:true,nRisk:true,nCouncil:true,nQuota:true,nSummary:true,quotaWarn:80,cur:'THB',rate:34,engine:'line'};
 const KEY='bitkub-bot-demo-cfg';
 let cfg={...DEF};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)cfg={...DEF,...s}}catch(e){}
@@ -1989,7 +1991,7 @@ async function loadLive(full=true){
  if(cfg.engine==='council'&&Number(r.council_poles)===3&&Number(r.council_need_buy)===2)cfg.engine='council3';
  const mainCols='strategy' in r;
  if(mainCols){cfg.trendSyms=String(r.trend_symbols||DEF.trendSyms);cfg.trendBuf=Number(r.trend_buffer_pct);cfg.sizing=r.trend_sizing==='vol';cfg.trail=Number(r.trend_trail_atr);cfg.topN=Number(r.trend_top_n);cfg.mom=Number(r.trend_mom_days);cfg.wdFee=Number(r.withdraw_fee_thb)}
- cfg.nFill=n.fill!==false;cfg.nRisk=n.risk!==false;cfg.nCouncil=n.council!==false;cfg.nQuota=n.quota!==false;
+ cfg.nFill=n.fill!==false;cfg.nRisk=n.risk!==false;cfg.nCouncil=n.council!==false;cfg.nQuota=n.quota!==false;cfg.nSummary=n.summary!==false;
  if(d.theme)cfg.theme=d.theme;if(d.accent)cfg.accent=d.accent;if(d.currency)cfg.cur=d.currency;if(d.usd_rate)cfg.rate=Number(d.usd_rate);
  cfg.dcaTime='09:00';
  killed=!r.trading_enabled;
@@ -2133,7 +2135,7 @@ async function liveSave(c){
  if(botRow&&'dca_sell_on' in botRow){row.dca_sell_on=!!c.dcaSellOn;row.dca_sell_above_pct=c.dcaSellAbove;row.dca_sell_share_pct=c.dcaSellShare;row.dca_sell_cooldown_days=c.dcaSellCool}
  if(KX?.mainCols){row.trend_symbols=c.trendSyms;row.trend_buffer_pct=c.trendBuf;row.trend_sizing=c.sizing?'vol':'equal';row.trend_trail_atr=c.trail;row.trend_top_n=c.topN;row.trend_mom_days=c.mom;row.withdraw_fee_thb=c.wdFee}
  row.mode=c.mode;
- row.notify={...(botRow?.notify||{}),fill:!!c.nFill,risk:!!c.nRisk,council:!!c.nCouncil,quota:!!c.nQuota};
+ row.notify={...(botRow?.notify||{}),fill:!!c.nFill,risk:!!c.nRisk,council:!!c.nCouncil,quota:!!c.nQuota,summary:!!c.nSummary};
  row.display={theme:c.theme,accent:c.accent,currency:c.cur,usd_rate:c.rate};
  row.updated_at=new Date().toISOString();
  const {error}=await sb.from('bot_config').update(row).eq('id',1);
