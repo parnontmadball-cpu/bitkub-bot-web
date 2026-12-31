@@ -207,119 +207,6 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 .card .help,fieldset .help{background:var(--panel2);border:0;margin:0 0 14px}
 .calc{display:grid;gap:6px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel2);font-size:14px}
 .msg{padding:10px 12px;border-radius:10px;margin:6px 0;font-size:14px;border:1px solid var(--warn);color:var(--warn)}
-.save{position:sti);gap:16px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.mt{margin-top:16px}
-@media(max-width:1000px){.g2{grid-template-columns:minmax(0,1fr)}}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-bottom:16px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);display:grid;gap:4px}
-.kpi span{font-size:13px;color:var(--mute)}
-.kpi strong{font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
-.kpi em{font-style:normal;font-size:13px;font-weight:600}
-.kpi svg{height:34px;width:100%}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.pxbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 8px}
-.seg button{border:0;border-radius:0;min-height:36px;background:transparent;font-size:13px;padding:0 12px}
-.seg button.on{background:var(--panel2);color:var(--acc)}
-.chart{position:relative}
-svg.c{display:block;width:100%}
-svg.c text{fill:var(--mute);font-size:12px;font-family:Inter,'IBM Plex Sans Thai',sans-serif}
-.tip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:var(--shadow);display:none;white-space:nowrap}
-.bars{display:flex;gap:4px;height:150px}
-.bars div{flex:1;display:flex;flex-direction:column}
-.bars span{flex:1;display:flex}
-.bars .t{align-items:flex-end}.bars .b{align-items:flex-start;border-top:1px solid var(--line)}
-.bars i{display:block;width:100%;border-radius:3px}
-.meter{margin:12px 0}
-.meter>div{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
-.meter>div span:first-child{color:var(--mute)}
-.meter p{height:8px;border-radius:99px;background:var(--panel2);margin:7px 0 0;overflow:hidden}
-.meter p i{display:block;height:100%;border-radius:99px}
-.donut{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center}
-.legend{display:grid;gap:8px;font-size:14px}
-.legend div{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
-.kv{display:grid;gap:10px;font-size:14px}
-.kv div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.kv div span:first-child{color:var(--mute)}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:500;font-size:13px}
-tbody tr:hover{background:var(--panel2)}
-td.n,th.n{text-align:right;white-space:nowrap}
-.tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--panel2);color:var(--mute)}
-.tag.buy{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up)}
-.tag.sell{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.tag.cut{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}
-.tag.acc{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
-.why{color:var(--mute);font-size:13px}
-/* bot council */
-.cbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
-.cbar .big{font-size:18px;font-weight:700}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;align-items:start}
-.ccard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:grid;gap:12px;align-content:start;position:relative;overflow:hidden}
-.ccard::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}
-.ccard.v-buy::before,.ccard.v-add::before{background:var(--up)}.ccard.v-sell::before{background:var(--down)}.ccard.v-keep::before{background:var(--acc)}
-.ccard header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.vbar{display:flex;gap:4px}.vbar i{flex:1;height:8px;border-radius:4px;background:var(--panel2)}
-.vbar i.buy{background:var(--up)}.vbar i.sell{background:var(--down)}.vbar i.hold{background:color-mix(in srgb,var(--mute) 35%,transparent)}
-.vcount{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}.pchips{display:flex;flex-wrap:wrap;gap:5px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ccard .ctl button{min-height:38px;font-size:14px}.pchip{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:2px 7px;border-radius:99px;background:var(--panel2);color:var(--mute)}.pchip b{color:var(--ink);font-weight:600}.pchip.buy b{color:var(--up)}.pchip.sell b{color:var(--down)}.pchip.nc{opacity:.6}.cmore{display:grid;gap:10px}.cmore>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--acc);min-height:32px;display:flex;align-items:center;list-style:none}.cmore>summary::-webkit-details-marker{display:none}.cmore>summary::before{content:'▸';margin-right:6px}.cmore[open]>summary::before{content:'▾'}.cmore[open]{gap:10px}
-.pole{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
-.pav{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px;flex:none}
-.pole b{font-size:13px}.pole p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
-.pav{font-size:17px}.bub{background:var(--panel2);border-radius:4px 12px 12px 12px;padding:7px 10px;color:var(--ink)!important;margin-top:4px!important}
-.pole.chair .pav{background:color-mix(in srgb,var(--acc) 22%,transparent)}.pole.chair .bub{background:color-mix(in srgb,var(--acc) 10%,transparent)}
-.agenda{font-size:12px;color:var(--mute);background:color-mix(in srgb,#ec4899 9%,transparent);border-radius:8px;padding:5px 9px}
-.verdict{font-size:14px;line-height:1.5;border-top:1px solid var(--line);padding-top:10px}
-.prow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-.prow:last-child{border-bottom:0}.prow>div:first-child{min-width:0;flex:1}.prow>.tag{flex:none}
-.track{display:grid;gap:12px}.track .meter p{height:8px}
-.radio{display:flex;gap:8px}.radio label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
-.radio input{width:16px;min-height:16px}
-#cForm #c-msg{grid-column:1/-1}
-.slog{display:grid;gap:6px;font-size:13px}.slog div{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
-.coin{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.coin i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff}
-.list{display:grid;gap:8px}
-.item{display:flex;gap:12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
-.item .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:transparent}
-.item.unread .dot{background:var(--acc)}
-.item small{display:block;color:var(--mute);font-size:12px}
-.drop .item{border:0;background:transparent}
-.drop .item:hover{background:var(--panel2)}
-.prop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-.prop>div{flex:1 1 260px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.filters label{flex:1 1 200px}
-label{display:block;font-size:13px;color:var(--mute);font-weight:500}
-label>input,label>select{margin-top:6px}
-
-/* settings */
-.snav{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
-.snav button{flex:none;min-height:36px;font-size:13px;border-radius:99px}
-fieldset{border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;background:var(--panel);box-shadow:var(--shadow)}
-legend{font-weight:700;font-size:16px;padding:0 6px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;min-height:44px;font-weight:400}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
-.opt{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);font-size:14px}
-.opt:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.opt .sw{height:54px;border-radius:8px;display:grid;grid-template-columns:1fr 2fr;overflow:hidden;border:1px solid var(--line)}
-.opt input{position:absolute;opacity:0}
-.swatches{display:flex;gap:10px;flex-wrap:wrap}
-.swatches label{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font-size:13px;cursor:pointer}
-.swatches span{width:40px;height:40px;border-radius:50%;display:block;border:3px solid transparent}
-.swatches input{position:absolute;opacity:0}
-.swatches label:has(input:checked) span{border-color:var(--ink)}
-.help{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.help summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;padding:8px 14px;min-height:44px;font-size:14px;color:var(--mute);font-weight:500}
-.help summary::-webkit-details-marker{display:none}
-.help summary svg{color:var(--acc)}
-.help[open] summary{color:var(--ink)}
-.help p{padding:0 14px 14px 42px;margin:0;font-size:14px;line-height:1.7}
-.card .help,fieldset .help{background:var(--panel2);border:0;margin:0 0 14px}
-.calc{display:grid;gap:6px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel2);font-size:14px}
-.msg{padding:10px 12px;border-radius:10px;margin:6px 0;font-size:14px;border:1px solid var(--warn);color:var(--warn)}
 .save{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;padding:12px 0;background:var(--bg);border-top:1px solid var(--line)}
 .quota{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .qhead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
@@ -354,6 +241,10 @@ legend{font-weight:700;font-size:16px;padding:0 6px}
 .tabs .dot{width:7px;height:7px;border-radius:50%;background:var(--warn);display:none}
 .tabs button.chg .dot{display:inline-block}
 fieldset.off{display:none}
+.subtabs{flex-wrap:nowrap;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}.subtabs::-webkit-scrollbar{display:none}.subtabs button{flex:none;min-height:38px}
+.soff{display:none!important}
+.pxleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;font-size:13px;color:var(--mute)}.pxleg svg{vertical-align:-2px;margin-right:4px}
+.hbars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin:12px 0 4px;font-size:13px}.hbars .tr{height:10px;background:var(--panel2);border-radius:99px;position:relative;overflow:hidden}.hbars .tr i{position:absolute;top:0;bottom:0;border-radius:99px}.hbars .tr b{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media(max-width:600px){.hchip{min-height:34px}.hchips{gap:4px}.top{gap:8px}.top h1{font-size:18px;width:100%}.pill{font-size:12px;padding:3px 8px}#killBtn{min-height:40px;padding:0 12px}.live button{margin-left:0;width:100%}.beat{gap:1px}.beat i{border-radius:2px}.card{padding:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px 14px}.kpi strong{font-size:19px}.kpi em,.kpi span{font-size:12px}}
 /* charts never draw outside their card */
@@ -456,27 +347,43 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="card" id="dayCard" style="margin-bottom:16px"><header><h3>ผลวันนี้</h3><button type="button" id="dayCopy" class="ghost" style="min-height:32px;font-size:13px">คัดลอก</button></header><p id="dayLine" style="margin:0;font-size:15px;line-height:1.6"></p></div>
   <div class="card" id="cmpCard" style="margin-bottom:16px"><header><h3>ผลจริงเทียบกับที่ backtest คาด</h3><span class="small" id="cmpS"></span></header><div class="chart"><svg class="c" id="cmp" height="200" role="img" aria-label="กราฟผลจริงเทียบกับ backtest"></svg><div class="tip" id="cmpTip"></div></div><p class="small" id="cmpNote" style="margin:6px 0 0"></p></div>
   <div class="kpis" id="kpis"></div>
-  <div class="g3" style="margin-bottom:16px">
+  <div class="card" id="holdNowCard" style="margin-bottom:16px"><header><h3>ถืออะไรอยู่ตอนนี้</h3><span class="small" id="hnSum"></span></header>
+    <div id="hnCap"></div>
+    <table class="stack"><thead><tr><th>เหรียญ</th><th>ใครถือ</th><th class="n">จำนวน</th><th class="n">ต้นทุนเฉลี่ย</th><th class="n">มูลค่าตอนนี้</th><th class="n">กำไร</th><th class="n">จุดขายทำกำไร</th></tr></thead><tbody id="hnRows"></tbody></table>
+    <h4 style="margin:16px 0 0">กำไรขาดทุนรายเหรียญ (% จากต้นทุน)</h4><div class="hbars" id="hnBars" role="img" aria-label="กราฟแท่งกำไรขาดทุนของแต่ละเหรียญที่ถืออยู่"></div>
+    <p class="small" id="hnNote" style="margin:8px 0 0"></p>
+  </div>
+  <div class="card" id="splitCard" style="margin-bottom:16px"><header><h3>กำไรแยกตามสูตร</h3><div class="seg" id="spRange"><button type="button" data-r="h24">24 ชม.</button><button type="button" data-r="h72">3 วัน</button><button type="button" data-r="30">30 วัน</button></div></header>
+    <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>บอทแบ่งเงินเป็นกระเป๋าแยกกัน สูตรหลัก (สภาบอทหรือเส้นค่าเฉลี่ย แล้วแต่ใครคุมเงินตอนนั้น) กับ DCA ที่ซื้อสะสมตามรอบ แต่ละกระเป๋านับต้นทุน กำไร และการขายของตัวเอง เหรียญเดียวกันจึงอยู่ได้ทั้งสองฝั่ง เช่น BTC ที่ DCA ซื้อตอน 09:00 กับ BTC ที่สภาซื้อตอนบ่าย บอทนับแยกกัน แต่ใน Bitkub จะเห็นรวมเป็นก้อนเดียว กำไรของสูตรหลักรวมไม้ที่ขายไปแล้วและหักค่าธรรมเนียมแล้ว สองฝั่งบวกกันเท่ากับกำไรสะสมด้านบน</p></details>
+    <div class="kpis" id="spKpis" style="margin:12px 0"></div>
+    <div class="chart"><svg class="c" id="spChart" height="220" role="img" aria-label="กราฟกำไรสะสมแยกสูตรหลักกับ DCA"></svg><div class="tip" id="spTip" style="white-space:normal;max-width:250px"></div></div>
+    <p class="small" id="spLeg" style="margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px"></p>
+    <p class="small" id="spNote" style="margin:4px 0 0"></p>
+    <h4 style="margin:18px 0 8px">กำไรรายเหรียญ</h4>
+    <table class="stack"><thead><tr><th>เหรียญ</th><th>สูตร</th><th class="n">ต้นทุน</th><th class="n">มูลค่าตอนนี้</th><th class="n">กำไร</th></tr></thead><tbody id="spRows"></tbody></table>
+    <p class="small" id="spTNote" style="margin:8px 0 0"></p>
+  </div>
+  <div class="g3" id="ovMoney" style="margin-bottom:16px">
     <div class="card" id="walletCard"><header><h3>เงินจริงในบัญชี Bitkub</h3><span class="small" id="walletAt"></span></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>บอทอ่านยอดเงินจริงจาก Bitkub ทุก 15 นาที ด้วย API key ที่มีสิทธิ์อ่านอย่างเดียว ถอนเงินหรือซื้อขายด้วยคีย์นี้ไม่ได้ ช่วงจำลอง บอทยังใช้เงินสมมติ ยอดนี้มีไว้เทียบว่าเงินจริงพอกับงบที่ตั้งไว้ไหม พอเปิดเงินจริง บอทจะไม่ซื้อเกินเงินบาทที่มีอยู่จริง</p></details><div id="wallet"></div><div id="depList"></div></div>
     <div class="card" id="moneyCard"><header><h3>เงินที่ใส่และกำไรจริง</h3></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>กำไร = มูลค่าตอนนี้ ลบเงินที่ใส่เข้าไปสุทธิ เงินที่เติมจึงไม่ถูกนับเป็นกำไร ค่าถอนเงินนับเป็นต้นทุน เมื่อโอนเงินเข้าหรือออก Bitkub ให้บันทึกที่นี่ บอทจะใช้เงินที่เติมซื้อตามสูตรตอน 07:15 น. วันถัดไป ฝากเงินบาทไม่มีค่าธรรมเนียม ถอนเงินบาท 20 บาทต่อครั้ง (ยอดไม่เกิน 100,000 บาท) ค่าถอนเหรียญเปลี่ยนทุกวันตามเครือข่าย จ่ายเฉพาะตอนย้ายเหรียญออกจาก Bitkub ซึ่งบอทไม่ทำเอง</p></details><div id="money"></div></div>
     <div class="card"><header><h3>กำไรขาดทุนรายวัน</h3><span class="small" id="pnlDays">14 วัน</span></header><div class="bars" id="pnlBars" role="img" aria-label="กำไรขาดทุนรายวัน"></div><div class="small mt" id="pnlLeg"></div></div>
   </div>
-  <div class="g2">
+  <div class="g2" id="ovEq">
     <div class="card">
       <header><h3>มูลค่าพอร์ต</h3><div class="seg" id="eqRange"><button type="button" data-r="h24">24 ชม.</button><button type="button" data-r="h72">3 วัน</button><button type="button" data-r="7">7 วัน</button><button type="button" data-r="30" class="on">30 วัน</button><button type="button" data-r="90">90 วัน</button></div></header>
       <div class="chart"><svg class="c" id="eq" height="260" role="img" aria-label="กราฟมูลค่าพอร์ต"></svg><div class="tip" id="eqTip"></div></div><p class="small" id="eqNote" style="margin:6px 0 0"></p>
     </div>
     <div class="card"><header><h3>ด่านความเสี่ยง</h3></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>คิดว่าเป็นเบรกของบอท มี 3 ตัว ถ้าขาดทุนวันนี้ถึงที่ตั้งไว้ บอทหยุดซื้อจนถึงเที่ยงคืน ถ้าเงินของสูตรหลักใช้หมด บอทไม่ซื้อเพิ่ม และถ้าขาดทุนจากจุดสูงสุดถึงเพดาน บอทหยุดทั้งหมดจนกว่าคุณจะกดเปิดเอง สีเขียวคือสบาย ส้มคือเกินครึ่ง แดงคือใกล้ถึงเบรก</p></details><div id="risk"></div></div>
   </div>
-  <div class="g3 mt">
+  <div class="g3 mt" id="ovAlloc">
     <div class="card"><header><h3>เงินอยู่ตรงไหน</h3></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>เงินของบอทแบ่งเป็นกอง คือเงินสดที่รอซื้อ เหรียญที่สูตรหลักถืออยู่ และเหรียญที่ DCA เก็บสะสมระยะยาว</p></details><div class="donut"><svg viewBox="0 0 120 120" id="donut" role="img" aria-label="สัดส่วนเงิน"></svg><div class="legend" id="allocLeg"></div></div></div>
     <div class="card"><header><h3>สถานะบอท</h3></header><div class="kv" id="status"></div></div>
   </div>
-  <div class="g2 mt">
+  <div class="g2 mt" id="ovRuns">
     <div class="card"><header><h3>ซื้อขายรายชั่วโมง</h3><span class="small">24 ชั่วโมงล่าสุด</span></header><div class="chart"><svg class="c" id="hourly" height="190" role="img" aria-label="จำนวนคำสั่งที่ได้ของในแต่ละชั่วโมง"></svg><div class="tip" id="hourlyTip"></div></div><div class="small" id="hourlyLeg"></div></div>
     <div class="card"><header><h3>งานที่บอททำล่าสุด</h3></header><div class="list runs" id="runs"></div></div>
   </div>
-  <div class="card mt"><header><h3>ไม้ล่าสุด</h3><a href="#orders">ดูทั้งหมด</a></header><div class="list" id="recent"></div></div>
+  <div class="card mt" id="ovRecent"><header><h3>ไม้ล่าสุด</h3><a href="#orders">ดูทั้งหมด</a></header><div class="list" id="recent"></div></div>
 </section>
 
 <section id="trend">
@@ -502,15 +409,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="card mt" id="cCallCard"><header><h3>เรียกประชุมด่วน</h3><span class="small" id="cCallS"></span></header><div id="cCall"></div></div>
   <div class="card mt" id="cFeedCard"><header><h3>ฟีดสภา</h3><span class="small" id="cFeedS"></span></header><div class="feed" id="cFeed" aria-live="polite"></div></div>
   <div class="kpis mt" id="cKpis"></div>
+  <div class="card mt" id="cTpCard"><header><h3>ขายทำกำไรแบบหมุนเงิน</h3><span class="small" id="cTpS"></span></header>
+    <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>สภาแบ่งเงินให้แต่ละเหรียญคนละส่วน เมื่อเหรียญที่สภาถือขึ้นจนราคาสูงกว่าต้นทุนเฉลี่ยถึงเป้า บอทขายเหรียญนั้นบางส่วน (ค่าเริ่มต้น 1 ใน 3 ที่ +30%) ที่เหลือถือต่อจนสภาขายตามปกติ เงินที่ได้ไปเพิ่มให้เหรียญอื่นที่สภาถืออยู่ในรอบประชุมซื้อขายถัดไป ถ้าราคาย่อลงจากราคาที่ขาย (ค่าเริ่มต้น 5%) และสภายังถือเหรียญนั้น บอทซื้อส่วนที่ขายคืน แล้วตั้งเป้าใหม่จากราคาที่ซื้อคืน บอทเช็กทุกนาที ทำงานเฉพาะตอนสภาคุมเงิน DCA มีจุดขายทำกำไรของตัวเอง นับจากราคาเฉลี่ยที่ DCA ซื้อไว้ ตั้งค่าได้ในหน้าตั้งค่า แท็บขายทำกำไร กฎนี้ยังไม่ได้ทดสอบย้อนหลังแบบนี้ทุกข้อ backtest เดิมชี้ว่าขายเร็วทำให้กำไรรวมลดลง</p></details>
+    <p class="why" id="cTpSum" style="margin:8px 0"></p><div id="cTpRows"></div>
+    <div class="ctl" style="margin-top:10px"><a class="btnlink" href="#config" data-stab="tp">แก้ค่าในหน้าตั้งค่า</a></div>
+  </div>
   <div class="card mt" id="cLinesCard"><header><h3>สภาเส้นแนวโน้ม</h3><span class="small" id="cLinesS"></span></header><details class="help"><summary data-icon="info">นี่คืออะไร</summary><p>เส้นค่าเฉลี่ย 4 เส้น (50 100 150 200 วัน) โหวตทุกเช้า 07:15 น. เส้นไหนเห็นราคาอยู่เหนือตัวเองเกิน 2% โหวตถือ หลุดใต้เกิน 2% โหวตไม่ถือ เหรียญได้เงินตามสัดส่วนเส้นที่โหวตถือ ผ่าน 2 ใน 4 ได้ครึ่งไม้ ผ่านครบได้เต็มไม้ ข้อดีคือไม่ต้องเดิมพันว่าเส้นไหนดีที่สุด ตารางนี้แสดงเมื่อเลือกสภาเส้นแนวโน้มคุมเงินในหน้าตั้งค่า</p></details><div id="cLines"></div></div>
-  <div class="mt"><header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0" id="cRoomT">ห้องประชุม</h3><span class="small" id="cRoomS"></span></header><div class="card" id="cChair" style="margin-bottom:12px"></div><div class="cgrid" id="cRoom"></div></div>
+  <div class="mt" id="cRoomW"><header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0" id="cRoomT">ห้องประชุม</h3><span class="small" id="cRoomS"></span></header><div class="card" id="cChair" style="margin-bottom:12px"></div><div class="cgrid" id="cRoom"></div></div>
   <div class="mt" id="cScoutCard" style="display:none"><header style="margin-bottom:10px"><h3 style="margin:0">เหรียญที่ขั้วยกมาจาก 15 เหรียญคล่องสุด</h3><span class="small">โหวตจริง ถือแบบสมมติ ไม่ใช้เงิน</span></header><div class="cgrid" id="cScout"></div></div>
-  <div class="g2 mt">
+  <div class="g2 mt" id="cYouW">
     <div class="card" id="cYouCard"><header><h3>ยกเรื่องเข้าสภา</h3><span class="small">คุณยกเหรียญเข้าวาระ ขั้วเป็นคนตัดสิน</span></header><div id="cYou"></div></div>
     <div class="card"><header><h3>ผลงานแต่ละขั้ว</h3><span class="small">เช็กราคา 7 วันหลังโหวต</span></header><div class="track" id="cTrack"></div></div>
   </div>
-  <div class="card mt"><header><h3>สมุดบันทึกมติ</h3><span class="small" id="cJourS"></span></header><div id="cJour"></div></div>
-  <div class="card mt"><header><h3>บันทึกการประชุม</h3><span class="small" id="cLogS"></span></header><div class="slog" id="cLog"></div></div>
+  <div class="card mt" id="cJourCard"><header><h3>สมุดบันทึกมติ</h3><span class="small" id="cJourS"></span></header><div id="cJour"></div></div>
+  <div class="card mt" id="cLogCard"><header><h3>บันทึกการประชุม</h3><span class="small" id="cLogS"></span></header><div class="slog" id="cLog"></div></div>
 </section>
 
 <section id="ready">
@@ -523,24 +435,24 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <h2>DCA</h2><p class="sub">ซื้อสะสมตามรอบ ซื้อมากขึ้นตอนราคาต่ำกว่าค่าเฉลี่ย และขายบางส่วนตอนราคาแพงกว่าค่าเฉลี่ยมาก</p>
   <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>DCA คือการทยอยซื้อเก็บทีละนิดตามรอบ ไม่ต้องเดาจังหวะ บอทซื้อมากขึ้นตอนราคาถูกกว่าค่าเฉลี่ย และซื้อน้อยลงตอนราคาแพง เมื่อราคาเหรียญไหนสูงกว่าค่าเฉลี่ยมาก (ค่าเริ่มต้น 50% ขึ้นไป) บอทขายเหรียญนั้นบางส่วนเพื่อเก็บกำไร แล้วเก็บที่เหลือไว้ ตั้งได้ในหน้าตั้งค่า แท็บ DCA กฎขายนี้ยังไม่ได้ทดสอบย้อนหลัง เหรียญที่ซื้อเลือกจากกลุ่มเหรียญหลัก 10 ตัวที่ซื้อขายคล่องที่สุด</p></details>
   <div class="kpis" id="dcaKpis"></div>
-  <div class="g2">
+  <div class="g2" id="dcaHoldW">
     <div class="card"><header><h3>เหรียญที่สะสมไว้</h3></header>
-      <table class="stack"><thead><tr><th>เหรียญ</th><th class="n">ต้นทุน</th><th class="n">มูลค่าตอนนี้</th><th class="n">กำไร</th></tr></thead><tbody id="hold"></tbody></table>
+      <table class="stack"><thead><tr><th>เหรียญ</th><th class="n">ต้นทุน</th><th class="n">มูลค่าตอนนี้</th><th class="n">กำไร</th><th class="n">จุดขายทำกำไร</th></tr></thead><tbody id="hold"></tbody></table>
     </div>
     <div class="card"><header><h3>งบเดือนนี้</h3></header><div id="budget"></div></div>
   </div>
-  <div class="card mt"><header><h3>การซื้อขายล่าสุดและเหตุผล</h3></header><div class="list" id="dcaBuys"></div></div>
+  <div class="card mt" id="dcaBuysCard"><header><h3>การซื้อขายล่าสุดและเหตุผล</h3></header><div class="list" id="dcaBuys"></div></div>
 </section>
 
 <section id="orders">
   <h2>รายการซื้อขาย</h2><p class="sub">ทุกไม้มีเหตุผลที่บอทบันทึกไว้ตอนตัดสินใจ</p>
   <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ประวัติทุกไม้ที่บอทซื้อหรือขาย พร้อมเหตุผลที่บอทเขียนไว้ตอนตัดสินใจ ช่วงที่ยังจำลองอยู่จะมีคำว่า (จำลอง) กำกับ ใช้ช่องค้นหาหาเหรียญหรือคำอย่าง "สภาบอท" ได้ ไม้ของ grid เดิมยังเก็บไว้ในประวัติ</p></details>
-  <div class="card" id="pxCard" style="margin-bottom:16px"><header><h3>กราฟราคา เส้นค่าเฉลี่ย และจุดซื้อขาย</h3><select id="pxSym" aria-label="เลือกเหรียญ"></select></header><div class="pxbar"><div class="seg" id="pxRange" role="group" aria-label="ช่วงเวลาของกราฟ"><button type="button" data-r="d1">1 วัน</button><button type="button" data-r="d7" class="on">7 วัน</button><button type="button" data-r="d30">30 วัน</button><button type="button" data-r="all">ทั้งหมด</button></div><span class="small">1 วัน ทุก 15 นาที · 7 วัน รายชั่วโมง · 30 วันและทั้งหมด รายวัน</span></div><div class="chart"><svg class="c" id="px" height="240" role="img" aria-label="กราฟราคาพร้อมเส้นค่าเฉลี่ยและจุดซื้อขาย"></svg><div class="tip" id="pxTip"></div></div><p class="small" id="pxNote" style="margin:6px 0 0"></p></div>
-  <div class="filters">
+  <div class="card" id="pxCard" style="margin-bottom:16px"><header><h3>กราฟราคา เส้นค่าเฉลี่ย และจุดซื้อขาย</h3><select id="pxSym" aria-label="เลือกเหรียญ"></select></header><div class="pxbar"><div class="seg" id="pxRange" role="group" aria-label="ช่วงเวลาของกราฟ"><button type="button" data-r="d1">1 วัน</button><button type="button" data-r="d7" class="on">7 วัน</button><button type="button" data-r="d30">30 วัน</button><button type="button" data-r="all">ทั้งหมด</button></div><span class="small">1 วัน ทุก 15 นาที · 7 วัน รายชั่วโมง · 30 วันและทั้งหมด รายวัน</span></div><div class="chart"><svg class="c" id="px" height="240" role="img" aria-label="กราฟราคาพร้อมเส้นค่าเฉลี่ยและจุดซื้อขาย"></svg><div class="tip" id="pxTip"></div></div><p class="small" id="pxNote" style="margin:6px 0 0"></p><div class="pxleg" id="pxLeg" aria-label="สัญลักษณ์บนกราฟ"></div></div>
+  <div class="filters" id="ordFilters">
     <label>กลยุทธ์<select id="fStrat"><option value="all">ทั้งหมด</option><option value="trend">สูตรหลัก</option><option value="dca">DCA</option><option value="grid">Grid เดิม</option></select></label>
     <label>ค้นหา<input id="fText" type="search" placeholder="เช่น ETH หรือ สภาบอท"></label>
   </div>
-  <div class="card scroll">
+  <div class="card scroll" id="ordTable">
     <table class="stack"><thead><tr><th>เวลา</th><th>เหรียญ</th><th>ฝั่ง</th><th class="n">ราคา</th><th class="n">จำนวนเงิน</th><th>สถานะ</th><th>เหตุผล</th></tr></thead><tbody id="orderRows"></tbody></table>
   </div>
 </section>
@@ -647,6 +559,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <p class="msg" id="dcaSellSql" style="display:none">ฐานข้อมูลยังไม่มีช่องเก็บกฎขาย DCA รันไฟล์ SQL 20261230000000_dca_sell.sql ใน SQL Editor ก่อน จึงจะบันทึกค่าในส่วนนี้ได้</p>
       <div class="calc" id="dcaCalc"></div>
     </fieldset>
+    <fieldset id="s-tp">
+      <legend>ขายทำกำไรแบบหมุนเงิน</legend>
+      <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ให้แต่ละสูตรมีจุดขายทำกำไรของตัวเอง แล้วเอาเงินที่ได้กลับมาซื้อต่อ สภาบอท: เมื่อราคาสูงกว่าต้นทุนเฉลี่ยถึงเป้า ขายเหรียญนั้นบางส่วน ครั้งเดียวต่อไม้ ที่เหลือถือตามสภา เงินที่ได้ไปเพิ่มให้เหรียญอื่นที่สภาถือ และซื้อคืนเมื่อราคาย่อ DCA: เมื่อราคาสูงกว่าราคาเฉลี่ยที่ DCA ซื้อไว้ถึงจุดที่ตั้ง ขายตามสัดส่วนในแท็บ DCA แล้วเอาเงินที่ได้ไปซื้อรอบถัดไปเพิ่มจากงบเดือน ทุกค่าปิดได้ backtest เดิมชี้ว่าขายเร็วทำให้กำไรรวมลดลง จึงควรดูผลในโหมดจำลองก่อน</p></details>
+      <h3 style="margin:8px 0 6px">สภาบอท</h3>
+      <label class="chk"><input id="c-cTpOn" type="checkbox"> ขายบางส่วนเมื่อกำไรถึงเป้า</label>
+      <div class="fields">
+        <label>ขายเมื่อราคาสูงกว่าต้นทุนเฉลี่ย (%)<input id="c-cTpPct" type="number" min="5" max="300" step="1"></label>
+        <label>ขายครั้งละ (% ของเหรียญนั้น)<input id="c-cTpPart" type="number" min="10" max="90" step="1"></label>
+        <label>ซื้อคืนเมื่อราคาย่อจากราคาที่ขาย (%, 0 = ไม่ซื้อคืน)<input id="c-cTpDip" type="number" min="0" max="50" step="0.5"></label>
+      </div>
+      <label class="chk"><input id="c-cTpRec" type="checkbox"> เอาเงินที่ขายได้ไปเพิ่มให้เหรียญอื่นที่สภาถือ (แต่ละเหรียญไม่เกิน 2 เท่าของส่วนแบ่งปกติ)</label>
+      <h3 style="margin:18px 0 6px">DCA</h3>
+      <div class="fields">
+        <label>ขายเมื่อราคาสูงกว่าราคาเฉลี่ยที่ DCA ซื้อไว้ (%, 0 = ปิด)<input id="c-dcaTpPct" type="number" min="0" max="500" step="1"></label>
+      </div>
+      <p class="small" style="margin:4px 0 8px">ขายครั้งละเท่าไรและขายเหรียญเดียวกันได้ทุกกี่วัน ใช้ค่าเดียวกับกฎขายในแท็บ DCA</p>
+      <label class="chk"><input id="c-dcaRec" type="checkbox"> เอาเงินที่ DCA ขายได้ไปซื้อรอบถัดไป เพิ่มจากงบเดือน (รอบละไม่เกินยอดซื้อปกติ 1 เท่า)</label>
+      <p class="msg" id="tpSql" style="display:none">ฐานข้อมูลยังไม่มีช่องเก็บค่าขายทำกำไร รันไฟล์ SQL 20261231000000_takeprofit.sql ใน SQL Editor ก่อน จึงจะบันทึกค่าในแท็บนี้ได้</p>
+    </fieldset>
     <fieldset id="s-scan">
       <legend>เกณฑ์เหรียญ</legend><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>เกณฑ์ขั้นต่ำที่เหรียญต้องผ่านก่อน DCA จะซื้อ และก่อนคะแนนตามแนวโน้มจะนับ เหรียญที่ซื้อขายน้อย ส่วนต่างราคากว้าง หรือเพิ่งเข้า Bitkub ถูกตัดออก</p></details>
       <div class="fields">
@@ -696,7 +627,7 @@ $$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic
 let seed=11;
 const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
 const F=0.0025;
-const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:25,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,dcaSellOn:true,dcaSellAbove:50,dcaSellShare:33,dcaSellCool:7,minVol:5,maxSpread:0.3,minAge:90,trendMa:100,trendSpeed:1440,trendSyms:'ETH_THB,BTC_THB,XRP_THB,SOL_THB,ADA_THB',trendBuf:2,sizing:true,trail:0,topN:0,mom:90,wdFee:20,nFill:true,nRisk:true,nCouncil:true,nQuota:true,quotaWarn:80,cur:'THB',rate:34,engine:'line'};
+const DEF={theme:'dark',accent:'#4f7cff',mode:'paper',total:1000,gridCap:700,dcaMonth:300,maxOrder:100,dailyLoss:3,maxDD:25,dcaEvery:3,dcaBase:30,k:1,ma:200,dcaTime:'08:00',coinMax:50,dcaSellOn:true,dcaSellAbove:50,dcaSellShare:33,dcaSellCool:7,cTpOn:true,cTpPct:30,cTpPart:33,cTpDip:5,cTpRec:true,dcaTpPct:30,dcaRec:true,minVol:5,maxSpread:0.3,minAge:90,trendMa:100,trendSpeed:1440,trendSyms:'ETH_THB,BTC_THB,XRP_THB,SOL_THB,ADA_THB',trendBuf:2,sizing:true,trail:0,topN:0,mom:90,wdFee:20,nFill:true,nRisk:true,nCouncil:true,nQuota:true,quotaWarn:80,cur:'THB',rate:34,engine:'line'};
 const KEY='bitkub-bot-demo-cfg';
 let cfg={...DEF};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)cfg={...DEF,...s}}catch(e){}
@@ -720,7 +651,7 @@ const eq=[1000];
 for(let i=1;i<30;i++)eq.push(eq[i-1]+(rnd()-0.42)*7);
 /* demo: portfolio value every 5 minutes for 3 days, and bot runs every minute */
 const eqI=[];{let v=1000;for(let i=0;i<72*12;i++){v+=(rnd()-0.49)*0.35;eqI.push({t:now.getTime()-(72*12-1-i)*300e3,v})}}
-const dcaHold=[{c:'BTC',cost:84,val:86.4},{c:'ETH',cost:36,val:34.7}];
+const dcaHold=[{c:'BTC',cost:84,val:86.4,q:0.0000296},{c:'ETH',cost:36,val:34.7,q:0.000354}];
 const dcaBuys=[
  {d:12,c:'BTC',thb:30,why:'BTC ต่ำกว่าค่าเฉลี่ย 200 วัน 2% จึงซื้อยอดปกติ 30 บาท'},
  {d:9,c:'ETH',thb:36,why:'ETH ต่ำกว่าค่าเฉลี่ย 200 วัน 17% มากที่สุดในกลุ่ม จึงซื้อ 1.2 เท่าของยอดปกติ'},
@@ -846,6 +777,166 @@ function alloc(){
  $('#allocLeg').innerHTML=parts.map(p=>`<div><span><i style="background:${p[2]}"></i>${p[0]}</span><b>${esc(money(p[1]))}</b></div>`).join('');
 }
 function meter(label,v,lim,txt){const p=Math.min(100,lim?v/lim*100:0);return`<div class="meter"><div><span>${esc(label)}</span><span>${esc(txt)}</span></div><p><i style="width:${p}%;background:${p>=cfg.quotaWarn?'var(--down)':p>50?'var(--warn)':'var(--up)'}"></i></p></div>`}
+/* ===== profit split: main strategy (orders strategy 'trend') vs DCA, from the book the bot saves in daily_pnl.detail ===== */
+let spR=null;
+const SPC={t:'#9945ff',d:'var(--warn)',a:'var(--acc)'};
+const mainShort=()=>isCouncil(cfg.engine)?'สภาบอท':cfg.engine==='lines'?'สภาเส้น':'เส้นค่าเฉลี่ย';
+function splitNow(){
+ const det=DET();if(!det||det.trend_pnl==null)return null;
+ const d=(Number(det.dca_value)||0)-(Number(det.dca_cost)||0),g=Number(det.grid_realized||0),wf=Number(det.withdraw_fees||0);
+ // demo numbers: the main side takes what is left of the demo profit, so the two sides add up to the total shown above
+ const t=LIVE?(Number(det.trend_pnl)||0):(equityNow()-capitalNow())-d;
+ return{t,d,g,wf,tot:t+d+g-wf,det};
+}
+const spDays=()=>(LIVE?(KX?.daily||[]):[]).filter(r=>r.detail&&r.detail.trend_pnl!=null);
+/* one point per day: the book at the end of each day */
+function splitDaily(){
+ const n=splitNow();if(!n)return[];
+ if(!LIVE){const out=[];for(let i=Math.max(0,eq.length-30);i<eq.length;i++){const b=eq[i]-eq.at(-1);out.push({l:i===eq.length-1?'วันนี้':dayLabel(eq.length-1-i),T:n.t+b*0.6,D:n.d+b*0.4})}return out.map(x=>({...x,A:x.T+x.D+n.g-n.wf}))}
+ const rows=spDays().slice(-30);
+ return rows.map((r,i)=>{const x=r.detail,T=Number(x.trend_pnl)||0,D=(Number(x.dca_value)||0)-(Number(x.dca_cost)||0);
+  return{l:i===rows.length-1?'วันนี้':String(r.day).slice(5).split('-').reverse().join('/'),T,D,A:T+D+Number(x.grid_realized||0)-Number(x.withdraw_fees||0)}});
+}
+/* every 5 minutes: walk back from now through the fills of each side, with the prices the bot saved */
+function splitIntra(hrs){
+ const n=splitNow();if(!n)return[];const since=Date.now()-hrs*3600e3-300e3;
+ if(!LIVE){const src=eqI.filter(p=>p.t>=since);const last=eqI.at(-1)?.v||0;return src.map(p=>{const b=p.v-last;const T=n.t+b*0.6,D=n.d+b*0.4;return{t:p.t,T,D,A:T+D+n.g-n.wf}})}
+ const sT=HV.snapsT||{},fills=HV.fl||[],dh=HV.dh?.data||[];
+ const times=[...new Set(Object.values(sT).flatMap(a=>a.map(p=>p.t)))].filter(t=>t>=since).sort((a,b)=>a-b);if(times.length<2)return[];
+ const qT={},qD={},p0={};
+ Object.entries(n.det.holdings||{}).forEach(([s,h])=>{qT[s]=Number(h.qty)||0;if(Number(h.qty)>0)p0[s]=Number(h.value)/Number(h.qty)});
+ dh.forEach(h=>{const s=h.coin+'_THB';qD[s]=(qD[s]||0)+(Number(h.qty)||0)});
+ const px=(s,t)=>{const a=sT[s];if(!a||!a.length)return p0[s]||0;if(t<=a[0].t)return a[0].v;let lo=0,hi=a.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(a[m].t<=t)lo=m;else hi=m-1}return a[lo].v};
+ const val=(q,t)=>Object.entries(q).reduce((a,[s,x])=>a+x*px(s,t),0);
+ const nowT=Date.now();let cT=n.t-val(qT,nowT),cD=n.d-val(qD,nowT);
+ const fs=fills.filter(o=>o.strategy==='trend'||o.strategy==='dca').map(o=>({t:Date.parse(o.updated_at||o.created_at),o})).sort((a,b)=>b.t-a.t);let fi=0;const out=[];
+ for(let k=times.length-1;k>=0;k--){const t=times[k];
+  while(fi<fs.length&&fs[fi].t>t){const {o}=fs[fi++];const dca=o.strategy==='dca',q=dca?qD:qT;const amt=Number(o.amount)||0,rec=Number(o.receive)||0;
+   const dc=o.side==='buy'?amt:-rec;if(dca)cD+=dc;else cT+=dc;
+   q[o.symbol]=o.side==='buy'?Math.max(0,(q[o.symbol]||0)-rec):(q[o.symbol]||0)+amt}
+  const T=cT+val(qT,t),D=cD+val(qD,t);out.push({t,T,D,A:T+D+n.g-n.wf})}
+ return out.reverse();
+}
+function splitView(){
+ const n=splitNow(),k=$('#spKpis');if(!k)return;
+ if(!n){k.innerHTML='';$('#spRows').innerHTML='<tr><td colspan="5" class="why">ยังไม่มีข้อมูลแยกสูตร ต้องอัปโหลด bot-tick รุ่นใหม่ก่อน บอทจะบันทึกทุกรอบ</td></tr>';$('#spTNote').textContent='';drawSplit();return}
+ const det=n.det,cap=capitalNow();
+ const budget=(Number(det.trend_cash)||0)+(Number(det.trend_value)||0)-n.t;
+ const paid=dcaHold.reduce((a,b)=>a+b.cost,0);
+ const pct=(v,b)=>b>0?(v/b*100).toFixed(2)+'%':'-';
+ const extra=[Math.abs(n.g)>0.005?`กริดเก่า ${signed(n.g)}`:null,n.wf>0.005?`ค่าถอน ${money(-n.wf)}`:null].filter(Boolean);
+ const tiles=[[`สูตรหลัก (${mainShort()})`,n.t,`${pct(n.t,budget)} ของงบ ${money(budget,0)}`,SPC.t],['DCA',n.d,paid>0?`${pct(n.d,paid)} ของเงินที่ซื้อ ${money(paid,0)}`:'ยังไม่ได้ซื้อ',SPC.d],['รวมทั้งพอร์ต',n.tot,`${pct(n.tot,cap)} ของเงินที่ใส่${extra.length?' · รวม'+extra.join(' '):''}`,SPC.a]];
+ k.innerHTML=tiles.map(([a,v,c,col])=>`<div class="kpi" style="border-top:3px solid ${col}"><span>${esc(a)}</span><strong class="${cls(v)}">${esc(signed(v))}</strong><em class="mute">${esc(c)}</em></div>`).join('');
+ // coins of each side
+ const hold=Object.entries(det.holdings||{}).filter(([,h])=>Number(h.qty)>0);
+ const tC=hold.reduce((a,[,h])=>a+Number(h.cost||0),0),tV=hold.reduce((a,[,h])=>a+Number(h.value||0),0),tReal=n.t-(tV-tC);
+ const tag=x=>x==='t'?`<span class="tag" style="background:color-mix(in srgb,${SPC.t} 16%,transparent);color:${SPC.t}">สูตรหลัก</span>`:`<span class="tag" style="background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)">DCA</span>`;
+ const pl=(v,c)=>`${esc(signed(v))}${c>0?` <span class="small">(${(v>=0?'+':'')+(v/c*100).toFixed(1)}%)</span>`:''}`;
+ const sub=(name,c,v,p)=>`<tr style="font-weight:700;background:var(--panel2)"><td>${esc(name)}</td><td></td><td class="n">${esc(money(c))}</td><td class="n">${esc(money(v))}</td><td class="n ${cls(p)}">${esc(signed(p))}</td></tr>`;
+ let h='';
+ hold.sort((a,b)=>Number(b[1].value)-Number(a[1].value)).forEach(([s,x])=>{const c=Number(x.cost||0),v=Number(x.value||0);h+=`<tr><td>${coin(base(s))}</td><td>${tag('t')}</td><td class="n">${esc(money(c))}</td><td class="n">${esc(money(v))}</td><td class="n ${cls(v-c)}">${pl(v-c,c)}</td></tr>`});
+ if(Math.abs(tReal)>0.005)h+=`<tr><td>ไม้ที่ขายไปแล้ว</td><td>${tag('t')}</td><td class="n"></td><td class="n"></td><td class="n ${cls(tReal)}">${esc(signed(tReal))}</td></tr>`;
+ if(!hold.length&&Math.abs(tReal)<=0.005)h+=`<tr><td colspan="5" class="why">สูตรหลักยังไม่ถือเหรียญ ถือเงินบาทอยู่</td></tr>`;
+ h+=sub('รวมสูตรหลัก',tC,tV,n.t);
+ const dRows=dcaHold.slice().sort((a,b)=>b.val-a.val);let dC=0,dV=0,dP=0;
+ dRows.forEach(x=>{const p=x.val-x.cost+(x.real||0);dC+=x.cost;dV+=x.val;dP+=p;h+=`<tr><td>${coin(x.c)}</td><td>${tag('d')}</td><td class="n">${esc(money(x.cost))}</td><td class="n">${esc(money(x.val))}</td><td class="n ${cls(p)}">${pl(p,x.cost)}${x.real?`<br><small>ในนั้นขายแล้ว ${esc(signed(x.real))}</small>`:''}</td></tr>`});
+ if(!dRows.length)h+=`<tr><td colspan="5" class="why">DCA ยังไม่ได้ซื้อเหรียญ</td></tr>`;
+ h+=sub('รวม DCA',dC,dV,dP);
+ $('#spRows').innerHTML=h;
+ const both=hold.map(([s])=>base(s)).filter(c=>dRows.some(x=>x.c===c&&x.val>0));
+ $('#spTNote').textContent=[both.length?`${both.join(', ')} อยู่ทั้งในสูตรหลักและ DCA บอทนับต้นทุนและกำไรแยกกัน ใน Bitkub จะเห็นรวมเป็นก้อนเดียว`:null,'ต้นทุนรวมค่าธรรมเนียมตอนซื้อแล้ว ราคา DCA ในตารางเป็นราคาล่าสุดที่หน้านี้อ่าน ยอดอาจต่างจากกล่องด้านบนไม่กี่สตางค์',LIVE?null:'(ข้อมูลจำลอง)'].filter(Boolean).join(' · ');
+ drawSplit();
+}
+function drawSplit(){
+ const s=$('#spChart'),note=$('#spNote'),leg=$('#spLeg');if(!s)return;
+ if(!splitNow()){s.innerHTML='';leg.innerHTML='';note.textContent='';return}
+ const r=spR||(LIVE&&spDays().length<3?'h24':'30');
+ $$('#spRange button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
+ let pts,lab,xt;
+ if(r[0]==='h'){const hrs=+r.slice(1);const src=splitIntra(hrs);const step=hrs>24?3:1;pts=src.filter((_,i)=>i%step===0||i===src.length-1);
+  if(pts.length<2){s.innerHTML='';leg.innerHTML='';note.textContent='ยังมีข้อมูลรายนาทีไม่พอ บอทเก็บราคาไว้ทุก 5 นาที รอสักครู่แล้วกราฟนี้จะขึ้น';return}
+  lab=i=>tlabel(pts[i].t);xt=timeTicks(pts.map(p=>p.t));
+  note.textContent=`จุดละ ${step*5} นาที คิดจากราคาที่บอทเก็บกับไม้ที่ได้ของของแต่ละฝั่ง${LIVE?'':' (ข้อมูลจำลอง)'}`}
+ else{pts=splitDaily();
+  if(pts.length<2){s.innerHTML='';leg.innerHTML='';note.textContent='ผลรายวันที่แยกสูตรยังไม่ถึง 2 วัน กด 24 ชม. เพื่อดูของวันนี้ก่อน';return}
+  lab=i=>pts[i].l;const m=pts.length;xt=m>=5?[0,1,2,3,4].map(k=>{const i=Math.round(k*(m-1)/4);return[i,pts[i].l]}):null;
+  note.textContent=`จุดละ 1 วัน (ยอดปลายวัน) มีข้อมูล ${pts.length} วัน${LIVE?'':' (ข้อมูลจำลอง)'}`}
+ const A=pts.map(p=>p.A),T=pts.map(p=>p.T),D=pts.map(p=>p.D);
+ const big=[...A,...T,...D].some(v=>Math.abs(v)>=100);
+ const line=(v,c)=>(X,Y)=>`<polyline points="${v.map((y,i)=>`${X(i)},${Y(y)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${X(v.length-1)}" cy="${Y(v.at(-1))}" r="3.5" fill="${c}"/>`;
+ drawLine(s,A,{fmt:x=>(x>0?'+':'')+money(x,big?0:2),extra:[...T,...D,0],xt,x0:lab(0),x1:lab(pts.length-1),
+  under:(X,Y,W,pl,pr_)=>`<line x1="${pl}" x2="${W-pr_}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-dasharray="2 4"/>`,
+  over:(X,Y)=>line(T,SPC.t)(X,Y)+line(D,SPC.d)(X,Y),
+  tip:i=>`${lab(i)} · รวม ${signed(A[i])} · สูตรหลัก ${signed(T[i])} · DCA ${signed(D[i])}`});
+ const dot=(c,t,v)=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:6px;vertical-align:-1px"></i>${esc(t)} <b class="${cls(v)}">${esc(signed(v))}</b></span>`;
+ leg.innerHTML=dot(SPC.a,'รวม',A.at(-1))+dot(SPC.t,'สูตรหลัก',T.at(-1))+dot(SPC.d,'DCA',D.at(-1));
+}
+hover('#spChart','#spTip');
+$('#spRange').addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r)return;spR=r;drawSplit()});
+/* ===== what the bot holds right now: each coin once, both sides added up, plus baht ===== */
+/* the profit point of a coin for one strategy, as a short line for the tables (council: KX.tp state; DCA: from what it paid) */
+function tpLine(side,sym,avg,nowPx){
+ if(!(avg>0))return'';
+ if(side==='t'){
+  if(!isCouncil(cfg.engine))return'<small>ใช้เมื่อสภาคุมเงิน</small>';
+  if(!cfg.cTpOn)return'<small>ปิดอยู่</small>';
+  const st=LIVE?(KX?.tp||{})[sym]:null;
+  if(st&&Number(st.scale)<1)return`<small>ขายทำกำไรไปแล้ว ${Math.round((1-Number(st.scale))*100)}%${cfg.cTpDip>0&&st.sold_px?`<br>ซื้อคืนที่ ฿${esc(pshort(Number(st.sold_px)*(1-cfg.cTpDip/100)))}`:''}</small>`;
+  const tg=Math.max(avg,Number(st?.base_px||0))*(1+cfg.cTpPct/100);
+  return`฿${esc(pshort(tg))}<br><small>${nowPx>=tg?'ถึงแล้ว รอบอทขาย':`อีก ${((tg/nowPx-1)*100).toFixed(1)}%`} · ขาย ${cfg.cTpPart}%</small>`}
+ if(!(cfg.dcaTpPct>0))return cfg.dcaSellOn?`<small>ขายเมื่อสูงกว่าค่าเฉลี่ย ${cfg.ma} วัน ${cfg.dcaSellAbove}%</small>`:'<small>ปิดอยู่</small>';
+ const tg=avg*(1+cfg.dcaTpPct/100);
+ return`฿${esc(pshort(tg))}<br><small>${nowPx>=tg?'ถึงแล้ว ขายรอบ DCA ถัดไป':`อีก ${((tg/nowPx-1)*100).toFixed(1)}%`} · ขาย ${cfg.dcaSellShare}%</small>`;
+}
+function holdNowView(){
+ const el=$('#hnRows');if(!el)return;
+ const det=DET()||{},m=new Map();
+ const add=(c,side,q,cost,val,sym)=>{const x=m.get(c)||{c,q:0,cost:0,val:0,sides:{},per:{}};x.q+=q;x.cost+=cost;x.val+=val;x.sides[side]=(x.sides[side]||0)+q;x.per[side]={q,cost,val,sym};m.set(c,x)};
+ Object.entries(det.holdings||{}).forEach(([s,h])=>{if(Number(h.qty)>0)add(base(s),'t',Number(h.qty),Number(h.cost||0),Number(h.value||0),s)});
+ dcaHold.forEach(h=>{if(h.val>0)add(h.c,'d',Number(h.q||0),h.cost,h.val,h.c+'_THB')});
+ const rows=[...m.values()].sort((a,b)=>b.val-a.val);
+ const coinV=rows.reduce((a,x)=>a+x.val,0),e=equityNow(),cash=Math.max(0,e-(Number(det.coin_value)>0?Number(det.coin_value):coinV));
+ const mainN=mainShort()==='สภาบอท'?'สภาบอท':'สูตรหลัก',mainS=mainShort()==='สภาบอท'?'สภา':'สูตรหลัก';
+ const tag=k=>k==='t'?`<span class="tag" style="background:color-mix(in srgb,${SPC.t} 16%,transparent);color:${SPC.t}">${esc(mainN)}</span>`:`<span class="tag" style="background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)">DCA</span>`;
+ const qn=q=>q>0?fmtQty(q):'-';
+ const pctS=(p,c)=>c>0?`${(p>=0?'+':'')+(p/c*100).toFixed(1)}%`:'';
+ let h=rows.map(x=>{const p=x.val-x.cost,both=Object.keys(x.sides).length>1,nowPx=x.q>0?x.val/x.q:0;
+  const qty=`${esc(qn(x.q))}${both?`<br><small>${Object.entries(x.sides).map(([k,q])=>`${k==='t'?mainS:'DCA'} ${esc(qn(q))}`).join(' · ')}</small>`:''}`;
+  const avg=x.q>0?`฿${esc(pshort(x.cost/x.q))}<br><small>ตอนนี้ ฿${esc(pshort(nowPx))}</small>`:'';
+  const split=both?`<br><small>${Object.entries(x.per).map(([k,v])=>`${k==='t'?mainS:'DCA'} ${esc(signed(v.val-v.cost))} ${pctS(v.val-v.cost,v.cost)}`).join(' · ')}</small>`:'';
+  const tps=Object.entries(x.per).map(([k,v])=>{const l=tpLine(k,v.sym,v.q>0?v.cost/v.q:0,v.q>0?v.val/v.q:nowPx);return l?(both?`<small>${k==='t'?mainS:'DCA'}:</small> `:'')+l:''}).filter(Boolean).join('<br>');
+  return`<tr><td>${coin(x.c)}</td><td>${Object.keys(x.sides).map(tag).join(' ')}</td><td class="n">${qty}</td><td class="n">${avg}</td><td class="n">${esc(money(x.val))}</td><td class="n ${cls(p)}">${esc(signed(p))}${x.cost>0?` <span class="small">(${pctS(p,x.cost)})</span>`:''}${split}</td><td class="n">${tps||'-'}</td></tr>`}).join('');
+ if(!rows.length)h+=`<tr><td colspan="7" class="why">ตอนนี้บอทไม่ได้ถือเหรียญเลย ถือเป็นเงินบาททั้งหมด</td></tr>`;
+ const tc=Number(det.trend_cash);
+ h+=`<tr><td><span class="coin"><i style="background:var(--acc)">฿</i>เงินบาท</span></td><td></td><td class="n"></td><td class="n"></td><td class="n">${esc(money(cash))}${Number.isFinite(tc)&&tc>0.005?`<br><small>${esc(mainN)}รอซื้อ ${esc(money(Math.min(tc,cash)))}</small>`:''}</td><td class="n"></td><td class="n"></td></tr>`;
+ const tp=rows.reduce((a,x)=>a+x.val-x.cost,0);
+ h+=`<tr style="font-weight:700;background:var(--panel2)"><td>รวมทั้งหมด</td><td></td><td class="n"></td><td class="n"></td><td class="n">${esc(money(cash+coinV))}</td><td class="n ${cls(tp)}">${rows.length?esc(signed(tp)):''}</td><td class="n"></td></tr>`;
+ el.innerHTML=h;
+ $('#hnSum').textContent=`${rows.length} เหรียญ · เงินบาท ${money(cash)}`;
+ // how much of each strategy's money is in coins: tells whether buying waits for money
+ const tv=Number(det.trend_value||0),tcash=Number.isFinite(tc)?Math.max(0,tc):0;
+ const pocket=LIVE?KX?.pocket:null;
+ $('#hnCap').innerHTML=meter(`เงินของ${mainN}ที่อยู่ในเหรียญ`,tv,tv+tcash,`${money(tv)} / ${money(tv+tcash)} · ว่าง ${money(tcash)}`)+
+  `<p class="small" style="margin:4px 0 10px">${tv+tcash>0?(tcash/(tv+tcash)>=0.15?`${mainN}ยังมีเงินบาทว่าง ${Math.round(tcash/(tv+tcash)*100)}% ถ้าช่วงนี้ซื้อน้อย เป็นเพราะกติกาการซื้อ${isCouncil(cfg.engine)?' (เสียงซื้อต้องถึงเกณฑ์ ราคาต้องยืนเหนือเส้น และประธานพักซื้อตอนตลาดรวมแย่)':' (ราคาต้องอยู่เหนือเส้นค่าเฉลี่ย)'} ไม่ใช่เพราะเงินหมด`:`เงินของ${mainN}เกือบทั้งหมดอยู่ในเหรียญแล้ว เหรียญใหม่ต้องรอเงินจากการขาย${cfg.cTpOn&&isCouncil(cfg.engine)?' หรือการขายทำกำไร':''}`):''}${cfg.dcaRec&&pocket!=null?` · เงินที่ DCA ขายได้รอซื้อต่อ ${money(pocket)}`:''}</p>`;
+ // profit per coin as bars, both strategies together
+ const bars=rows.filter(x=>x.cost>0).map(x=>({c:x.c,p:(x.val/x.cost-1)*100,v:x.val-x.cost}));
+ const mx=Math.max(5,...bars.map(b=>Math.abs(b.p)));
+ $('#hnBars').innerHTML=bars.length?bars.map(b=>{const w=Math.min(50,Math.abs(b.p)/mx*50);return`<span>${esc(b.c)}</span><span class="tr" title="${esc(signed(b.v))}"><b></b><i style="${b.p>=0?`left:50%;width:${w}%;background:var(--up)`:`right:50%;width:${w}%;background:var(--down)`}"></i></span><span class="${cls(b.v)}" style="text-align:right">${(b.p>=0?'+':'')+b.p.toFixed(1)}%</span>`}).join(''):'<span class="why" style="grid-column:1/-1">ยังไม่มีเหรียญที่ถืออยู่</span>';
+ $('#hnNote').textContent=`กำไรในตารางนี้คือของที่ยังถืออยู่ ยังไม่รวมไม้ที่ขายไปแล้ว ดูกำไรทั้งหมดแยกสูตรในแท็บกำไร จุดขายทำกำไรของ${mainN}นับจากต้นทุนเฉลี่ย ของ DCA นับจากราคาเฉลี่ยที่ DCA ซื้อไว้ จำนวนเหรียญเป็นของในบัญชีจำลองของบอท${cfg.mode==='paper'?' ไม่ใช่ยอดจริงใน Bitkub':''}${LIVE?'':' (ข้อมูลจำลอง)'}`;
+}
+/* the council page card: every coin the council holds, its profit point and what happened to it */
+function tpView(){
+ const el=$('#cTpRows');if(!el)return;
+ const det=DET()||{},cols=LIVE?!!KX?.tpCols:true,on=cols&&cfg.cTpOn,inCtl=isCouncil(cfg.engine);
+ $('#cTpS').textContent=!cols?'ยังไม่ได้รัน SQL':!on?'ปิดอยู่':inCtl?'ทำงานอยู่':'รอสภาคุมเงิน';
+ $('#cTpSum').textContent=!cols?'รันไฟล์ SQL 20261231000000_takeprofit.sql และอัปโหลด bot-tick กับ dca-run รุ่นใหม่ก่อน จุดขายทำกำไรจึงจะเริ่มทำงาน':
+  `${on?`สภาขาย ${cfg.cTpPart}% ของเหรียญเมื่อราคาสูงกว่าต้นทุนเฉลี่ย ${cfg.cTpPct}%${cfg.cTpRec?' เงินที่ได้ไปเพิ่มให้เหรียญอื่นที่สภาถือ':' เงินที่ได้รอเป็นเงินบาท'}${cfg.cTpDip>0?` ซื้อคืนเมื่อราคาย่อ ${cfg.cTpDip}% จากราคาที่ขาย`:''}${inCtl?'':' ตอนนี้สภายังไม่ได้คุมเงิน จุดขายนี้จึงยังไม่ทำงาน'}`:'จุดขายทำกำไรของสภาปิดอยู่'} · DCA ${cfg.dcaTpPct>0?`ขาย ${cfg.dcaSellShare}% เมื่อราคาสูงกว่าราคาเฉลี่ยที่ซื้อไว้ ${cfg.dcaTpPct}%${cfg.dcaRec?' แล้วเอาเงินไปซื้อรอบถัดไป':''}`:'ไม่มีจุดขายจากต้นทุน'}`;
+ const rows=[...Object.entries(det.holdings||{}).filter(([,h])=>Number(h.qty)>0).map(([s,h])=>({side:'t',sym:s,q:Number(h.qty),cost:Number(h.cost||0),val:Number(h.value||0)})),
+  ...dcaHold.filter(h=>h.q>0).map(h=>({side:'d',sym:h.c+'_THB',q:h.q,cost:h.cost,val:h.val}))];
+ el.innerHTML=rows.length?`<table class="stack"><thead><tr><th>เหรียญ</th><th>สูตร</th><th class="n">ต้นทุนเฉลี่ย</th><th class="n">ราคาตอนนี้</th><th class="n">กำไร</th><th class="n">จุดขายทำกำไร</th></tr></thead><tbody>${rows.map(x=>{const avg=x.cost/x.q,px=x.val/x.q,p=x.val-x.cost;
+  return`<tr><td>${coin(base(x.sym))}</td><td>${x.side==='t'?'สภาบอท':'DCA'}</td><td class="n">฿${esc(pshort(avg))}</td><td class="n">฿${esc(pshort(px))}</td><td class="n ${cls(p)}">${esc(signed(p))} <span class="small">(${(px>=avg?'+':'')+((px/avg-1)*100).toFixed(1)}%)</span></td><td class="n">${tpLine(x.side,x.sym,avg,px)}</td></tr>`}).join('')}</tbody></table>`:'<p class="why">ตอนนี้ไม่มีเหรียญที่ถืออยู่</p>';
+}
+
 function risk(){
  const cap=capitalNow(),e=equityNow(),pr=e-cap,today=dailyPnl().at(-1)?.v??0,lossLim=cap*cfg.dailyLoss/100,used=Math.max(0,-today);
  const det=DET()||{},tv=Number(det.trend_value||0),tc=Number(det.trend_cash||0);
@@ -879,8 +970,8 @@ function dcaView(){
  const spent=dcaBuys.filter(b=>b.side!=='sell').reduce((a,b)=>a+b.thb,0);const val=dcaHold.reduce((a,b)=>a+b.val,0),cost=dcaHold.reduce((a,b)=>a+b.cost,0),real=dcaHold.reduce((a,b)=>a+(b.real||0),0);
  const k=[['ต้นทุนเหรียญที่ถือ',money(cost),''],['มูลค่าตอนนี้',money(val),''],['กำไรที่ยังไม่ขาย',signed(val-cost),cls(val-cost)],['กำไรที่ขายแล้ว',signed(real),cls(real)],['ครั้งถัดไป',nextDca(),'']];
  $('#dcaKpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><strong class="${c}">${esc(b)}</strong></div>`).join('');
- $('#hold').innerHTML=dcaHold.map(h=>`<tr><td>${coin(h.c)}</td><td class="n">${esc(money(h.cost))}</td><td class="n">${esc(money(h.val))}</td><td class="n ${cls(h.val-h.cost)}">${h.cost>0?((h.val/h.cost-1)*100).toFixed(1)+'%':'-'}${h.real?`<br><small>ขายแล้ว ${esc(signed(h.real))}</small>`:''}</td></tr>`).join('');
- $('#budget').innerHTML=meter('ใช้ไปแล้ว',spent,cfg.dcaMonth,money(spent)+' / '+money(cfg.dcaMonth))+`<p class="why" style="margin-top:12px">${`ซื้อทุก ${cfg.dcaEvery} วัน ครั้งละ ${esc(money(cfg.dcaBase))} ปรับขึ้นลงได้ 0.5 ถึง 2 เท่าตามระยะห่างจากค่าเฉลี่ย ${cfg.ma} วัน`} ถ้างบเดือนหมด บอทจะรอเดือนถัดไป</p>`;
+ $('#hold').innerHTML=dcaHold.map(h=>`<tr><td>${coin(h.c)}</td><td class="n">${esc(money(h.cost))}</td><td class="n">${esc(money(h.val))}</td><td class="n ${cls(h.val-h.cost)}">${h.cost>0?((h.val/h.cost-1)*100).toFixed(1)+'%':'-'}${h.real?`<br><small>ขายแล้ว ${esc(signed(h.real))}</small>`:''}</td><td class="n">${h.q>0?tpLine('d',h.c+'_THB',h.cost/h.q,h.val/h.q):'-'}</td></tr>`).join('');
+ $('#budget').innerHTML=meter('ใช้ไปแล้ว',spent,cfg.dcaMonth,money(spent)+' / '+money(cfg.dcaMonth))+`<p class="why" style="margin-top:12px">${`ซื้อทุก ${cfg.dcaEvery} วัน ครั้งละ ${esc(money(cfg.dcaBase))} ปรับขึ้นลงได้ 0.5 ถึง 2 เท่าตามระยะห่างจากค่าเฉลี่ย ${cfg.ma} วัน`} ถ้างบเดือนหมด บอทจะรอเดือนถัดไป${cfg.dcaRec?` เงินที่ DCA ขายทำกำไรได้ใช้ซื้อต่อได้แม้งบเดือนหมด รอบละไม่เกิน ${esc(money(cfg.dcaBase))} เพิ่มจากยอดปกติ${LIVE&&KX?.pocket!=null?` ตอนนี้มีรอซื้อ ${esc(money(KX.pocket))}`:''}`:''}</p>`;
  $('#dcaBuys').innerHTML=dcaBuys.slice().reverse().map(b=>`<div class="item"><div style="flex:none">${coin(b.c)}</div><div><small>${esc(dayLabel(b.d))} ${esc(cfg.dcaTime)} น. · ${b.side==='sell'?'ขาย ได้ ':''}${esc(money(b.thb))}</small>${esc(b.why)}</div></div>`).join('');
 }
 function orderView(){
@@ -1208,7 +1299,7 @@ function linesView(){
  $('#cLinesS').textContent=on?'คุมเงินอยู่':'ไม่ได้คุมเงิน';
  $('#cLines').innerHTML=rows.length?`<table class="stack"><thead><tr><th>เหรียญ</th>${rows[0].lines.map(v=>`<th class="n">${v.days} วัน</th>`).join('')}<th class="n">ขนาดไม้</th><th>สรุป</th></tr></thead><tbody>${rows.map(x=>{const n=x.lines.filter(v=>v.on).length;return`<tr><td>${coin(base(x.symbol))}</td>${x.lines.map(v=>`<td class="n"><span class="tag ${v.on?'buy':''}">${v.on?'✓ ถือ':'✗'}</span></td>`).join('')}<td class="n"><b>${Math.round(n/x.lines.length*100)}%</b></td><td><span class="why">${esc(x.reason)}</span></td></tr>`}).join('')}</tbody></table>`:`<p class="why">${on?'สภาเส้นแนวโน้มจะโหวตครั้งแรกรอบ 07:15 น. หลังรัน SQL และอัปโหลด bot-tick รุ่นใหม่':'ยังไม่มีผลโหวต ถ้าอยากให้สภาเส้นแนวโน้มคุมเงิน เลือกได้ในหน้าตั้งค่า แท็บสูตรหลัก'}</p>`;
 }
-$('#cRoom').addEventListener('click',e=>{const b=e.target.closest('[data-propose]');if(!b)return;cForm={...cForm,sym:base(b.dataset.propose),side:b.dataset.side};document.activeElement?.blur?.();councilView();$('#cYouCard').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#c-note')?.focus(),300)});
+$('#cRoom').addEventListener('click',e=>{const b=e.target.closest('[data-propose]');if(!b)return;cForm={...cForm,sym:base(b.dataset.propose),side:b.dataset.side};document.activeElement?.blur?.();councilView();showSub('council','you');$('#cYouCard').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#c-note')?.focus(),300)});
 $('#cYou').addEventListener('input',e=>{if(e.target.id==='c-sym')cForm.sym=e.target.value;if(e.target.id==='c-note')cForm.note=e.target.value;if(e.target.name==='c-side')cForm.side=e.target.value});
 $('#cYou').addEventListener('change',e=>{if(e.target.name==='c-side')cForm.side=e.target.value});
 $('#cYou').addEventListener('submit',async e=>{e.preventDefault();const m=$('#c-msg');
@@ -1322,7 +1413,7 @@ function hourly(){const s=$('#hourly');if(!s)return;const W=s.clientWidth||600,H
 }
 setInterval(()=>{if(loggedIn&&!document.hidden)alive()},1000);
 $('#lvRefresh').onclick=async()=>{if(LIVE){$('#lvRefresh').disabled=true;await refresh(true);$('#lvRefresh').disabled=false;toast('โหลดข้อมูลใหม่แล้ว')}else{render();toast('นี่คือข้อมูลจำลอง')}};
-function drawAll(){if(!loggedIn)return;drawEq();hourly();cmpView();pxView();drawHome()}
+function drawAll(){if(!loggedIn)return;drawEq();drawSplit();hourly();cmpView();pxView();drawHome()}
 
 /* ===== the plan of 29 Dec 2026: home summary, brake, live vs backtest, council feed, decision journal, price chart ===== */
 function demoPlanCouncil(){const c=demoCouncil();if(!c._plan){c._plan=1;(c.sittings||[]).forEach(st=>(st.decisions||[]).forEach(x=>{(x.votes||[]).forEach(v=>{if(v.pole==='timing'||v.pole==='flow')v.counted=false});const cnt=(x.votes||[]).filter(v=>v.counted!==false);x.buyVotes=cnt.filter(v=>v.vote==='buy').length;x.sellVotes=cnt.filter(v=>v.vote==='sell').length;x.seats=cnt.length}))}return c}
@@ -1513,14 +1604,14 @@ function pxIntra(s,note,sym,sn,R,dly,pre){
  const v=pts.map(p=>p.v),m=pts.map(p=>maAt(p.t)),hasMa=m.some(y=>y!=null);
  const lo=Math.min(...v),hi=Math.max(...v),maNow=m.at(-1);
  const showMa=hasMa&&m.every(y=>y==null||y>=lo-(hi-lo)*1.5&&y<=hi+(hi-lo)*1.5);
- const mk=orders.filter(o=>o.c===base(sym)&&o.st==='ได้ของ').map(o=>{const t=Date.now()-(o.ft??o.h)*3600e3;if(t<pts[0].t-ms)return null;let i=-1,best=Infinity;pts.forEach((p,k)=>{const dd=Math.abs(p.t-t);if(dd<best){best=dd;i=k}});return best<=Math.max(90*60e3,ms*1.5)?{i,side:o.side,t}:null}).filter(Boolean);
+ const mk=orders.filter(o=>o.c===base(sym)&&o.st==='ได้ของ').map(o=>{const t=Date.now()-(o.ft??o.h)*3600e3;if(t<pts[0].t-ms)return null;let i=-1,best=Infinity;pts.forEach((p,k)=>{const dd=Math.abs(p.t-t);if(dd<best){best=dd;i=k}});return best<=Math.max(90*60e3,ms*1.5)?{i,side:o.side,t,sg:o.sg,thb:o.thb}:null}).filter(Boolean);
  drawLine(s,v,{fmt:x=>pshort(x),extra:showMa?m.filter(y=>y!=null):[],xt:timeTicks(pts.map(p=>p.t)),
   over:(X,Y)=>{let g='';const seg=m.map((y,i)=>y==null?null:`${X(i)},${Y(y)}`).filter(Boolean);if(showMa&&seg.length>1)g+=`<polyline points="${seg.join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
-   for(const o of mk){const x=X(o.i),y=Y(v[o.i]);g+=o.side==='buy'?`<polygon points="${x},${y+6} ${x-6},${y+16} ${x+6},${y+16}" fill="var(--up)"/>`:`<polygon points="${x},${y-6} ${x-6},${y-16} ${x+6},${y-16}" fill="var(--down)"/>`}return g},
-  tip:i=>{const o=mk.find(x=>x.i===i);return`${tlabel(pts[i].t)} · ฿${pshort(v[i])}${m[i]!=null?` · เส้น ${cfg.trendMa} วัน ฿${pshort(m[i])}`:''}${o?` · ${o.side==='buy'?'ซื้อ':'ขาย'} ${new Date(o.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.`:''}`}});
+   for(const o of mk)g+=pxMark(X(o.i),Y(v[o.i]),o);return g},
+  tip:i=>{const os=mk.filter(x=>x.i===i);return`${tlabel(pts[i].t)} · ฿${pshort(v[i])}${m[i]!=null?` · เส้น ${cfg.trendMa} วัน ฿${pshort(m[i])}`:''}${os.map(o=>` · ${mkName(o)} ${new Date(o.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.`).join('')}`}});
  const days=Math.max(1,Math.round((pts.at(-1).t-pts[0].t)/864e5));
  const gap=maNow?(v.at(-1)/maNow-1)*100:null;
- note.textContent=`${pre}ราคา ${days} วันล่าสุด จุดละ ${R.step<60?R.step+' นาที':'1 ชั่วโมง'} จากราคาที่บอทเก็บทุก 5 นาที${showMa?` · เส้นประคือเส้น ${cfg.trendMa} วัน`:gap!=null?` · ตอนนี้ราคา${gap>=0?'เหนือ':'ใต้'}เส้น ${cfg.trendMa} วัน (฿${pshort(maNow)}) ${Math.abs(gap).toFixed(1)}%`:''} · ▲ ซื้อ ▼ ขาย ${mk.length?mk.length+' ไม้ (ชี้ที่จุดเพื่อดูเวลา)':'ยังไม่มีไม้ในช่วงนี้'}${LIVE?'':' (ข้อมูลจำลอง)'}`;
+ note.textContent=`${pre}ราคา ${days} วันล่าสุด จุดละ ${R.step<60?R.step+' นาที':'1 ชั่วโมง'} จากราคาที่บอทเก็บทุก 5 นาที${showMa?` · เส้นประคือเส้น ${cfg.trendMa} วัน`:gap!=null?` · ตอนนี้ราคา${gap>=0?'เหนือ':'ใต้'}เส้น ${cfg.trendMa} วัน (฿${pshort(maNow)}) ${Math.abs(gap).toFixed(1)}%`:''} · ${mk.length?mk.length+' ไม้ (ชี้ที่จุดเพื่อดูเวลา)':'ยังไม่มีไม้ในช่วงนี้'}${LIVE?'':' (ข้อมูลจำลอง)'}`;pxLegend(mk);
 }
 function pxDaily(s,note,sym,rows,pc,pre=''){
  const today=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
@@ -1528,13 +1619,21 @@ function pxDaily(s,note,sym,rows,pc,pre=''){
  if(lp&&Number(lp.last)>0&&rows.at(-1).day<today)rows=[...rows,{day:today,close:Number(lp.last),ma:rows.at(-1).ma,live:lp.at}];
  const v=rows.map(r=>r.close),m=rows.map(r=>r.ma),idx=new Map(rows.map((r,i)=>[r.day,i]));
  const dayOfH=h=>new Date(Date.now()+7*3600e3-h*3600e3).toISOString().slice(0,10);
- const mk=orders.filter(o=>o.c===base(sym)&&o.st==='ได้ของ').map(o=>({i:idx.get(dayOfH(o.h)),side:o.side})).filter(o=>o.i!=null);
+ const mk=orders.filter(o=>o.c===base(sym)&&o.st==='ได้ของ').map(o=>({i:idx.get(dayOfH(o.h)),side:o.side,sg:o.sg,thb:o.thb})).filter(o=>o.i!=null);
  drawLine(s,v,{fmt:x=>pshort(x),extra:m.filter(x=>x!=null),x0:rows[0].day.slice(5).split('-').reverse().join('/'),x1:'วันนี้',
   over:(X,Y)=>{let g='';const seg=m.map((y,i)=>y==null?null:`${X(i)},${Y(y)}`).filter(Boolean);if(seg.length>1)g+=`<polyline points="${seg.join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
-   for(const o of mk){const x=X(o.i),y=Y(v[o.i]);g+=o.side==='buy'?`<polygon points="${x},${y+6} ${x-6},${y+16} ${x+6},${y+16}" fill="var(--up)"/>`:`<polygon points="${x},${y-6} ${x-6},${y-16} ${x+6},${y-16}" fill="var(--down)"/>`}return g},
+   const seen={};for(const o of mk){const k=o.i+o.side+o.sg,n=seen[k]=(seen[k]||0)+1;if(n===1)g+=pxMark(X(o.i),Y(v[o.i]),o)}return g},
   tip:i=>rows[i].live?`วันนี้ ราคาล่าสุด ${new Date(rows[i].live).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น. · ฿${pshort(v[i])}`:`${rows[i].day.slice(5).split('-').reverse().join('/')} · ฿${pshort(v[i])}${m[i]!=null?` · เส้น ${cfg.trendMa} วัน ฿${pshort(m[i])}`:''}`});
- note.textContent=`${pre}ราคาปิดรายวัน ${rows.filter(r=>!r.live).length} วัน${rows.at(-1).live?' และจุดสุดท้ายคือราคาล่าสุดของวันนี้':''} เส้นประคือค่าเฉลี่ย ${cfg.trendMa} วัน ▲ เขียวคือซื้อ ▼ แดงคือขาย (ไม้ที่ได้ของ) ${mk.length?mk.length+' ไม้ในช่วงนี้':'ยังไม่มีไม้ในช่วงนี้'}${LIVE?'':' (ข้อมูลจำลอง)'}`;
+ note.textContent=`${pre}ราคาปิดรายวัน ${rows.filter(r=>!r.live).length} วัน${rows.at(-1).live?' และจุดสุดท้ายคือราคาล่าสุดของวันนี้':''} เส้นประคือค่าเฉลี่ย ${cfg.trendMa} วัน (ไม้ที่ได้ของ) ${mk.length?mk.length+' ไม้ในช่วงนี้':'ยังไม่มีไม้ในช่วงนี้'}${LIVE?'':' (ข้อมูลจำลอง)'}`;pxLegend(mk);
 }
+/* one trade on the price chart: buys sit under the line, sells over it. Main strategy / council = purple triangles, DCA = amber circle (buy) and diamond (sell) */
+const mkName=o=>`${o.sg==='dca'?'DCA':mainShort()==='สภาบอท'?'สภาบอท':'สูตรหลัก'}${o.side==='buy'?'ซื้อ':'ขาย'}${o.thb?' '+money(o.thb):''}`;
+function pxMark(x,y,o){const c=o.sg==='dca'?SPC.d:SPC.t,st='stroke="var(--panel)" stroke-width="1.5"';
+ if(o.sg==='dca')return o.side==='buy'?`<circle cx="${x}" cy="${y+12}" r="6" fill="${c}" ${st}><title>${esc(mkName(o))}</title></circle>`:`<polygon points="${x},${y-19} ${x+7},${y-12} ${x},${y-5} ${x-7},${y-12}" fill="${c}" ${st}><title>${esc(mkName(o))}</title></polygon>`;
+ return o.side==='buy'?`<polygon points="${x},${y+5} ${x-7},${y+17} ${x+7},${y+17}" fill="${c}" ${st}><title>${esc(mkName(o))}</title></polygon>`:`<polygon points="${x},${y-5} ${x-7},${y-17} ${x+7},${y-17}" fill="${c}" ${st}><title>${esc(mkName(o))}</title></polygon>`}
+function pxLegend(mk){const el=$('#pxLeg');if(!el)return;const mn=mainShort()==='สภาบอท'?'สภาบอท':'สูตรหลัก',n=(sg,sd)=>mk.filter(o=>(sg==='dca'?o.sg==='dca':o.sg!=='dca')&&o.side===sd).length;
+ const ic=(sg,sd)=>`<svg width="14" height="14" viewBox="0 0 14 14">${sg==='dca'?(sd==='buy'?`<circle cx="7" cy="7" r="6" fill="${SPC.d}"/>`:`<polygon points="7,0 14,7 7,14 0,7" fill="${SPC.d}"/>`):(sd==='buy'?`<polygon points="7,1 0,13 14,13" fill="${SPC.t}"/>`:`<polygon points="7,13 0,1 14,1" fill="${SPC.t}"/>`)}</svg>`;
+ el.innerHTML=[['t','buy',mn+'ซื้อ'],['t','sell',mn+'ขาย'],['dca','buy','DCA ซื้อ'],['dca','sell','DCA ขาย']].map(([g,d,l])=>`<span>${ic(g,d)}${esc(l)} ${n(g,d)}</span>`).join('')}
 function depView(){
  const el=$('#depList');if(!el)return;
  const D=LIVE?KX?.plan?.deposits:[{txn_id:'_status',status:'ok',time:new Date().toISOString()},{txn_id:'d1',currency:'THB',amount:500,status:'complete',time:new Date(Date.now()-5*86400e3).toISOString()}];
@@ -1547,7 +1646,7 @@ function depView(){
 $('#pxSym')?.addEventListener('change',pxView);
 $('#pxRange')?.addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r||!PXR[r])return;pxR=r;pxView()});
 hover('#cmp','#cmpTip');hover('#px','#pxTip');
-function render(){homeView();cmpView();feedView();journalView();pxView();depView();header();dayLine();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();walletView();moneyView();trendView();scoreView();councilView();readyView();dcaView();orderView();alertView();quotaView();alive();markChanged()}
+function render(){homeView();cmpView();holdNowView();tpView();splitView();feedView();journalView();pxView();depView();header();dayLine();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();walletView();moneyView();trendView();scoreView();councilView();readyView();dcaView();orderView();alertView();quotaView();alive();markChanged()}
 
 /* login */
 function loginArt(){let p='',x=0,y=200;const pts=[];for(let i=0;i<=60;i++){y+= (rnd()-0.48)*22;y=Math.max(60,Math.min(260,y));pts.push([i*10,y])}
@@ -1596,6 +1695,10 @@ function problems(c){
  if(!(c.dcaSellAbove>=10&&c.dcaSellAbove<=500))w.push('เกณฑ์ขาย DCA ต้องอยู่ระหว่าง 10 ถึง 500% เหนือค่าเฉลี่ย');
  if(!(c.dcaSellShare>=5&&c.dcaSellShare<=100))w.push('สัดส่วนที่ DCA ขายต่อครั้งต้องอยู่ระหว่าง 5 ถึง 100%');
  if(!(Number.isInteger(c.dcaSellCool)&&c.dcaSellCool>=1&&c.dcaSellCool<=90))w.push('ระยะห่างการขาย DCA ต้องเป็นจำนวนเต็ม 1 ถึง 90 วัน');
+ if(!(c.cTpPct>=5&&c.cTpPct<=300))w.push('เป้าขายทำกำไรของสภาต้องอยู่ระหว่าง 5 ถึง 300%');
+ if(!(c.cTpPart>=10&&c.cTpPart<=90))w.push('สัดส่วนที่สภาขายทำกำไรต้องอยู่ระหว่าง 10 ถึง 90%');
+ if(!(c.cTpDip>=0&&c.cTpDip<=50))w.push('ระยะย่อที่สภาซื้อคืนต้องอยู่ระหว่าง 0 ถึง 50%');
+ if(!(c.dcaTpPct>=0&&c.dcaTpPct<=500))w.push('จุดขายทำกำไรของ DCA ต้องอยู่ระหว่าง 0 ถึง 500%');
  if(!(c.rate>0))w.push('อัตราแลกเปลี่ยนต้องมากกว่า 0');
  if(keys.some(k=>typeof DEF[k]==='number'&&Number.isNaN(c[k])))w.push('ยังมีช่องตัวเลขที่ว่างอยู่');
  return w;
@@ -1615,7 +1718,7 @@ $('#cfgForm').addEventListener('submit',async e=>{e.preventDefault();const c=rea
  if(LIVE){if(await liveSave(c)){saveCfg();applyLook(cfg);render();route();toast('บันทึกแล้ว บอทใช้ค่าใหม่รอบถัดไป')}return}cfg=c;saveCfg();applyLook(cfg);render();toast('บันทึกแล้ว')});
 $('#undoBtn').onclick=()=>{fill(cfg);applyLook(cfg);markChanged();toast('กลับไปใช้ค่าที่บันทึกไว้')};
 $('#resetBtn').onclick=()=>{fill(DEF);applyLook(DEF);markChanged();toast('ใส่ค่าเริ่มต้นแล้ว กดบันทึกเพื่อใช้')};
-const TABS=[['money','เงินและความเสี่ยง',['s-mode','s-money']],['main','สูตรหลัก',['s-main']],['dca','DCA',['s-dca']],['scan','เกณฑ์เหรียญ',['s-scan']],['notify','แจ้งเตือน',['s-notify']],['look','หน้าตาและโควตา',['s-look','s-quota']]];
+const TABS=[['money','เงินและความเสี่ยง',['s-mode','s-money']],['main','สูตรหลัก',['s-main']],['dca','DCA',['s-dca']],['tp','ขายทำกำไร',['s-tp']],['scan','เกณฑ์เหรียญ',['s-scan']],['notify','แจ้งเตือน',['s-notify']],['look','หน้าตาและโควตา',['s-look','s-quota']]];
 function tabs(){$('#snav').innerHTML=TABS.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===stab}" data-tab="${k}" class="${k===stab?'on':''}">${esc(n)}<span class="dot" title="มีค่าที่แก้แต่ยังไม่บันทึก"></span></button>`).join('');
  TABS.forEach(([k,,ids])=>ids.forEach(id=>document.getElementById(id)?.classList.toggle('off',k!==stab)));markChanged()}
 function markChanged(){if(!$('#snav').children.length)return;const c=read();const chg=new Set();
@@ -1623,6 +1726,7 @@ function markChanged(){if(!$('#snav').children.length)return;const c=read();cons
  if(c.theme!==cfg.theme||c.accent!==cfg.accent)chg.add('s-look');if(c.mode!==cfg.mode)chg.add('s-mode');
  $$('#snav button').forEach(b=>{const ids=TABS.find(t=>t[0]===b.dataset.tab)[2];b.classList.toggle('chg',ids.some(i=>chg.has(i)))})}
 $('#snav').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.tab;if(k){stab=k;tabs()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-stab]');if(a){stab=a.dataset.stab;tabs()}});
 tabs();
 
 /* actions */
@@ -1643,7 +1747,21 @@ $('#fStrat').onchange=orderView;$('#fText').oninput=orderView;
 
 /* routing */
 const views={overview:'ภาพรวม',trend:'สูตรหลัก (ขั้นสูง)',council:'สภาบอท',dca:'DCA',orders:'รายการซื้อขาย',ready:'พร้อมเทรดจริง',alerts:'แจ้งเตือน',config:'ตั้งค่า'};
-function route(){const h=location.hash.slice(1);const v=h in views?h:'overview';$$('section').forEach(s=>s.classList.toggle('cur',s.id===v));$$('aside nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(['trend','ready','alerts'].includes(v)?'config':v)));$('#pageTitle').textContent=views[v];if(v==='overview'){drawEq();cmpView()}if(v==='orders')pxView();if(v==='council')requestAnimationFrame(()=>{const f=$('#cFeed');if(f)f.scrollTop=f.scrollHeight})}
+/* sub-tabs: each long page shows one group of cards at a time (the choice is kept in this browser) */
+const SUBS={overview:[['now','ตอนนี้',['homeCard','liveCard','dayCard','kpis','holdNowCard']],['profit','กำไร',['splitCard','cmpCard','ovEq','ovMoney']],['bot','ระบบบอท',['ovAlloc','ovRuns','ovRecent']]],
+ council:[['meet','ประชุม',['cMeet','cTop','cFeedCard','cKpis']],['room','ห้องประชุม',['cRoomW','cScoutCard']],['tp','ขายทำกำไร',['cTpCard']],['you','ยกเรื่องและประชุมด่วน',['cCallCard','cYouW']],['log','บันทึก',['cLinesCard','cJourCard','cLogCard']]],
+ dca:[['hold','ที่ถืออยู่',['dcaKpis','dcaHoldW']],['buys','ซื้อขายล่าสุด',['dcaBuysCard']]],
+ orders:[['chart','กราฟราคา',['pxCard']],['list','รายการ',['ordFilters','ordTable']]]};
+const SKEY='bitkub-bot-subtabs';let SUB={};try{SUB=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
+function subInit(){for(const [sec,groups] of Object.entries(SUBS)){const el=document.getElementById(sec);if(!el||el.querySelector('.subtabs'))continue;
+  const first=groups.flatMap(g=>g[2]).map(id=>document.getElementById(id)).filter(Boolean).sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)[0];if(!first)continue;
+  const bar=document.createElement('div');bar.className='tabs subtabs';bar.setAttribute('role','tablist');bar.dataset.sec=sec;first.parentNode.insertBefore(bar,first);
+  bar.addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.sub;if(k)showSub(sec,k,true)});showSub(sec,SUB[sec]||groups[0][0])}}
+function showSub(sec,k,user){const groups=SUBS[sec];if(!groups)return;if(!groups.some(g=>g[0]===k))k=groups[0][0];SUB[sec]=k;try{localStorage.setItem(SKEY,JSON.stringify(SUB))}catch(e){}
+ groups.forEach(([gk,,ids])=>ids.forEach(id=>document.getElementById(id)?.classList.toggle('soff',gk!==k)));
+ const bar=document.querySelector(`.subtabs[data-sec="${sec}"]`);if(bar)bar.innerHTML=groups.map(([gk,n])=>`<button type="button" role="tab" aria-selected="${gk===k}" data-sub="${gk}" class="${gk===k?'on':''}">${esc(n)}</button>`).join('');
+ if(user){render();route();bar?.scrollIntoView({block:'nearest'})}}
+function route(){subInit();const h=location.hash.slice(1);const v=h in views?h:'overview';$$('section').forEach(s=>s.classList.toggle('cur',s.id===v));$$('aside nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(['trend','ready','alerts'].includes(v)?'config':v)));$('#pageTitle').textContent=views[v];if(v==='overview'){drawEq();cmpView();drawSplit()}if(v==='orders')pxView();if(v==='council')requestAnimationFrame(()=>{const f=$('#cFeed');if(f)f.scrollTop=f.scrollHeight})}
 addEventListener('hashchange',()=>{closeDrops();route();scrollTo(0,0)});
 const ro=new ResizeObserver(()=>drawAll());
 ro.observe($('main'));
@@ -1704,6 +1822,7 @@ async function loadLive(full=true){
  // settings
  Object.entries(C2D).forEach(([k,col])=>{if(r[col]!==undefined&&r[col]!==null)cfg[k]=Number(r[col])});
  cfg.mode=r.mode==='live'&&r.live_unlocked?'live':'paper';
+ if('council_tp_on' in r){cfg.cTpOn=!!r.council_tp_on;cfg.cTpPct=Number(r.council_tp_pct);cfg.cTpPart=Number(r.council_tp_part_pct);cfg.cTpDip=Number(r.council_tp_dip_pct);cfg.cTpRec=!!r.council_tp_recycle;cfg.dcaTpPct=Number(r.dca_tp_pct);cfg.dcaRec=!!r.dca_recycle}else{cfg.cTpOn=false;cfg.dcaTpPct=0;cfg.dcaRec=false}
  if('dca_sell_on' in r){cfg.dcaSellOn=!!r.dca_sell_on;cfg.dcaSellAbove=Number(r.dca_sell_above_pct);cfg.dcaSellShare=Number(r.dca_sell_share_pct);cfg.dcaSellCool=Number(r.dca_sell_cooldown_days)}else cfg.dcaSellOn=false;
  const trendCols='trend_filter' in r;
  cfg.trendMa=r.trend_ma_days!=null?Number(r.trend_ma_days):DEF.trendMa;cfg.engine=['line','lines','council'].includes(r.trend_engine)?r.trend_engine:'line';
@@ -1735,7 +1854,7 @@ async function loadLive(full=true){
   st:STT[o.status]||o.status,sg:o.strategy,ft:o.status==='filled'?hAgo(o.updated_at||o.created_at):undefined,why:o.reason+(o.error?' ('+o.error+')':''),cut:false,paper:o.mode==='paper',raw:o}));
  set(orders,ords);
  // DCA
- set(dcaHold,(dh.data||[]).filter(h=>Number(h.qty)>0||Number(h.realized_thb||0)!==0).map(h=>{const cost=Number(h.cost_thb)+Number(h.realized_thb||0);return{c:h.coin,cost,real:Number(h.realized_thb||0),val:Number(h.qty)>0?(Number(h.qty)*(lastP(h.coin+'_THB')||0)||cost):0}}));
+ set(dcaHold,(dh.data||[]).filter(h=>Number(h.qty)>0||Number(h.realized_thb||0)!==0).map(h=>{const cost=Number(h.cost_thb)+Number(h.realized_thb||0);return{c:h.coin,cost,q:Number(h.qty)||0,real:Number(h.realized_thb||0),val:Number(h.qty)>0?(Number(h.qty)*(lastP(h.coin+'_THB')||0)||cost):0}}));
  set(dcaBuys,ords.filter(o=>o.sg==='dca'&&o.raw.status==='filled').slice(0,10).reverse().map(o=>({d:Math.round(o.h/24),c:o.c,thb:o.thb,why:o.why,side:o.side})));
  // equity
  const days=(dp.data||[]).map(x=>Number(x.end_equity_thb??x.start_equity_thb));
@@ -1761,6 +1880,10 @@ async function loadLive(full=true){
  if('brake_on' in r&&(full||!HV.plan)){const [jr,te,pd,bd]=await Promise.all([q.from('decision_journal').select('*').order('at',{ascending:false}).limit(60),q.from('track_expected').select('day,ret_pct').order('day',{ascending:true}).limit(400),q.from('price_daily').select('symbol,day,close,ma').gte('day',new Date(Date.now()+7*3600e3-31*864e5).toISOString().slice(0,10)).order('day',{ascending:true}).limit(1000),q.from('bitkub_deposits').select('*').order('time',{ascending:false}).limit(12)]);
   HV.plan={journal:jr.error?null:jr.data||[],expected:te.error?null:te.data||[],px:pd.error?null:(pd.data||[]).slice().sort((a,b)=>String(a.day).localeCompare(String(b.day))),deposits:bd.error?null:bd.data||[]}}
  KX.plan='brake_on' in r?HV.plan:null;
+ KX.tpCols='council_tp_on' in r;KX.tp={};KX.pocket=null;
+ if(KX.tpCols){const [tq,pq]=await Promise.all([q.from('council_tp').select('*'),full||!HV.pocket?q.from('orders').select('side,receive,recycled_thb').eq('strategy','dca').eq('status','filled').limit(5000):Promise.resolve(HV.pocket)]);
+  if(!tq.error)(tq.data||[]).forEach(x=>KX.tp[x.symbol]=x);
+  if(!pq.error){HV.pocket=pq;let p0=0;(pq.data||[]).forEach(o=>{p0+=o.side==='sell'?Number(o.receive||0):-Number(o.recycled_thb||0)});KX.pocket=Math.max(0,p0)}}
  if('trend_speed_min' in r){const ts=await q.from('trend_slots').select('slot_at,speed_min,decided_at,executed_at,note').order('slot_at',{ascending:false}).limit(1);if(!ts.error)KX.trendSlot=(ts.data||[])[0]||null}
  KX.eqI=intraday(snapsT,[],dh.data||[],fl||[],eq.at(-1));
  // alerts
@@ -1820,6 +1943,7 @@ async function afterAuth(u){
  clearInterval(liveTimer);nextAt=Date.now()+60e3;liveTimer=setInterval(()=>{if(!document.hidden)refresh()},60000);poll();
  const tc=!!KX?.trendCols;$('#c-trendMa').disabled=!tc;
  {const sc=!!botRow&&'dca_sell_on' in botRow;['#c-dcaSellOn','#c-dcaSellAbove','#c-dcaSellShare','#c-dcaSellCool'].forEach(x=>{const e=$(x);if(e)e.disabled=!sc});$('#dcaSellSql').style.display=sc?'none':''}
+ {const tc2=!!botRow&&'council_tp_on' in botRow;$$('#s-tp input').forEach(e=>e.disabled=!tc2);$('#tpSql').style.display=tc2?'none':''}
  const mc=!!KX?.mainCols;$$('#s-main input').forEach(e=>{if(e.id!=='c-trendMa')e.disabled=!mc});$('#mainSql').style.display=mc?'none':'';
 }
 async function refresh(force){if(!LIVE||!loggedIn)return;nextAt=Date.now()+60e3;try{await loadLive(force||Date.now()-lastFull>=FULL_EVERY);render();route()}catch(e){toast('โหลดข้อมูลไม่สำเร็จ: '+e.message)}}
@@ -1843,6 +1967,7 @@ async function liveSave(c){
  if(KX?.trendCols)row.trend_ma_days=c.trendMa;
  if(botRow&&'trend_engine' in botRow&&c.engine!==cfg.engine){row.trend_engine=isCouncil(c.engine)?'council':c.engine;if(c.engine==='council3'){row.council_poles=3;row.council_need_buy=2}}
  if(botRow&&'trend_speed_min' in botRow)row.trend_speed_min=Number(c.trendSpeed);
+ if(botRow&&'council_tp_on' in botRow){row.council_tp_on=!!c.cTpOn;row.council_tp_pct=c.cTpPct;row.council_tp_part_pct=c.cTpPart;row.council_tp_dip_pct=c.cTpDip;row.council_tp_recycle=!!c.cTpRec;row.dca_tp_pct=c.dcaTpPct;row.dca_recycle=!!c.dcaRec}
  if(botRow&&'dca_sell_on' in botRow){row.dca_sell_on=!!c.dcaSellOn;row.dca_sell_above_pct=c.dcaSellAbove;row.dca_sell_share_pct=c.dcaSellShare;row.dca_sell_cooldown_days=c.dcaSellCool}
  if(KX?.mainCols){row.trend_symbols=c.trendSyms;row.trend_buffer_pct=c.trendBuf;row.trend_sizing=c.sizing?'vol':'equal';row.trend_trail_atr=c.trail;row.trend_top_n=c.topN;row.trend_mom_days=c.mom;row.withdraw_fee_thb=c.wdFee}
  row.mode=c.mode;
