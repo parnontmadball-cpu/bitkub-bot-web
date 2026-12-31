@@ -433,6 +433,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <h2>พร้อมเทรดจริง</h2><p class="sub">รายการตรวจก่อนใช้เงินจริง หน้านี้ตรวจอย่างเดียว เปิดเงินจริงไม่ได้</p>
   <details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ตอนนี้บอททำงานแบบจำลอง ใช้ราคาจริงแต่ไม่ส่งคำสั่งไป Bitkub รายการนี้บอกว่าอะไรพร้อมแล้ว อะไรยังต้องทำ ข้อที่ติดป้ายคุณตรวจเอง บอทเช็กแทนไม่ได้ เช่น สิทธิ์ของ API key การปลดล็อกเงินจริงอยู่ในฐานข้อมูล และเป็นขั้นตอนที่คุณทำเองเท่านั้น</p></details>
   <div class="card"><header><h3>รายการตรวจ</h3><span class="small" id="readySum"></span></header><div id="readyList"></div></div>
+  <div class="card mt" id="connCard"><header><h3>การเชื่อมต่อ Bitkub</h3><span class="small" id="connAt"></span></header><details class="help"><summary data-icon="info">นี่คืออะไร ทำงานยังไง</summary><p>ทุกครั้งที่บอทเรียก Bitkub บอทจดว่าแต่ละจุดใช้ได้ล่าสุดเมื่อไหร่ และผิดพลาดล่าสุดเมื่อไหร่ด้วยข้อความอะไร ถ้าจุดไหนขึ้นสีแดง แปลว่าครั้งล่าสุดที่เรียกจุดนั้นไม่สำเร็จ ส่วนตารางยอดเงิน บอทเอาเหรียญที่สูตรหลักและ DCA ถืออยู่ตามบันทึกของบอท มาวางเทียบกับยอดที่อ่านจาก Bitkub จริงในรอบเดียวกัน ถ้าในบัญชีมีน้อยกว่าที่บอทคิดเกิน 0.5% หน้านี้จะเตือน เหรียญหรือเงินบาทที่มีมากกว่า เป็นเงินของคุณเองนอกบอท ไม่เตือน ช่วงโหมดจำลองตัวเลขไม่ต้องตรงกัน เพราะบอทใช้เงินสมมติ</p></details><div id="conn"></div></div>
 </section>
 
 <section id="dca">
@@ -1031,6 +1032,50 @@ function walletView(){
  ${!w.ok?`<div class="msg">ล่าสุดอ่านไม่สำเร็จ: ${esc(w.error||'')} ตัวเลขข้างบนเป็นยอดเมื่อ ${esc(fmtAgo(good))}</div>`:''}
  <p class="why" style="margin-top:10px">${cfg.mode==='paper'?`ตอนนี้เป็นโหมดจำลอง บอทใช้เงินสมมติ ${esc(money(eqv))} ยังไม่ได้แตะเงินจริงนี้`:'บอทใช้เงินจริงนี้ และไม่ซื้อเกินเงินบาทพร้อมใช้'}${diff<-1?` · ถ้าจะใช้เงินจริงตามงบตอนนี้ ต้องมีเงินเพิ่มอีกราว ${esc(money(-diff))}`:''}</p>`;
 }
+/* ===== Bitkub connection: endpoints, key permissions, real balance next to the bot's own (31 Dec 2026) ===== */
+const EP={'/api/v3/servertime':'เวลาของ Bitkub (ใช้เซ็นคำขอ)','/api/v3/market/ticker':'ราคาทุกเหรียญ','/api/v3/market/symbols':'กติกาแต่ละคู่ (ขั้นต่ำ ปิดซื้อขาย)','/tradingview/history':'แท่งราคาย้อนหลัง','/api/v4/wallet/balances':'ยอดเงินในบัญชี (v4)','/api/v4/fiat/deposits':'รายการฝากเงินบาท (v4)','/api/v3/market/place-bid':'ส่งคำสั่งซื้อ','/api/v3/market/place-ask':'ส่งคำสั่งขาย','/api/v3/market/order-info':'อ่านผลคำสั่งหลังส่ง','/api/v3/market/my-open-orders':'คำสั่งที่ค้างอยู่','/api/v3/market/cancel-order':'ยกเลิกคำสั่ง'};
+const demoApi=()=>{const t=k=>new Date(Date.now()-k*60e3).toISOString();return[{endpoint:'/api/v3/market/ticker',last_ok_at:t(0.5)},{endpoint:'/api/v3/market/symbols',last_ok_at:t(30)},{endpoint:'/tradingview/history',last_ok_at:t(2)},{endpoint:'/api/v3/servertime',last_ok_at:t(6)},{endpoint:'/api/v4/wallet/balances',last_ok_at:t(6),last_err_at:t(1500),last_err:'404: HTTP 404',last_http:404},{endpoint:'/api/v4/fiat/deposits',last_ok_at:t(52)}]};
+const demoCheck={at:demoWallet.at,mode:'paper',rows:[{coin:'ETH',bot:0.0024,real:0.0024,diff:0,valueThb:0,state:'ok'},{coin:'BTC',bot:0.0000413,real:0.0000412,diff:-1e-7,valueThb:0.34,state:'small'},{coin:'SOL',bot:0.0157,real:0.0157,diff:0,valueThb:0,state:'ok'}],cash:{bot:612.4,real:612.4},warnings:[]};
+const API=()=>LIVE?KX?.api:demoApi();
+const CHK=()=>{const w=W();return LIVE?(w&&'book_check' in w?w.book_check:undefined):demoCheck};
+/** what the endpoint log proves: [state, text] for Read, Trade and Withdraw */
+function connPerm(api){
+ const g=p=>(api||[]).find(x=>x.endpoint===p)||{};
+ const bal=g('/api/v4/wallet/balances'),bid=g('/api/v3/market/place-bid'),ask=g('/api/v3/market/place-ask');
+ const okAfter=x=>x.last_ok_at&&(!x.last_err_at||Date.parse(x.last_ok_at)>Date.parse(x.last_err_at));
+ const no52=x=>/^52:|A1001-CW/.test(String(x.last_err||''))&&!okAfter(x);
+ const read=okAfter(bal)?['ok','อ่านได้ ยืนยันแล้วจากการอ่านยอดเงิน']:no52(bal)?['bad','ไม่มีสิทธิ์อ่าน']:['wait','ยังไม่รู้ ยังอ่านยอดเงินไม่สำเร็จ'];
+ const trade=(bid.last_ok_at||ask.last_ok_at)?['ok','ซื้อขายได้ ยืนยันแล้วจากคำสั่งจริง']:(no52(bid)||no52(ask))?['bad','ไม่มีสิทธิ์ซื้อขาย (Bitkub ตอบ error 52) เปิดสิทธิ์ Trade ในหน้า API Management']:['wait','ยังไม่รู้ จะรู้ตอนบอทส่งคำสั่งจริงครั้งแรก ช่วงจำลองบอทไม่ส่งคำสั่ง'];
+ return{read,trade,withdraw:['you','Bitkub ไม่มี API ที่บอกว่าคีย์ถอนเงินได้ไหม ตรวจเองในหน้า API Management ว่าไม่ได้ติ๊ก Withdraw']};
+}
+/** endpoints whose latest call failed */
+const connBad=api=>(api||[]).filter(x=>x.last_err_at&&(!x.last_ok_at||Date.parse(x.last_err_at)>Date.parse(x.last_ok_at)));
+function connView(){
+ const el=$('#conn');if(!el)return;
+ const api=API(),chk=CHK(),w=W();
+ if(LIVE&&api==null&&chk===undefined){el.innerHTML=`<p class="why">ยังไม่มีข้อมูลการเชื่อมต่อ รัน SQL ไฟล์ 20261231100000_bitkub_check.sql ใน SQL Editor แล้วอัปโหลด bot-tick รุ่นใหม่ก่อน บอทจะเริ่มจดตั้งแต่รอบถัดไป</p>`;$('#connAt').textContent='';return}
+ const bad=connBad(api),perm=connPerm(api);
+ $('#connAt').textContent=bad.length?`ผิดพลาดล่าสุด ${bad.length} จุด`:api?.length?'ทุกจุดใช้ได้ในครั้งล่าสุด':'';
+ const list=Object.keys(EP).map(p=>(api||[]).find(x=>x.endpoint===p)||{endpoint:p}).concat((api||[]).filter(x=>!EP[x.endpoint]));
+ const rowOf=x=>{const isBad=bad.includes(x);const never=!x.last_ok_at&&!x.last_err_at;
+  return`<tr><td>${esc(EP[x.endpoint]||x.endpoint)}<div class="small">${esc(x.endpoint)}</div></td><td>${never?'<span class="why">ยังไม่เคยเรียก</span>':x.last_ok_at?`<span class="${isBad?'':'up'}">${esc(fmtAgo(x.last_ok_at))}</span>`:'<span class="why">ยังไม่เคยสำเร็จ</span>'}</td><td>${x.last_err_at?`<span class="${isBad?'down':'why'}">${esc(fmtAgo(x.last_err_at))}: ${esc(x.last_err||'')}</span>`:'<span class="why">ไม่มี</span>'}</td></tr>`};
+ const pic={ok:['✓','up'],bad:['✗','down'],wait:['…','why'],you:['?','why']};
+ const pr=(n,[st,t])=>`<div><span>${esc(n)}</span><span class="${pic[st][1]}">${pic[st][0]} ${esc(t)}</span></div>`;
+ let book='';
+ if(chk===undefined)book=`<p class="why">ตารางเทียบยอดจะขึ้นหลังรัน SQL 20261231100000_bitkub_check.sql และอัปโหลด bot-tick รุ่นใหม่</p>`;
+ else if(!chk)book=`<p class="why">ยังไม่มีการเทียบ บอทจะเทียบทุกครั้งที่อ่านยอดเงินจริงได้ (ทุก 15 นาที)</p>`;
+ else{const paper=chk.mode!=='live';const st={ok:['ตรงกัน','up'],small:['ต่างเล็กน้อย (ค่าธรรมเนียมหรือเศษ)','why'],short:['ในบัญชีมีน้อยกว่า','down'],extra:['ในบัญชีมีมากกว่า (เงินนอกบอท)','why']};
+  book=`<h4 style="margin:16px 0 8px">ยอดจริงเทียบกับที่บอทคิดว่ามี <span class="small">เทียบ ${esc(fmtAgo(chk.at))}</span></h4>
+  ${!paper&&chk.warnings?.length?chk.warnings.map(x=>`<div class="msg">${esc(x)}</div>`).join('')+'<p class="why">เปิดแอป Bitkub ดูประวัติคำสั่งของเหรียญนี้ ถ้ามีคำสั่งที่บอทไม่รู้ หรือมีการโอนออก ให้กดหยุดบอทไว้ก่อน</p>':''}
+  <table class="stack"><thead><tr><th>เหรียญ</th><th class="n">บอทคิดว่ามี</th><th class="n">ในบัญชีจริง</th><th>ผล</th></tr></thead><tbody>
+  <tr><td>เงินบาท (สูตรหลัก)</td><td class="n">${esc(money(chk.cash.bot))}</td><td class="n">${esc(money(chk.cash.real))}</td><td>${chk.cash.real+1<chk.cash.bot?`<span class="${paper?'why':'down'}">ในบัญชีมีน้อยกว่า</span>`:'<span class="up">พอ</span>'}</td></tr>
+  ${(chk.rows||[]).map(r=>`<tr><td>${esc(r.coin)}</td><td class="n">${esc(fmtQty(Number(r.bot)))}</td><td class="n">${esc(fmtQty(Number(r.real)))}</td><td><span class="${paper&&r.state==='short'?'why':st[r.state][1]}">${esc(st[r.state][0])}</span></td></tr>`).join('')}
+  </tbody></table>
+  <p class="small" style="margin-top:8px">${paper?'ตอนนี้เป็นโหมดจำลอง บอทใช้เงินสมมติ ตัวเลขไม่ต้องตรงกันและไม่เตือน ตารางนี้จะมีความหมายตอนใช้เงินจริง':'เตือนเมื่อในบัญชีมีเหรียญน้อยกว่าที่บอทคิดเกิน 0.5% หรือเงินบาทน้อยกว่าเงินสดของสูตรหลัก'}</p>`}
+ el.innerHTML=`<div class="kv">${pr('สิทธิ์อ่าน (Read)',perm.read)}${pr('สิทธิ์ซื้อขาย (Trade)',perm.trade)}${pr('สิทธิ์ถอน (Withdraw)',perm.withdraw)}</div>
+  ${api==null?'<p class="why" style="margin-top:12px">ตารางจุดเชื่อมต่อจะขึ้นหลังรัน SQL 20261231100000_bitkub_check.sql และอัปโหลด bot-tick รุ่นใหม่</p>':`<table class="stack" style="margin-top:12px"><thead><tr><th>จุดที่บอทเรียก</th><th>ใช้ได้ล่าสุด</th><th>ผิดพลาดล่าสุด</th></tr></thead><tbody>${list.map(rowOf).join('')}</tbody></table>`}
+  ${book}`;
+}
 let flowForm=null;
 function moneyView(){
  const f=flowsSum(),cap=capitalNow(),eqv=equityNow(),pr=eqv-cap,det=DET();
@@ -1344,7 +1389,10 @@ function readyView(){
   ['warn','จำกัด IP ของคีย์ (Restrict IP)','Bitkub ล็อกคีย์ให้ใช้ได้จาก IP เดียวได้ แต่ Supabase Edge Functions ไม่มี IP ขาออกที่คงที่ ถ้าล็อก IP บอทจะส่งคำสั่งไม่ได้ (Bitkub ตอบ error 5) ทางที่ปลอดภัยแทนคือคีย์ที่ถอนเงินไม่ได้ และเพดานต่อไม้กับเพดานขาดทุนด้านล่าง'],
   [real>=cfg.gridCap?'ok':'warn','เงินจริงพอกับงบสูตรหลัก',w?.ok?`ในบัญชีมี ${money(real)} งบสูตรหลัก ${money(cfg.gridCap)}${real<cfg.gridCap?' ถ้าเปิดเงินจริงตอนนี้ บอทจะซื้อได้แค่เท่าที่มี':''}`:'ยังไม่รู้ยอดเงินจริง'],
   [perCoin>=50&&cfg.maxOrder>=11?'ok':'warn','ยอดต่อไม้ไม่ต่ำกว่าขั้นต่ำของ Bitkub',`งบต่อเหรียญราว ${money(perCoin)} (${nCoins} เหรียญ) Bitkub รับคำสั่งซื้อเกิน 10 บาท บอทไม่ส่งไม้ที่เล็กกว่า 20 บาท และแบ่งไม้ใหญ่เป็นไม้ละไม่เกิน ${money(cfg.maxOrder)}`],
-  ['ok','รูปแบบคำสั่งตรงกับคู่มือ Bitkub v3','ตรวจกับคู่มือทางการวันที่ 29 ธ.ค.: ส่งคำสั่ง market ที่ /api/v3/market/place-bid และ place-ask ชื่อคู่เป็นตัวเล็ก (btc_thb) ยอดซื้อเป็นบาทปัดลง 2 ตำแหน่ง ยอดขายเป็นเหรียญ 8 ตำแหน่ง ส่วนที่ยังต้องดูตอนไม้จริงไม้แรก: ยอดที่ได้รับจริง (rec) ตรงกับที่บันทึกไหม'],
+  ['ok','รูปแบบคำสั่งตรงกับคู่มือ Bitkub ล่าสุด','ตรวจทุกจุดกับคู่มือทางการวันที่ 31 ธ.ค. 2569: ส่งคำสั่ง market ที่ /api/v3/market/place-bid และ place-ask ชื่อคู่ตัวเล็ก (btc_thb) ยอดซื้อเป็นบาทปัดลง 2 ตำแหน่ง ยอดขายเป็นเหรียญปัดลง 8 ตำแหน่ง ลายเซ็น HMAC-SHA256 ของเวลา+วิธี+ที่อยู่+ข้อมูล ยอดเงินอ่านจาก v4 หลังส่งคำสั่งบอทอ่านผลคำสั่งซ้ำ ถ้าส่งแล้วไม่รู้ผล บอทหยุดตัวเองไว้ก่อน สิ่งที่ยืนยันได้ตอนคำสั่งจริงครั้งแรกเท่านั้น: ตัวเลขที่ได้รับหักค่าธรรมเนียมแล้วหรือยัง ซึ่งตารางเทียบยอดด้านล่างจะเห็นทันที'],
+  [connBad(API()).length?'warn':(API()||[]).length?'ok':'warn','ทุกจุดที่บอทเรียก Bitkub ใช้ได้',connBad(API()).length?'จุดที่ครั้งล่าสุดผิดพลาด: '+connBad(API()).map(x=>EP[x.endpoint]||x.endpoint).join(', ')+' ดูรายละเอียดในการ์ดการเชื่อมต่อด้านล่าง':(API()||[]).length?'ครั้งล่าสุดที่เรียกแต่ละจุดสำเร็จทั้งหมด':'ยังไม่มีข้อมูล รัน SQL 20261231100000_bitkub_check.sql และอัปโหลด bot-tick รุ่นใหม่'],
+  [connPerm(API()).trade[0]==='ok'?'ok':connPerm(API()).trade[0]==='bad'?'warn':'todo','คีย์มีสิทธิ์ซื้อขาย (Trade)',connPerm(API()).trade[1]+' ตอนสร้างคีย์ใน Bitkub ให้ติ๊ก Read และ Trade'],
+  [(()=>{const c=CHK();return c&&c.mode==='live'?(c.warnings?.length?'warn':'ok'):'todo'})(),'ยอดจริงตรงกับที่บอทคิดว่ามี',(()=>{const c=CHK();return !c?'บอทจะเทียบทุกครั้งที่อ่านยอดเงินจริง (หลังรัน SQL และอัปโหลด bot-tick รุ่นใหม่)':c.mode!=='live'?'ยังเป็นโหมดจำลอง ตอนเปิดเงินจริงให้ดูการ์ดด้านล่างหลังคำสั่งแรก ว่าเหรียญที่ได้ตรงกับที่บอทบันทึก':c.warnings?.length?c.warnings.join(' · '):'เหรียญและเงินบาทในบัญชีพอกับที่บอทบันทึกไว้'})()],
   ['ok','เงินจริงใช้การตัดสินใจชุดเดียวกับโหมดจำลอง',`เส้นค่าเฉลี่ยและสภาบอทเรียกโค้ดส่งคำสั่งตัวเดียวกัน ต่างกันแค่ขั้นสุดท้ายว่าจำลองหรือส่งไป Bitkub ตอนนี้ผู้คุมเงินคือ${c?.engine==='council'?'สภาบอท':` เส้น ${cfg.trendMa} วัน`}`],
   [killed?'warn':'ok','ปุ่มหยุดฉุกเฉิน',killed?'บอทหยุดอยู่ กดปุ่มด้านบนเพื่อเปิดอีกครั้ง':'กดปุ่มหยุดด้านบนเมื่อไหร่ บอทหยุดส่งคำสั่งใหม่ทันทีในรอบถัดไป (ภายใน 1 นาที)'],
   [cfg.maxOrder<=300&&cfg.dailyLoss<=10&&cfg.maxDD<=30?'ok':'warn','เพดานต่อไม้และเพดานขาดทุน',`ต่อไม้ไม่เกิน ${money(cfg.maxOrder)} · ขาดทุนวันนี้ถึง ${cfg.dailyLoss}% หยุดซื้อถึงเที่ยงคืน · ขาดทุนจากจุดสูงสุดถึง ${cfg.maxDD}% หยุดทั้งหมด ในโค้ดมีเพดานอีกชั้น (ต่อไม้ 300 บาท วันละ 10% สะสม 30%) ที่หน้าเว็บตั้งเกินไม่ได้ และส่งได้ไม่เกิน 20 คำสั่งต่อชั่วโมง`],
@@ -1396,7 +1444,8 @@ function alive(){
  const lvl=killed||age>600?'off':age>180||recentBad?'warn':'';
  el.className='lvst '+lvl;$('#lvPulse').className='pulse '+(lvl||'');
  $('#lvStT').textContent=killed?'บอทหยุดซื้อขายอยู่':!at?'บอทยังไม่เคยรัน':age>180?`บอทไม่ได้รันมา ${Math.round(age/60)} นาที`:recentBad?'บอททำงาน แต่มีรอบที่ผิดพลาด':'บอททำงานปกติ';
- $('#lvStS').textContent=at?`รอบล่าสุด ${secAgo(at)} · 60 นาทีล่าสุดรัน ${mins.size} จาก 60 นาที${bad?` ผิดพลาด ${bad} รอบ (ดูในแท็บระบบบอท)`:''}`:'ดูวิธีตั้งเวลาในคู่มือ';
+ const cw=(()=>{const c=CHK();return c&&c.mode==='live'&&c.warnings?.length?' · ยอดจริงไม่ตรงกับที่บอทคิด (ดูแท็บพร้อมเทรดจริง)':''})()+(connBad(API()).length?` · เรียก Bitkub ไม่สำเร็จ ${connBad(API()).length} จุด (ดูแท็บพร้อมเทรดจริง)`:'');
+ $('#lvStS').textContent=at?`รอบล่าสุด ${secAgo(at)} · 60 นาทีล่าสุดรัน ${mins.size} จาก 60 นาที${bad?` ผิดพลาด ${bad} รอบ (ดูในแท็บระบบบอท)`:''}${cw}`:'ดูวิธีตั้งเวลาในคู่มือ';
  const nx=Math.max(0,Math.ceil((nextAt-Date.now())/1000));
  $('#lvNextS').textContent=LIVE?(document.hidden?'':`โหลดข้อมูลใหม่ในอีก ${nx} วินาที`):'ข้อมูลจำลอง';
  // the coins the bot holds now (main strategy and DCA together), at the newest price there is
@@ -1674,7 +1723,7 @@ function depView(){
 $('#pxSym')?.addEventListener('change',pxView);
 $('#pxRange')?.addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r||!PXR[r])return;pxR=r;pxView()});
 hover('#cmp','#cmpTip');hover('#px','#pxTip');
-function render(){verdictView();homeView();cmpView();holdNowView();tpView();splitView();feedView();journalView();pxView();depView();header();dayLine();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();walletView();moneyView();trendView();scoreView();councilView();readyView();dcaView();orderView();alertView();quotaView();alive();markChanged()}
+function render(){verdictView();homeView();cmpView();holdNowView();tpView();splitView();feedView();journalView();pxView();depView();header();dayLine();kpis();drawEq();risk();pnlBars();alloc();status();recent();hourly();runsView();walletView();moneyView();trendView();scoreView();councilView();readyView();connView();dcaView();orderView();alertView();quotaView();alive();markChanged()}
 
 /* login */
 function loginArt(){let p='',x=0,y=200;const pts=[];for(let i=0;i<=60;i++){y+= (rnd()-0.48)*22;y=Math.max(60,Math.min(260,y));pts.push([i*10,y])}
@@ -1915,6 +1964,7 @@ async function loadLive(full=true){
   signals:(()=>{const a=sg.error?[]:(sg.data||[]);const d0=a[0]?.day;return a.filter(x=>x.day===d0).sort((x,y)=>Number(y.hold)-Number(x.hold)||Number(y.mom_pct??-1e9)-Number(x.mom_pct??-1e9))})(),
   trendRun:tr.error?null:(tr.data||[])[0]||null,speedCol:'trend_speed_min' in r,poles3:'trend_speed_min' in r,trendSlot:null,
   brake:{on:!!r.brake_on,at:r.brake_at||null,col:'brake_on' in r}};
+ {const ap=await q.from('bitkub_api_status').select('*');KX.api=ap.error?null:(ap.data||[])}
  if('brake_on' in r&&(full||!HV.plan)){const [jr,te,pd,bd]=await Promise.all([q.from('decision_journal').select('*').order('at',{ascending:false}).limit(60),q.from('track_expected').select('day,ret_pct').order('day',{ascending:true}).limit(400),q.from('price_daily').select('symbol,day,close,ma').gte('day',new Date(Date.now()+7*3600e3-31*864e5).toISOString().slice(0,10)).order('day',{ascending:true}).limit(1000),q.from('bitkub_deposits').select('*').order('time',{ascending:false}).limit(12)]);
   HV.plan={journal:jr.error?null:jr.data||[],expected:te.error?null:te.data||[],px:pd.error?null:(pd.data||[]).slice().sort((a,b)=>String(a.day).localeCompare(String(b.day))),deposits:bd.error?null:bd.data||[]}}
  KX.plan='brake_on' in r?HV.plan:null;
