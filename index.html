@@ -712,7 +712,7 @@ new MutationObserver(()=>{applyLook(cfg);drawAll()}).observe(document.documentEl
 
 function kpis(){
  const e=eq.at(-1),d=e-eq.at(-2),tot=e-eq[0];
- const k=[['มูลค่าพอร์ต',money(e),`<em class="${cls(d)}">${esc(signed(d))} วันนี้</em>`,spark(eq,'var(--acc)')],['กำไรสะสม',signed(tot),`<em class="${cls(tot)}">${(tot/eq[0]*100).toFixed(2)}% จากทุน</em>`,spark(eq.map(v=>v-eq[0]),tot>=0?'var(--up)':'var(--down)')],['เหรียญที่สูตรหลักถือ','3',`<em class="mute">ETH BTC SOL</em>`,''],['ค่าธรรมเนียมที่จ่าย',money(4.9),`<em class="mute">0.25% ต่อไม้</em>`,spark([.3,.6,1.1,1.9,2.6,3.8,4.9],'var(--mute)')]];
+ const k=[['มูลค่าพอร์ต',money(e),`<em class="${cls(d)}">${esc(signed(d))} ตั้งแต่เที่ยงคืน</em><br><em class="${cls(tot)}" style="font-size:.85em">รวมตั้งแต่เริ่ม ${esc(signed(tot))}</em>`,spark(eq,'var(--acc)')],['กำไรสะสม',signed(tot),`<em class="${cls(tot)}">${(tot/eq[0]*100).toFixed(2)}% จากทุน</em>`,spark(eq.map(v=>v-eq[0]),tot>=0?'var(--up)':'var(--down)')],['เหรียญที่สูตรหลักถือ','3',`<em class="mute">ETH BTC SOL</em>`,''],['ค่าธรรมเนียมที่จ่าย',money(4.9),`<em class="mute">0.25% ต่อไม้</em>`,spark([.3,.6,1.1,1.9,2.6,3.8,4.9],'var(--mute)')]];
  $('#kpis').innerHTML=k.map(([a,b,c,s])=>`<div class="kpi"><span>${a}</span><strong>${esc(b)}</strong>${c}${s}</div>`).join('');
 }
 const mctx=(()=>{try{return document.createElement('canvas').getContext('2d')}catch(e){return null}})();
@@ -2080,7 +2080,7 @@ const _kpis=kpis;kpis=function(){
  if(!LIVE)return _kpis();
  const e=equityNow(),cap=capitalNow(),tot=e-cap,d=dailyPnl().at(-1)?.v??0;
  const prof=(KX.daily||[]).map(x=>Number(x.end_equity_thb??x.start_equity_thb)-Number(x.capital_thb??cfg.total)).filter(Number.isFinite);
- const k=[['มูลค่าพอร์ต',money(e),`<em class="${cls(d)}">${esc(signed(d))} วันนี้</em>`,eq.length>1?spark(eq,'var(--acc)'):''],['กำไรสะสม',signed(tot),`<em class="${cls(tot)}">${(cap?tot/cap*100:0).toFixed(2)}% ของเงินที่ใส่</em>`,prof.length>1?spark(prof,tot>=0?'var(--up)':'var(--down)'):''],['เงินที่ใส่สุทธิ',money(cap),`<em class="mute">ทุนเริ่มต้น + เติม − ถอน</em>`,''],['ค่าธรรมเนียมที่จ่าย',money(KX.fees),`<em class="mute">0.25% ต่อไม้ ใน 200 คำสั่งล่าสุด</em>`,'']];
+ const k=[['มูลค่าพอร์ต',money(e),`<em class="${cls(d)}">${esc(signed(d))} ตั้งแต่เที่ยงคืน</em><br><em class="${cls(tot)}" style="font-size:.85em">รวมตั้งแต่เริ่ม ${esc(signed(tot))}</em>`,eq.length>1?spark(eq,'var(--acc)'):''],['กำไรสะสม',signed(tot),`<em class="${cls(tot)}">${(cap?tot/cap*100:0).toFixed(2)}% ของเงินที่ใส่</em>`,prof.length>1?spark(prof,tot>=0?'var(--up)':'var(--down)'):''],['เงินที่ใส่สุทธิ',money(cap),`<em class="mute">ทุนเริ่มต้น + เติม − ถอน</em>`,''],['ค่าธรรมเนียมที่จ่าย',money(KX.fees),`<em class="mute">0.25% ต่อไม้ ใน 200 คำสั่งล่าสุด</em>`,'']];
  $('#kpis').innerHTML=k.map(([a,b,c,s])=>`<div class="kpi"><span>${a}</span><strong>${esc(b)}</strong>${c}${s}</div>`).join('');
 };
 const _nextDca=nextDca;nextDca=function(){
