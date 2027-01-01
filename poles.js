@@ -140,7 +140,12 @@
         if (cfg.mode === 'live') {
           const have = {}; (w.rows || []).forEach(r => { have[String(r.coin).toUpperCase()] = (Number(r.available) || 0) + (Number(r.reserved) || 0); });
           const book = {}; (s.held || []).forEach(x => { book[x.c] = (book[x.c] || 0) + (Number(x.q) || 0); });
-          for (const [k, q] of Object.entries(book)) { const r = have[k] || 0; if (q > r * 1.02 + 1e-9 && (q - r) * nowPx(s, k + '_THB', 0) > 1) warn.push(`บัญชีบอทคิดว่าถือ ${k} ${+q.toPrecision(5)} แต่ใน Bitkub มี ${+r.toPrecision(5)} อาจเป็นของเหลือจากโหมดจำลอง หรือคุณขายเองที่ Bitkub`); }
+          const wAt = Date.parse(w.at) || 0;
+          // a coin traded after the last balance read is not compared: the bot reads Bitkub again right after a fill
+          const after = {}; (s.orders || []).forEach(o => { if (!o.paper && o.status === 'filled' && Number(o.at) > wAt - 60e3) after[String(o.c).toUpperCase()] = true; });
+          const wait = [];
+          for (const [k, q] of Object.entries(book)) { const r = have[k] || 0; if (q > r * 1.02 + 1e-9 && (q - r) * nowPx(s, k + '_THB', 0) > 1) { if (after[k]) { wait.push(k); continue; } warn.push(`บัญชีบอทคิดว่าถือ ${k} ${+q.toPrecision(5)} แต่ใน Bitkub มี ${+r.toPrecision(5)} (อ่านยอดเมื่อ ${hm(wAt)}) ถ้าคุณไม่ได้ขายหรือถอน ${k} เองที่ Bitkub ให้หยุดบอทแล้วเทียบยอดในแอป Bitkub`); } }
+          if (wait.length) note.push(`${wait.join(' ')} เพิ่งซื้อขายหลังอ่านยอด Bitkub ครั้งล่าสุด (${hm(wAt)}) ยังเทียบไม่ได้ บอทจะอ่านยอดใหม่ภายในไม่กี่นาที`);
           const tc = Math.max(0, Number(s.det?.trend_cash || 0)), thb = Number(w.thb_available);
           if (live && Number.isFinite(thb) && tc > thb + 5) warn.push(`สภาคิดว่ามีเงินบาทรอซื้อ ${money(tc)} แต่ใน Bitkub ว่างอยู่ ${money(thb)} ถ้าสภาเคาะซื้อจะซื้อได้ไม่ครบ`);
         }
